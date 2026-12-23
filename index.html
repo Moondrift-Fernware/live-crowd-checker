@@ -169,7 +169,7 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
 .a11.tg{display:flex;align-items:center;gap:14px;cursor:pointer}.a11.tg>div{flex:1;min-width:0}.a11.tg b{font-size:calc(16px*var(--ts,1))}
 .sw{width:51px;height:31px;border-radius:99px;background:#e2e8f0;position:relative;flex:none;transition:background .2s}.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}.sw.on{background:#0f766e}.sw.on i{left:22px}
 .ghost{display:block;margin:14px 12px 0;width:calc(100% - 24px);min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));color:#0f172a;cursor:pointer}
-.lg i{line-height:1}
+.lg i{line-height:1}.lgt span{display:block;text-align:center;font-weight:800;line-height:1.05;letter-spacing:-.03em;padding:0 2px}
 html.hc{--mut:#1e293b;--line:#334155}
 html.hc .page-content{background:#fff}html.hc .lst,html.hc .card{box-shadow:none!important;outline:1.5px solid #0f172a}
 html.hc .wn.q b{color:#14532d}html.hc .wn.m b{color:#7c2d12}html.hc .wn.b b{color:#7f1d1d}html.hc .demo{color:#1e293b}
@@ -443,7 +443,9 @@ let CT=[{s:'open',q:5},{s:'open',q:4},{s:'closed',q:0},{s:'open',q:5},{s:'open',
 try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
 const name=s=>esc(s.b+(s.br&&!s.br.toLowerCase().startsWith(s.b.toLowerCase())?' '+s.br:''));
-const logo=(b,sz)=>{const B=brand(b),z=sz||44;return `<div class="lg" style="background:${B[0]};${b=='Don Don Donki'?'color:#111;':''}${sz?`width:${sz}px;height:${sz}px;border-radius:${Math.round(sz/3.4)}px`:''}" aria-hidden="true"><i class="f7-icons" style="font-size:${Math.round(z*.5)}px">${B[2]}</i></div>`};
+const SHORT={'Don Don Donki':'Donki','Scarlett':'Scarlett'};
+const lbl=b=>{const w=(SHORT[b]||b).split(/\s+/);return w.length<=1?[w[0].slice(0,8)]:w.length==2?w.map(x=>x.slice(0,7)):[w[0].slice(0,7),w.slice(1).join(' ').slice(0,7)]};
+const logo=(b,sz)=>{const B=brand(b),z=sz||44,L=lbl(b),m=Math.max(...L.map(x=>x.length)),fs=Math.min(z*.27,z*1.42/m);return `<div class="lg lgt" style="background:${B[0]};${b=='Don Don Donki'?'color:#111;':''}${sz?`width:${sz}px;height:${sz}px;border-radius:${Math.round(sz/3.4)}px`:''}" aria-hidden="true"><span style="font-size:${fs.toFixed(1)}px">${L.map(esc).join('<br>')}</span></div>`};
 const rng=c=>c?c[0]+'–'+c[1]:'—';
 const pill=s=>`<span class="pill p${lvl(s)}">${s.c?rng(s.c)+' min':'No estimate'}</span>`;
 const plv=p=>p<45?'q':p<72?'m':'b';
@@ -561,7 +563,7 @@ function tourEnd(){$('tour').classList.remove('on');tI=-1;try{localStorage.setIt
 window.addEventListener('resize',()=>{if(tI>=0)tourGo(tI)});
 function pins(){if(!map)return;for(const b of new Set(S.map(s=>s.b)))for(const l of 'qmbn'){const nm='i-'+b.replace(/\W/g,'')+'-'+l,B=brand(b),cv=document.createElement('canvas'),z=2,Rr=24*z;cv.width=cv.height=Rr*2;const x=cv.getContext('2d');
   x.beginPath();x.arc(Rr,Rr,Rr-1,0,7);x.fillStyle=COL[l];x.fill();x.beginPath();x.arc(Rr,Rr,Rr-6*z,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(Rr,Rr,Rr-8*z,0,7);x.fillStyle=B[0];x.fill();
-  x.fillStyle=b=='Don Don Donki'?'#111':'#fff';x.font=`${17*z}px "Framework7 Icons"`;x.textAlign='center';x.textBaseline='middle';x.fillText(B[2],Rr,Rr+z);
+  x.fillStyle=b=='Don Don Donki'?'#111':'#fff';const L=lbl(b),m=Math.max(...L.map(s=>s.length)),f=Math.min(9.5,30/m)*z;x.font=`800 ${f}px "Plus Jakarta Sans",sans-serif`;x.textAlign='center';x.textBaseline='middle';L.forEach((s,k)=>x.fillText(s,Rr,Rr+(k-(L.length-1)/2)*f*1.05));
   const d=x.getImageData(0,0,Rr*2,Rr*2);map.hasImage(nm)?map.updateImage(nm,d):map.addImage(nm,d,{pixelRatio:z})}}
 function openMap(focus){mpop.open();mcount();if(!mapP)mapP=loadMap().catch(e=>{$('pgt').textContent='Map could not load. Check your connection.';mapP=null;console.error(e)});
  mapP&&mapP.then(()=>{map.resize();if(focus){const s=S.find(x=>x.id==focus);map.flyTo({center:[s.lng,s.lat],zoom:16,duration:1200});card(focus)}})}
@@ -578,7 +580,7 @@ async function loadMap(){
   style:{version:8,glyphs:base+'fonts/{fontstack}/{range}.pbf',sprite:base+'sprites/light',sources:{protomaps:{type:'vector',url:'pmtiles://'+pm.source.getKey(),attribution:'© OpenStreetMap contributors · Protomaps'}},layers:basemaps.layers('protomaps',basemaps.namedFlavor('light'),{lang:'en'})}});
  map.touchZoomRotate.disableRotation();
  await new Promise(ok=>map.on('load',ok));
- await document.fonts.load('36px "Framework7 Icons"','cart_fill').catch(()=>{});pins();
+ await document.fonts.load('800 18px "Plus Jakarta Sans"').catch(()=>{});pins();
  map.addSource('st',{type:'geojson',data:geo(),cluster:true,clusterRadius:44,clusterMaxZoom:14});
  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'cl',type:'circle',source:'st',filter:['has','point_count'],paint:{'circle-color':'#0f766e','circle-opacity':.94,'circle-radius':['step',['get','point_count'],16,10,20,30,25],'circle-stroke-width':5,'circle-stroke-color':'rgba(15,118,110,.22)'}});
