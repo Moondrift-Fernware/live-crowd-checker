@@ -188,6 +188,65 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
 .chart .gl span{position:absolute;right:0;top:-14px}
 .bar.now{position:relative}
 .bar .tip{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:7px;white-space:nowrap}
+
+/* staff dashboard */
+#sprev{pointer-events:none}
+.stf{position:absolute;inset:0;z-index:12000;background:#f2f4f7;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+.stf.on{transform:none;visibility:visible}
+.sth{background:#0f172a;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+.sth .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sth .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5eead4}
+.sth h2{margin:2px 0 0;font-size:19px;letter-spacing:-.02em}
+.sth .so{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;height:34px;padding:0 14px;font-weight:600;font-size:13px;cursor:pointer;width:auto;margin:0}
+.sth .clk{font-size:12px;color:#94a3b8;margin-top:6px;display:flex;align-items:center;gap:6px}
+.live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:lv 1.6s infinite}@keyframes lv{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.stb{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:20px}
+.stp{display:none;animation:fi .3s ease}.stp.on{display:block}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.stn{display:flex;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.stn button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#94a3b8;cursor:pointer;padding:4px 0;width:auto;margin:0;position:relative}
+.stn button i{font-size:22px;border-radius:999px;padding:2px 14px;transition:background .25s}
+.stn button.on{color:var(--ac)}.stn button.on i{background:#ccfbf1}
+.stn .dot{position:absolute;top:2px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid #fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px}
+.kpi{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05)}
+.kpi small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:11px;font-weight:700}
+.fc2{margin:0 12px 12px;border-radius:22px;padding:16px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05);border:1px solid #fde68a;position:relative;transition:border-color .3s}
+.fc2.ok{border-color:#99f6e4}
+.fc2 h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.fc2 p{margin:6px 0 0;font-size:13.5px;color:#334155;line-height:1.45}
+.fc2 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fc2 .btns button{height:46px;border:0;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;width:auto;margin:0}
+.b1{background:var(--ac);color:#fff}.b2{background:#f1f5f9;color:var(--ink)}
+.fsvg{width:100%;height:auto;display:block;margin-top:10px}
+.tl{padding:4px 16px}.tl div{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}.tl div:first-child{border-top:0}.tl span{color:var(--mut);font-size:12px;width:52px;flex:none;padding-top:1px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 12px}
+.ctr{background:#fff;border-radius:18px;padding:14px;border:0;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05);transition:transform .15s;width:auto;margin:0;font:inherit;color:inherit}
+.ctr:active{transform:scale(.97)}
+.ctr .h{display:flex;justify-content:space-between;align-items:center}
+.ctr b{font-size:15px}
+.chip2{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.c-open{background:#dcfce7;color:#166534}.c-closed{background:#f1f5f9;color:#64748b}.c-opening{background:#fef3c7;color:#92400e}.c-fault{background:#fee2e2;color:#991b1b}
+.ctr .q{font-size:12.5px;color:var(--mut);margin-top:8px}
+.qd{display:flex;gap:3px;margin-top:6px;height:10px}.qd i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.tog{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);cursor:pointer}.tog:first-child{border-top:0}
+.tog .tx{flex:1;min-width:0}.tog .tx b{display:block;font-size:14.5px}.tog .tx span{font-size:12.5px;color:var(--mut)}
+.sw{width:50px;height:30px;border-radius:999px;background:#cbd5e1;position:relative;flex:none;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
+.tog.on .sw{background:var(--ac)}.tog.on .sw::after{transform:translateX(20px)}
+.tv{margin:0 12px 12px;background:#0b1220;border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(15,23,42,.25)}
+.tvi{border-radius:10px;background:linear-gradient(160deg,#0f766e,#0b3b37);color:#fff;padding:16px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between}
+.tvi .a{display:flex;justify-content:space-between;font-size:11px;opacity:.85;font-weight:600}
+.tvi .m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tvi .m div{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px}
+.tvi .m small{font-size:10px;opacity:.8;display:block}.tvi .m b{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.tvi .n{font-size:12px;font-weight:600;background:rgba(245,158,11,.25);border-radius:8px;padding:6px 8px}
+.stand{width:60px;height:10px;margin:0 auto;background:#1e293b;border-radius:0 0 6px 6px}
+.lgn{max-width:420px}
+.fld{display:flex;flex-direction:column;gap:4px;margin:0 16px 12px}
+.fld label{font-size:12px;font-weight:700;color:var(--mut)}
+.fld div{height:50px;border-radius:14px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:15px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -199,7 +258,7 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
    <a href="#t1" class="tab-link tab-link-active"><i class="f7-icons">placemark_fill</i><span class="tabbar-label">Nearby</span></a>
    <a href="#t2" class="tab-link"><i class="f7-icons">star_fill</i><span class="tabbar-label">Saved</span></a>
    <a href="#t3" class="tab-link"><i class="f7-icons">bell_fill<span class="badge color-red" id="nb" style="display:none">1</span></i><span class="tabbar-label">Updates</span></a>
-   <a href="#t4" class="tab-link"><i class="f7-icons">person_crop_circle_fill</i><span class="tabbar-label">Staff</span></a>
+   <a href="#t4" class="tab-link"><i class="f7-icons">person_crop_circle_fill</i><span class="tabbar-label">Me</span></a>
   </div></div>
   <div class="tabs-animated-wrap"><div class="tabs">
    <div id="t1" class="page-content tab tab-active ptr-content" data-ptr-distance="55" style="padding-top:0">
@@ -207,7 +266,7 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
     <div class="hdr"><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:14px;color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:11px;color:var(--mut)">chevron_down</i></button></div>
      <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:18px">search</i>Supermarket, chain or area</button></div>
     <button class="best" id="best"></button>
-    <a href="/advisory/" class="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:14px">chevron_right</i></a>
+    <a href="/advisory/" class="adv1" id="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:14px">chevron_right</i></a>
     <div class="note"><span>Estimates may change.</span><a href="/legend/">Colour guide</a></div>
     <div class="sec"><b>Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:16px">arrow_clockwise</i></button></div>
     <div class="lst" id="near"></div>
@@ -222,12 +281,15 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
      <div class="adv"><div class="ai"><i class="f7-icons">wrench_fill</i></div><div><b>Self-checkout kiosk 2 under repair</b><span>FairPrice Bedok North · today 10:15am</span></div></div>
      <div class="adv"><div class="ai"><i class="f7-icons">moon_fill</i></div><div><b>Weekdays 2pm to 4pm are usually quietest</b><span>Stores near you · past 8 weeks</span></div></div>
     </div><div class="demo"></div></div>
-   <div id="t4" class="page-content tab"><div class="top"><h1>Store staff</h1><p id="stfp">Supervisor view</p></div>
-    <div class="alert"><h3><i class="f7-icons" style="color:#d97706">exclamationmark_triangle_fill</i>Rush in about 15 min</h3><p>Store is <b>86% full</b> and rising. Entries up 40% in the last 10 minutes.</p><p>Counter wait likely to pass <b>8 min</b> by 6:20pm.</p>
-     <div class="grid grid-cols-2 grid-gap" style="margin-top:14px"><button class="button button-fill button-large" id="open3">Open counter 3</button><button class="button button-tonal button-large" id="nostaff">No staff free</button></div></div>
-    <div class="lst" id="ctrs"></div>
-    <div class="demo">One silent alert at a time. "No staff free" tells shoppers when it will be quieter.</div></div>
-  </div></div>
+   <div id="t4" class="page-content tab"><div class="top"><h1>Me</h1><p>No account needed to check waits</p></div>
+    <div class="lst">
+     <a href="/search/" class="arow" style="text-decoration:none"><div class="ai"><i class="f7-icons">location_fill</i></div><div class="nm"><b>Your location</b><span id="meloc">Bedok North (demo)</span></div><i class="f7-icons" style="font-size:14px;color:#cbd5e1">chevron_right</i></a>
+     <button class="arow" id="mealerts"><div class="ai"><i class="f7-icons">bell_fill</i></div><div class="nm"><b>Quiet alerts</b><span id="mebell">None yet</span></div><i class="f7-icons" style="font-size:14px;color:#cbd5e1">chevron_right</i></button>
+     <a href="/legend/" class="arow" style="text-decoration:none"><div class="ai"><i class="f7-icons">info_circle_fill</i></div><div class="nm"><b>How the estimates work</b><span>Colours, crowd % and data used</span></div><i class="f7-icons" style="font-size:14px;color:#cbd5e1">chevron_right</i></a>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ai" style="width:44px;height:44px;border-radius:13px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><i class="f7-icons" style="font-size:20px">building_2_fill</i></div><div style="flex:1;min-width:0"><b style="font-size:15px">Store staff?</b><div style="font-size:12.5px;color:var(--mut)">Sign in to see your store's rush forecast</div></div><a href="/staff-login/" class="button button-fill" style="width:auto;flex:none;padding:0 14px;border-radius:12px">Sign in</a></div>
+    <div class="demo">Prototype with demo data. Store locations © OpenStreetMap contributors.</div></div>
+</div></div>
   <button class="ny" id="ny"><i class="f7-icons" style="font-size:17px">map_fill</i>Map near you</button>
  </div>
 </div>
@@ -239,6 +301,45 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
  <button class="fab" id="loc" aria-label="Back to my location"><i class="f7-icons">location_fill</i></button>
  <div class="pcard" id="pcard"></div>
 </div>
+</div>
+<div class="stf" id="staff">
+ <div class="sth"><div class="r1"><div style="min-width:0"><div class="tag">Store dashboard</div><h2 id="sname">Sheng Siong Bedok North</h2></div><button class="so" id="sout">Sign out</button></div>
+  <div class="clk"><span class="live"></span><span>Live from counters and door counter · <span id="sclock">6:05pm</span></span></div></div>
+ <div class="stb">
+  <div class="stp on" id="sp1">
+   <div class="kpis"><div class="kpi"><small>Crowd</small><b id="k1">86%</b><em style="color:#dc2626">▲ rising</em></div><div class="kpi"><small>Counter wait</small><b id="k2">6–9</b><em id="k2e" style="color:#dc2626">min · busy</em></div><div class="kpi"><small>Counters</small><b id="k3">4/6</b><em style="color:var(--mut)">open</em></div></div>
+   <div class="fc2" id="fcard"></div>
+   <div class="sec"><b>Today</b></div>
+   <div class="lst tl" id="tline"></div>
+   <div class="demo" style="padding-bottom:16px">One alert at a time, only when a rush is coming. Demo data.</div>
+  </div>
+  <div class="stp" id="sp2">
+   <div class="sec" style="margin-top:14px"><b>Staffed counters</b><span style="font-size:12px;color:var(--mut)">Tap to open or close</span></div>
+   <div class="cgrid" id="cgrid"></div>
+   <div class="sec"><b>Self-checkout</b><span style="font-size:12px;color:var(--mut)">Tap to report a fault</span></div>
+   <div class="cgrid" id="kgrid"></div>
+   <div class="demo" style="padding-bottom:16px">Counter status comes from the counter system. Shoppers see the new wait within a minute.</div>
+  </div>
+  <div class="stp" id="sp3">
+   <div class="sec" style="margin-top:14px"><b>Entrance screen</b><span style="font-size:12px;color:var(--mut)">Live preview</span></div>
+   <div class="tv"><div class="tvi" id="tvi"></div></div><div class="stand"></div>
+   <div class="sec" style="margin-top:14px"><b>Messages to shoppers</b></div>
+   <div class="lst" id="togs"></div>
+   <div class="sec"><b>Shoppers see in the app</b></div>
+   <div class="lst" id="sprev"></div>
+   <div class="demo" style="padding-bottom:16px">Shoppers never see staff names or exact queue counts.</div>
+  </div>
+  <div class="stp" id="sp4">
+   <div class="kpis"><div class="kpi"><small>Accuracy</small><b>84%</b><em style="color:var(--q)">within range</em></div><div class="kpi"><small>Rush alerts</small><b>3</b><em style="color:var(--mut)">today</em></div><div class="kpi"><small>Acted on</small><b>3/3</b><em style="color:var(--q)">in 2 min avg</em></div></div>
+   <div class="card"><div class="ct"><b style="color:var(--ink);font-size:15px">Counter wait today</b><span>Line = usual</span></div><div id="ins"></div></div>
+   <div class="card" style="font-size:13.5px;line-height:1.55;color:#334155"><b style="color:var(--ink);font-size:15px">What shoppers told us</b><div style="display:flex;gap:6px;margin:10px 0 4px;height:10px;border-radius:5px;overflow:hidden"><i style="flex:84;background:#16a34a"></i><i style="flex:11;background:#f59e0b"></i><i style="flex:5;background:#ef4444"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>84% about right</span><span>11% longer</span><span>5% shorter</span></div>
+    <p style="margin:12px 0 0">From 212 "Was this estimate right?" taps this week. Estimates run long on Saturday evenings, so the range there was widened by 1 min.</p></div>
+   <div class="card" style="font-size:13.5px;line-height:1.55;color:#334155"><b style="color:var(--ink);font-size:15px">Plan ahead</b><br>Busiest this week: <b>Sat 6pm–7pm</b>. Quietest: <b>Tue 2pm–4pm</b>.<br>CNY eve (5 Feb) is forecast to be 30% busier than a normal Saturday.</div>
+   <div class="demo" style="padding-bottom:16px">All numbers are demo data for this prototype.</div>
+  </div>
+ </div>
+ <div class="stn" id="stn"><button class="on" data-sp="sp1"><i class="f7-icons">speedometer</i>Today<span class="dot" id="sdot"></span></button><button data-sp="sp2"><i class="f7-icons">square_grid_2x2_fill</i>Counters</button><button data-sp="sp3"><i class="f7-icons">tv_fill</i>Shoppers</button><button data-sp="sp4"><i class="f7-icons">chart_bar_alt_fill</i>Insights</button></div>
 </div>
 </div></div></div>
 
@@ -261,7 +362,8 @@ const LBL={q:'Quiet',m:'Moderate',b:'Busy',n:'No live estimate'};
 const COL={q:'#16a34a',m:'#f59e0b',b:'#ef4444',n:'#94a3b8'};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let BASE='',S=[],map=null,ME=[103.9275,1.3335],shown=10,sec=0;
-let st={fav:{},bell:{},nudge:false,c3:'Closed',filter:'all',loc:'Bedok North',recent:[]};
+let st={fav:{},bell:{},nudge:false,adv:true,kfault:false,filter:'all',loc:'Bedok North',recent:[]};
+let CT=[{s:'open',q:5},{s:'open',q:4},{s:'closed',q:0},{s:'open',q:5},{s:'open',q:3},{s:'closed',q:0}],handled=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
 const name=s=>esc(s.b+(s.br&&!s.br.toLowerCase().startsWith(s.b.toLowerCase())?' '+s.br:''));
@@ -278,12 +380,12 @@ function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col
  <div class="exa"><button data-fav="${s.id}" class="${st.fav[s.id]?'on':''}">${favI(s.id)}</button><button data-bell="${s.id}" class="${st.bell[s.id]?'on':''}">${bellI(s.id)}</button>${go?`<button class="go" data-open="${s.id}">Details<i class="f7-icons" style="font-size:13px">chevron_right</i></button>`:''}</div>`}
 const favI=id=>`<i class="f7-icons" style="font-size:16px">${st.fav[id]?'star_fill':'star'}</i>${st.fav[id]?'Saved':'Save'}`;
 const bellI=id=>`<i class="f7-icons" style="font-size:16px">${st.bell[id]?'bell_fill':'bell'}</i>${st.bell[id]?'Alert on':'Alert me'}`;
-const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
+const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}${s.id==BASE&&st.nudge?'<span style="color:#b45309;font-weight:700;font-size:12px;margin-top:3px">No extra counter free · quieter after 7:30pm</span>':''}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
 function drawBest(){const C=S.slice(0,12).filter(s=>s.c);if(!C.length){$('best').style.display='none';return}const b=C.slice().sort((x,y)=>x.c[1]-y.c[1]||x.d-y.d)[0];const avg=Math.round(S.slice(0,12).reduce((a,s)=>a+s.p,0)/12);
  $('best').dataset.open=b.id;$('best').innerHTML=`<div class="k">Best nearby right now</div><div class="r"><div style="min-width:0"><div class="s1">${name(b)}</div><div class="s2">${dist(b.d)} · ${esc(b.area)} · ${b.p}% full</div></div><div class="w">${rng(b.c)}<small>min</small></div></div><div class="f"><span>Area crowd ${avg}%</span><span>${avg>65?'Busier':'Quieter'} than usual</span></div>`}
 function drawNear(){drawBest();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
 function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:40px;color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
-function drawCtrs(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
+function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
 function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);shown=10;save();drawNear();drawSaved();
  if(map){map.getSource('me').setData({type:'Point',coordinates:ME});map.jumpTo({center:ME,zoom:14})}}
 /* ---------- pages ---------- */
@@ -318,7 +420,8 @@ const app=new Framework7({el:'#app',theme:'ios',darkMode:false,iosSwipeBack:true
  {path:'/store/:id/',async({to,resolve}){resolve({content:storePage(to.params.id)})}},
  {path:'/search/',async({resolve}){resolve({content:searchPage()})},options:{transition:'f7-fade'}},
  {path:'/legend/',async({resolve}){resolve({content:legendPage()})}},
- {path:'/advisory/',async({resolve}){resolve({content:advPage()})}}]});
+ {path:'/advisory/',async({resolve}){resolve({content:advPage()})}},
+ {path:'/staff-login/',async({resolve}){resolve({content:loginPage()})}}]});
 const R=()=>app.views.main.router;
 let nT;const notify=(h,m)=>{let e=$('ntf');if(!e){e=document.createElement('div');e.id='ntf';e.className='ntf';e.onclick=()=>e.classList.remove('on');document.querySelector('.screen').appendChild(e)}e.innerHTML=`<div class="ni"><i class="f7-icons" style="font-size:20px">cart_fill</i></div><div style="flex:1;min-width:0"><small>now</small><b>${esc(h)}</b><span>${esc(m)}</span></div>`;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(nT);nT=setTimeout(()=>e.classList.remove('on'),5000)};
 let tT;const toast=m=>{let e=$('tst');if(!e){e=document.createElement('div');e.id='tst';e.className='tst';document.querySelector('.screen').appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),1900)};
@@ -385,8 +488,55 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   const tot=r[0]=='FairPrice'||r[0]=='Giant'?6:r[0]=='Sheng Siong'||r[0]=='Cold Storage'?5:3;
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
- const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('stfp').textContent='Supervisor view · '+base.b+(base.br?' '+base.br:'')+' Bedok North'}
- drawNear();drawSaved();drawCtrs()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
+ drawNear();drawSaved();drawStaff()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+
+/* ---------- staff dashboard ---------- */
+const openN=()=>CT.filter(c=>c.s=='open').length;
+const waitFor=n=>n>=6?[3,5]:n==5?[4,6]:n==4?[6,9]:n==3?[8,12]:[10,15];
+function applyStore(){const s=S.find(x=>x.id==BASE);if(!s)return;const n=openN();s.c=waitFor(n);s.op=n+' of 6';s.sc=st.kfault?[3,5]:[2,4];s.p=n>=5?78:86;drawNear();drawSaved()}
+function fsvg(){const pts=handled?[7,7.5,7,6.5,6,5.5,5,5,4.8,4.6,4.5,4.4,4.2]:[7,7.6,8.2,9,9.8,10.6,11.2,11.8,12,12.2,12,11.6,11];
+ const W=320,H=120,x=i=>16+i*(W-32)/12,y=v=>H-18-(v/14)*(H-34);const d=pts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+ return `<svg class="fsvg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${handled?'#14b8a6':'#f59e0b'}" stop-opacity=".35"/><stop offset="1" stop-color="${handled?'#14b8a6':'#f59e0b'}" stop-opacity="0"/></linearGradient></defs>
+ <line x1="16" x2="${W-16}" y1="${y(8)}" y2="${y(8)}" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.2"/><text x="${W-16}" y="${y(8)-5}" font-size="10" fill="#ef4444" text-anchor="end" font-family="Plus Jakarta Sans">8 min limit</text>
+ <path d="${d} L${x(12)} ${H-18} L${x(0)} ${H-18} Z" fill="url(#gA)"/><path d="${d}" fill="none" stroke="${handled?'#0f766e':'#d97706'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${x(0)}" cy="${y(pts[0])}" r="5" fill="#0f172a"/><text x="${x(0)}" y="${H-4}" font-size="10" fill="#64748b" font-family="Plus Jakarta Sans">Now</text>
+ ${['+15','+30','+45','+60'].map((l,i)=>`<text x="${x(3*(i+1))}" y="${H-4}" font-size="10" fill="#64748b" text-anchor="${i==3?'end':'middle'}" font-family="Plus Jakarta Sans">${l} min</text>`).join('')}</svg>`}
+function drawStaff(){const n=openN(),w=waitFor(n);
+ $('k1').textContent=(n>=5?78:86)+'%';$('k2').textContent=w[0]+'–'+w[1];$('k2e').textContent='min · '+(w[1]<=6?'moderate':'busy');$('k2e').style.color=w[1]<=6?'#d97706':'#dc2626';$('k3').textContent=n+'/6';
+ const fc=$('fcard');fc.classList.toggle('ok',handled);
+ fc.innerHTML=handled?`<h3><i class="f7-icons" style="color:var(--ac)">checkmark_seal_fill</i>Rush handled</h3><p>With ${n} counters open, the forecast wait stays under 8 min for the next hour.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>`
+ :`<h3><i class="f7-icons" style="color:#d97706">exclamationmark_triangle_fill</i>Rush in about 15 min</h3><p>27 shoppers came in over the last 10 minutes, 40% more than usual for 6pm. Counter wait is forecast to pass <b>8 min</b> by 6:20pm.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>
+  <div class="btns"><button class="b1" data-act="open">${CT[2].s=='opening'?'Opening…':'Open counter 3'}</button><button class="b2" data-act="nostaff">${st.nudge?'Shoppers told ✓':'No staff free'}</button></div>`;
+ $('sdot').style.display=handled?'none':'';
+ const ev=[['6:05pm',handled?'Rush alert handled. Counter 3 opened.':st.nudge?'No staff free. Shoppers told "quieter after 7:30pm".':'Rush alert sent to you. Waiting for action.'],['1:40pm','Lunch rush passed. Counter 5 closed.'],['12:10pm','Rush alert handled in 1 min. Counter 5 opened.'],['10:15am','Self-checkout kiosk 2 reported faulty.'],['8:00am','Store opened. 3 counters open.']];
+ $('tline').innerHTML=ev.map(e=>`<div><span>${e[0]}</span>${e[1]}</div>`).join('');
+ $('cgrid').innerHTML=CT.map((c,i)=>`<button class="ctr" data-ctr="${i}"><div class="h"><b>Counter ${i+1}</b><span class="chip2 c-${c.s}">${c.s=='open'?'Open':c.s=='opening'?'Opening':'Closed'}</span></div><div class="q">${c.s=='open'?c.q+' in queue':c.s=='opening'?'Staff on the way':'Not staffed'}</div><div class="qd">${c.s=='open'?Array.from({length:c.q},()=>'<i></i>').join(''):''}</div></button>`).join('');
+ $('kgrid').innerHTML=[1,2,3,4].map(k=>{const f=k==2&&st.kfault;return `<button class="ctr" data-kiosk="${k}"><div class="h"><b>Kiosk ${k}</b><span class="chip2 c-${f?'fault':'open'}">${f?'Fault':'Working'}</span></div><div class="q">${f?'Shoppers are told it is down':'In use'}</div></button>`}).join('');
+ const T=[['nudge','No staff free notice','Tell shoppers when it will be quieter (after 7:30pm)'],['adv','CNY eve advisory','Warn shoppers about longer queues on 5 Feb'],['kfault','Kiosk 2 out of service','Shown on the store page and entrance screen']];
+ $('togs').innerHTML=T.map(x=>`<div class="tog${st[x[0]]?' on':''}" data-tg="${x[0]}"><div class="tx"><b>${x[1]}</b><span>${x[2]}</span></div><div class="sw"></div></div>`).join('');
+ const s=S.find(x=>x.id==BASE);if(s){$('sprev').innerHTML=item(s);}
+ $('tvi').innerHTML=`<div class="a"><span>Sheng Siong · Bedok North</span><span>6:05pm</span></div><div class="m"><div><small>Counters</small><b>${w[0]}–${w[1]}</b> <small style="display:inline">min</small></div><div><small>Self-checkout</small><b>${st.kfault?'3–5':'2–4'}</b> <small style="display:inline">min</small></div></div><div class="n">${st.nudge?'Busy now. Quieter after 7:30pm.':st.kfault?'Kiosk 2 is out of service today.':n>=5?'Extra counter open. Thanks for waiting.':'Self-checkout is usually faster right now.'}</div>`;
+ $('adv1').style.display=st.adv?'flex':'none';
+ const td=[2,2,3,4,6,4,3,2,3,5,8,7],us=[2,3,3,4,5,4,3,3,4,6,7,8],W=320,H=130,bw=(W-40)/12,y=v=>H-20-v/10*(H-34);
+ $('ins').innerHTML=`<svg class="fsvg" viewBox="0 0 ${W} ${H}">${[0,5,10].map(v=>`<line x1="28" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="0" y="${y(v)+3}" font-size="10" fill="#94a3b8" font-family="Plus Jakarta Sans">${v}m</text>`).join('')}${td.map((v,i)=>`<rect x="${32+i*bw+3}" y="${y(v)}" width="${bw-6}" height="${H-20-y(v)}" rx="4" fill="${i==11?'#0f766e':v>=8?'#fca5a5':'#99f6e4'}"/>`).join('')}<path d="${us.map((v,i)=>(i?'L':'M')+(32+i*bw+bw/2)+' '+y(v)).join(' ')}" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>${['8a','10a','12p','2p','4p','6p'].map((l,i)=>`<text x="${32+i*2*bw+bw/2}" y="${H-4}" font-size="10" fill="#64748b" text-anchor="middle" font-family="Plus Jakarta Sans">${l}</text>`).join('')}</svg>`}
+$('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[data-act],[data-ctr],[data-kiosk],[data-tg],#sout');if(!t)return;
+ if(t.id=='sout'){$('staff').classList.remove('on');toast('Signed out. Back to the shopper app.');return}
+ if(t.dataset.sp){document.querySelectorAll('#stn button').forEach(b=>b.classList.toggle('on',b==t));document.querySelectorAll('.stp').forEach(p=>p.classList.toggle('on',p.id==t.dataset.sp));document.querySelector('.stb').scrollTop=0;return}
+ if(t.dataset.act=='open'){if(CT[2].s!='closed')return;CT[2].s='opening';drawStaff();toast('Counter 3 asked to open');setTimeout(()=>{CT[2]={s:'open',q:1};handled=true;applyStore();drawStaff();const w=waitFor(openN());notify('Counter 3 is open','Shoppers now see '+w[0]+'–'+w[1]+' min.')},3000);return}
+ if(t.dataset.act=='nostaff'){st.nudge=!st.nudge;applyStore();drawStaff();toast(st.nudge?'Shoppers now see "quieter after 7:30pm"':'Notice removed');return}
+ if(t.dataset.ctr){const c=CT[+t.dataset.ctr];if(c.s=='opening')return;if(c.s=='open'){c.s='closed';c.q=0}else{c.s='open';c.q=1}handled=openN()>=5;applyStore();drawStaff();toast('Counter '+(+t.dataset.ctr+1)+(c.s=='open'?' opened':' closed')+'. Shoppers see '+waitFor(openN()).join('–')+' min.');return}
+ if(t.dataset.kiosk){if(t.dataset.kiosk!='2'){toast('Kiosk '+t.dataset.kiosk+' is working');return}st.kfault=!st.kfault;applyStore();drawStaff();toast(st.kfault?'Kiosk 2 marked as faulty':'Kiosk 2 back in service');return}
+ if(t.dataset.tg){const k=t.dataset.tg;st[k]=!st[k];applyStore();drawStaff();return}});
+const loginPage=()=>`<div class="page" data-name="login"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Me</span></a></div><div class="title">Staff sign in</div></div></div><div class="page-content">
+ <div style="text-align:center;padding:26px 20px 18px"><div style="width:72px;height:72px;border-radius:22px;background:#0f172a;color:#fff;display:inline-flex;align-items:center;justify-content:center"><i class="f7-icons" style="font-size:34px">building_2_fill</i></div><h2 style="margin:14px 0 4px;font-size:22px">Store dashboard</h2><p style="margin:0;color:var(--mut);font-size:13.5px">For supervisors at partner supermarkets</p></div>
+ <div class="fld"><label>Store</label><div>Sheng Siong · Bedok North</div></div>
+ <div class="fld"><label>Staff ID</label><div>DEMO-024</div></div>
+ <div class="fld"><label>PIN</label><div style="letter-spacing:6px">••••</div></div>
+ <div style="margin:18px 16px"><button class="button button-fill button-large" id="dologin" style="height:52px;border-radius:16px">Sign in</button></div>
+ <div class="demo" style="padding-bottom:20px">Demo sign-in for the prototype. Details are filled in for you.</div></div></div>`;
+document.addEventListener('click',e=>{if(e.target.closest('#dologin')){const b=e.target.closest('#dologin');b.innerHTML='<span class="preloader color-white" style="width:20px;height:20px"></span>';setTimeout(()=>{R().back({animate:false});app.tab.show('#t1');$('staff').classList.add('on');document.querySelector('#stn button').click();b.textContent='Sign in'},700)}});
+setInterval(()=>{const a=$('mebell');if(a){const n=Object.keys(st.bell).length;a.textContent=n?n+' store'+(n>1?'s':'')+' · we tell you when it is quiet':'None yet'};const m=$('meloc');if(m)m.textContent=st.loc+' (demo)'},1000);
 /* ---------- events ---------- */
 $('sbox').onclick=()=>R().navigate('/search/');
 $('locb').onclick=()=>R().navigate('/search/');
@@ -400,7 +550,7 @@ $('refall').onclick=()=>refreshAll(()=>toast('Waits updated'));
 app.on('ptrRefresh',(el,done)=>refreshAll(done));
 app.on('tabShow',t=>{$('ny').style.display=t.id=='t1'||t.id=='t2'?'flex':'none';if(t.id=='t3')$('nb').style.display='none'});
 const syncBtns=(attr,id,html,on)=>document.querySelectorAll(`[${attr}="${id}"]`).forEach(b=>{if(b.classList.contains('link')){b.innerHTML=`<i class="f7-icons" style="color:${on?'#f59e0b':''}">${on?'star_fill':'star'}</i>`;return}b.classList.toggle('on',on);b.innerHTML=html});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-fav],[data-bell],[data-go],[data-open],[data-town],[data-q],#clr,#rate,#ref,#open3,#nostaff');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-fav],[data-bell],[data-go],[data-open],[data-town],[data-q],#clr,#rate,#ref,#mealerts');if(!t)return;
  if(t.dataset.tog){const it=t.closest('.it');const was=it.classList.contains('open');it.parentNode.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open'));if(!was)it.classList.add('open');return}
  if(t.dataset.fav){const id=t.dataset.fav;if(st.fav[id])delete st.fav[id];else st.fav[id]=1;save();syncBtns('data-fav',id,favI(id),!!st.fav[id]);toast(st.fav[id]?'Saved. Find it in the Saved tab.':'Removed from Saved');const op=document.querySelector('#saved .it.open');drawSaved();return}
  if(t.dataset.bell){const id=t.dataset.bell;if(st.bell[id])delete st.bell[id];else st.bell[id]=1;save();syncBtns('data-bell',id,t.classList.contains('act')?bellI(id):bellI(id),!!st.bell[id]);toast(st.bell[id]?'We will tell you when it gets quiet':'Alert off');
@@ -412,8 +562,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data
  if(t.id=='clr'){st.recent=[];save();runSearch();return}
  if(t.id=='ref'){const h=$('hero');h.classList.add('skel');setTimeout(()=>{h.classList.remove('skel');$('ago').textContent='Updated just now';toast('Wait updated')},800);return}
  if(t.id=='rate'){const ok=()=>toast('Thanks. This makes the estimates better.');app.actions.create({buttons:[[{text:'How long did you actually wait?',label:true},{text:'About right',onClick:ok},{text:'Longer than shown',onClick:ok},{text:'Shorter than shown',onClick:ok}],[{text:'Cancel',color:'red'}]]}).open();return}
- if(t.id=='open3'){st.c3='Opening';drawCtrs();toast('Counter 3 marked as opening');return}
- if(t.id=='nostaff'){st.nudge=true;toast('Shoppers now see "quieter after 7:30pm" for this store');return}});
+ if(t.id=='mealerts'){const n=Object.keys(st.bell).length;toast(n?'You have '+n+' quiet alert'+(n>1?'s':'')+'. Turn them off on each store.':'Tap "Alert me" on a store to get one.');return}});
 app.on('pageBeforeIn',p=>{if(p.name=='store')sec=0});
 app.on('pageAfterIn',p=>{if(p.name=='store'){const g=p.el.querySelector('.gauge .fg');if(g)g.style.strokeDashoffset=g.dataset.off}});
 setInterval(()=>{sec+=15;const txt='Updated '+(sec<60?sec+' s':Math.floor(sec/60)+' min')+' ago';const a=$('ago');if(a)a.textContent=txt;$('agoall').textContent=txt},15000);
