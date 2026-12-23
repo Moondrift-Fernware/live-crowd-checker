@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Crowd Checker">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Live Crowd Checker</title>
+<meta name="claude:search" content="A phone app mock-up laid out like a bus arrival app: nearby Singapore supermarkets with live checkout wait times you can expand, search, save and set quiet alerts for. A pull-up map shows 558 real stores as brand pins coloured by wait, and a staff view shows the rush forecast. Demo wait data.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@8.3.4/framework7-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@5.0.5/css/framework7-icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ac:#0f766e;--ink:#0f172a;--mut:#64748b;--line:#e8ecf1;--bg:#f2f4f7;--q:#16a34a;--m:#f59e0b;--b:#ef4444;
+--f7-theme-color:#0f766e;--f7-theme-color-rgb:15,118,110;--f7-font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif;--f7-page-bg-color:#f2f4f7;--f7-bars-bg-color:#fff;--f7-tabbar-label-font-size:11px;--f7-navbar-title-font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe4ea;font-family:"Plus Jakarta Sans",sans-serif}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+.phone{position:relative;height:min(844px,calc(100dvh - 32px));aspect-ratio:390/844;border-radius:48px;background:#0b0b0c;padding:11px;box-shadow:0 40px 80px rgba(15,23,42,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);transform:translateZ(0)}
+#app{position:absolute;inset:0}
+@media(max-width:560px),(max-height:620px){.stage{padding:0}.phone{height:100dvh;width:100vw;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}}
+.button{text-transform:none!important;font-weight:700;letter-spacing:0}
+button{font:inherit}
+/* header */
+.hdr{background:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line)}
+.hdr .t{display:flex;align-items:center;justify-content:space-between}
+.hdr h1{margin:0;font-size:21px;white-space:nowrap;letter-spacing:-.02em}
+.locb{margin:0;width:auto;display:flex;align-items:center;gap:6px;border:0;background:#f1f5f9;border-radius:999px;padding:6px 10px 6px 8px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;max-width:60%}
+.locb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbox{margin:12px 0 0;display:flex;align-items:center;gap:10px;background:#f1f5f9;border-radius:14px;height:46px;padding:0 14px;color:var(--mut);font-size:15px;cursor:text;border:0;width:100%;text-align:left}
+/* banners */
+.adv1{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13.5px;font-weight:600;text-decoration:none}
+.adv1 i{font-size:20px}
+.note{display:flex;justify-content:space-between;align-items:center;margin:12px 18px 6px;font-size:12px;color:var(--mut)}
+.note a{color:var(--ac);font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:10px 18px 6px}
+.sec b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sec .ib{width:auto;padding:0 6px;gap:6px;font-size:12px;white-space:nowrap;margin:0}
+.ib{width:auto;margin:0;white-space:nowrap;height:36px;min-width:36px;border:0;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
+/* store rows (MyTransport style, expandable) */
+.lst{background:#fff;margin:0 12px 12px;border-radius:20px;overflow:hidden}
+.it{border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.rw{display:flex;align-items:center;gap:10px;padding:12px 12px;margin:0;cursor:pointer;width:100%;border:0;background:transparent;text-align:left;color:inherit}
+.lg{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex:none;letter-spacing:-.02em}
+.nm{flex:1;min-width:0}.nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.pq{background:#dcfce7;color:#166534}.pm{background:#fef3c7;color:#92400e}.pb{background:#fee2e2;color:#991b1b}.pn{background:#f1f5f9;color:#64748b}
+.chev{color:#cbd5e1;font-size:13px;margin-left:-2px;transition:transform .3s}
+.it.open .chev{transform:rotate(180deg)}
+.exw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.it.open .exw{grid-template-rows:1fr}
+.ex{overflow:hidden}
+.exi{padding:0 14px 14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{background:#f8fafc;border-radius:14px;padding:12px}
+.col small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.col .big{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.col .big u{text-decoration:none;font-size:14px;font-weight:700;margin-left:4px;color:var(--mut)}
+.col em{font-style:normal;font-size:12px;color:var(--mut)}
+.load{height:8px;border-radius:4px;background:#eef2f6;margin:12px 0 6px;overflow:hidden}.load i{display:block;height:100%;border-radius:4px;transition:width .5s}
+.lrow{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.exa{display:flex;gap:8px;margin-top:12px}
+.exa button{margin:0;width:auto;flex:1;height:42px;border:0;border-radius:12px;background:#f1f5f9;font-weight:700;font-size:13px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background .2s,color .2s}
+.exa button.on{background:#ccfbf1;color:#115e59}
+.exa button.go{background:var(--ac);color:#fff}
+.more{display:block;width:calc(100% - 24px);margin:0 12px 16px;height:46px;border:0;border-radius:14px;background:#fff;font-weight:700;color:var(--ac);cursor:pointer}
+.skel .pill{opacity:.25;animation:pl 1s infinite}@keyframes pl{50%{opacity:.08}}
+/* near you bar */
+.ny{width:auto;margin:0;white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--f7-toolbar-height,50px) + 14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(15,23,42,.3);cursor:pointer;transition:transform .2s}
+.ny:active{transform:translateX(-50%) scale(.96)}
+/* store page */
+.hero{margin:12px;border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden}
+.hero.q{background:linear-gradient(135deg,#15803d,#22c55e)}.hero.m{background:linear-gradient(135deg,#d97706,#f59e0b)}.hero.b{background:linear-gradient(135deg,#dc2626,#f97316)}.hero.n{background:linear-gradient(135deg,#475569,#94a3b8)}
+.hero .t{display:flex;justify-content:space-between;font-size:13px;opacity:.92;font-weight:600}
+.hero .n1{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.hero .n1 small{font-size:18px;font-weight:700;margin-left:6px;opacity:.9}
+.hero .s{font-size:14px;font-weight:600;opacity:.95}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero.skel .n1{animation:pl 1s infinite}
+.card{background:#fff;border-radius:20px;margin:12px;padding:16px}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px}
+.kv+.kv{border-top:1px solid var(--line)}.kv b{font-variant-numeric:tabular-nums}
+.sh{display:flex;align-items:center;gap:12px;padding:16px 16px 4px}
+.sh h2{margin:0;font-size:21px;letter-spacing:-.02em}.sh span{font-size:13px;color:var(--mut)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px}
+.act{background:#fff;border:0;border-radius:16px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.act.on{background:#ccfbf1;color:#115e59}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px;margin-top:14px}
+.bar{flex:1;border-radius:6px;background:#e2e8f0;transform-origin:bottom;animation:gr .6s ease-out both}.bar.now{background:var(--ac)}
+@keyframes gr{from{transform:scaleY(0)}}
+.hrs{display:flex;gap:5px;font-size:10.5px;color:var(--mut);margin-top:6px}.hrs span{flex:1;text-align:center}
+.ct{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:baseline}
+.upd{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;margin:0 18px 6px;font-size:12px;color:var(--mut)}
+.nudge{margin:12px;background:#fff;border-radius:18px;padding:14px 16px;border-left:5px solid var(--m);font-size:14px;line-height:1.5}
+.top{padding:calc(18px + env(safe-area-inset-top)) 18px 8px}.top h1{margin:0;font-size:28px;letter-spacing:-.03em}.top p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.emp{text-align:center;color:var(--mut);padding:40px 30px;font-size:14px;line-height:1.5}
+.alert{border-radius:22px;margin:12px;padding:18px;background:#fff;border:1px solid #fde68a;box-shadow:0 0 0 4px #fef3c7}
+.alert h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}.alert p{margin:4px 0;color:#334155;font-size:14px}
+.demo{font-size:11px;color:#94a3b8;text-align:center;padding:12px 20px 90px}
+.adv{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line)}.adv:first-child{border-top:0}
+.adv .ai{width:36px;height:36px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:var(--ac);flex:none}
+.adv b{display:block;font-size:15px}.adv span{font-size:12.5px;color:var(--mut)}
+.lgd{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}.lgd:first-child{border-top:0}
+/* search page */
+.sp-bar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.sp-in{flex:1;display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:14px;height:44px;padding:0 12px;color:var(--mut)}
+.sp-in input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);min-width:0}
+.sp-x{border:0;background:#cbd5e1;color:#fff;width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:11px;cursor:pointer;padding:0}
+.sp-c{border:0;background:transparent;color:var(--ac);font-weight:700;font-size:15px;cursor:pointer;padding:0 4px}
+.sg{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px}
+.sg button{width:auto;margin:0;border:0;background:#fff;border-radius:999px;height:36px;padding:0 14px;font-weight:600;font-size:13.5px;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.arow{margin:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:transparent;text-align:left;font-size:15px;color:var(--ink)}
+.lst .arow:first-child{border-top:0}
+.arow .ai{width:44px;height:44px;border-radius:13px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:var(--ac);flex:none}
+mark{background:#ccfbf1;color:inherit;border-radius:3px}
+/* map popup */
+.popup.mp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important}
+.tst{position:absolute;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:15000;background:rgba(15,23,42,.94);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;text-align:center;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s;pointer-events:none}.tst.on{opacity:1;transform:none}
+#map{position:absolute;inset:0;background:#e9eef2}
+.maplibregl-ctrl-attrib{font-size:9px}
+.mtop{position:absolute;left:0;right:0;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.mhd{display:flex;gap:8px;align-items:center}
+.mclose{width:46px;height:46px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.14);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;flex:none}
+.mtitle{flex:1;height:46px;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.14);display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;gap:8px}
+.mtitle span{color:var(--mut);font-weight:500;font-size:12.5px;margin-left:auto}
+.fcs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.fcs::-webkit-scrollbar{display:none}
+.fc{flex:none;width:auto;margin:0;height:34px;padding:0 13px;border-radius:999px;background:#fff;border:0;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12);display:flex;align-items:center;gap:6px;cursor:pointer;transition:background .2s,color .2s}
+.fc.on{background:var(--ink);color:#fff}
+.fab{position:absolute;right:12px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer;transition:bottom .3s}
+.mp.has-card .fab{bottom:calc(150px + env(safe-area-inset-bottom))}
+.pcard{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.2);padding:14px;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.mp.has-card .pcard{transform:none}
+.pcard .rw{padding:0}
+.pcard .exa{margin-top:12px}
+.mload{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#eef2f6;color:var(--mut);font-size:13px;transition:opacity .4s}
+.prog{width:160px;height:5px;border-radius:3px;background:#dbe3ea;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.page-content{overflow-x:hidden}
+.ntf{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:15001;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.97);border-radius:20px;padding:12px 14px;box-shadow:0 12px 32px rgba(15,23,42,.25);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1);cursor:pointer}.ntf.on{transform:none}.ntf .ni{width:38px;height:38px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.ntf b{display:block;font-size:14px}.ntf span{font-size:13px;color:#334155}.ntf small{font-size:11px;color:var(--mut);float:right}
+.alert .button{font-size:14px;padding:0 6px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div class="screen">
+<div id="app">
+<div class="view view-main view-init" data-url="/">
+ <div class="page" data-name="home">
+  <div class="toolbar tabbar tabbar-icons toolbar-bottom"><div class="toolbar-inner">
+   <a href="#t1" class="tab-link tab-link-active"><i class="f7-icons">placemark_fill</i><span class="tabbar-label">Nearby</span></a>
+   <a href="#t2" class="tab-link"><i class="f7-icons">star_fill</i><span class="tabbar-label">Saved</span></a>
+   <a href="#t3" class="tab-link"><i class="f7-icons">bell_fill<span class="badge color-red" id="nb" style="display:none">1</span></i><span class="tabbar-label">Updates</span></a>
+   <a href="#t4" class="tab-link"><i class="f7-icons">person_crop_circle_fill</i><span class="tabbar-label">Staff</span></a>
+  </div></div>
+  <div class="tabs-animated-wrap"><div class="tabs">
+   <div id="t1" class="page-content tab tab-active ptr-content" data-ptr-distance="55" style="padding-top:0">
+    <div class="ptr-preloader"><div class="preloader"></div><div class="ptr-arrow"></div></div>
+    <div class="hdr"><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:14px;color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:11px;color:var(--mut)">chevron_down</i></button></div>
+     <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:18px">search</i>Supermarket, chain or area</button></div>
+    <a href="/advisory/" class="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:14px">chevron_right</i></a>
+    <div class="note"><span>Estimates may change.</span><a href="/legend/">Colour guide</a></div>
+    <div class="sec"><b>Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:16px">arrow_clockwise</i></button></div>
+    <div class="lst" id="near"></div>
+    <button class="more" id="more">Show more nearby</button>
+    <div class="demo">Store locations © OpenStreetMap contributors. Wait times are demo data for this prototype.</div>
+   </div>
+   <div id="t2" class="page-content tab"><div class="top"><h1>Saved</h1><p>Your usual supermarkets</p></div><div id="saved"></div><div class="demo"></div></div>
+   <div id="t3" class="page-content tab"><div class="top"><h1>Updates</h1><p>Store notices and your quiet alerts</p></div>
+    <div class="lst">
+     <div class="adv" id="advq" style="display:none"><div class="ai"><i class="f7-icons">checkmark_seal_fill</i></div><div><b id="advqt">Your store is quiet now</b><span>Your quiet alert · just now</span></div></div>
+     <a href="/advisory/" class="adv" style="color:inherit;text-decoration:none"><div class="ai"><i class="f7-icons">speaker_2_fill</i></div><div><b>Expect longer queues on 5 Feb, CNY eve</b><span>All stores · posted 23 Jan</span></div></a>
+     <div class="adv"><div class="ai"><i class="f7-icons">wrench_fill</i></div><div><b>Self-checkout kiosk 2 under repair</b><span>FairPrice Bedok North · today 10:15am</span></div></div>
+     <div class="adv"><div class="ai"><i class="f7-icons">moon_fill</i></div><div><b>Weekdays 2pm to 4pm are usually quietest</b><span>Stores near you · past 8 weeks</span></div></div>
+    </div><div class="demo"></div></div>
+   <div id="t4" class="page-content tab"><div class="top"><h1>Store staff</h1><p id="stfp">Supervisor view</p></div>
+    <div class="alert"><h3><i class="f7-icons" style="color:#d97706">exclamationmark_triangle_fill</i>Rush in about 15 min</h3><p>27 shoppers came in over the last 10 minutes.</p><p>Counter wait likely to pass <b>8 min</b> by 6:20pm.</p>
+     <div class="grid grid-cols-2 grid-gap" style="margin-top:14px"><button class="button button-fill button-large" id="open3">Open counter 3</button><button class="button button-tonal button-large" id="nostaff">No staff free</button></div></div>
+    <div class="lst" id="ctrs"></div>
+    <div class="demo">One silent alert at a time. "No staff free" tells shoppers when it will be quieter.</div></div>
+  </div></div>
+  <button class="ny" id="ny"><i class="f7-icons" style="font-size:17px">map_fill</i>Map near you</button>
+ </div>
+</div>
+<div class="popup mp popup-map">
+ <div id="map"></div>
+ <div class="mload" id="mload"><i class="f7-icons" style="font-size:34px;color:var(--ac)">map</i><div class="prog"><i id="pg"></i></div><span id="pgt">Loading map of Singapore</span></div>
+ <div class="mtop"><div class="mhd"><button class="mclose" id="mclose" aria-label="Close map"><i class="f7-icons" style="font-size:20px">chevron_down</i></button><div class="mtitle">Near you<span id="mcount"></span></div></div>
+  <div class="fcs" id="chips"></div></div>
+ <button class="fab" id="loc" aria-label="Back to my location"><i class="f7-icons">location_fill</i></button>
+ <div class="pcard" id="pcard"></div>
+</div>
+</div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/framework7@8.3.4/framework7-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@protomaps/basemaps@5.7.0/dist/basemaps.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BR={'FairPrice':['#1f4ea3','FP'],'Sheng Siong':['#d6202a','SS'],'Cold Storage':['#0a7d58','CS'],'Giant':['#f26a1b','G'],'Prime':['#0f9d58','P'],'U Stars':['#283c8f','U★'],'Ang Mo':['#b91c1c','AM'],'HAO Mart':['#e11d48','HM'],'Don Don Donki':['#facc15','DK'],'Little Farms':['#4d7c0f','LF'],'Scarlett':['#be123c','SC']};
+const brand=b=>BR[b]||['#64748b',b.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()];
+const TOWN=[['Bedok North',1.3335,103.9275],['Bedok',1.324,103.93],['Tampines',1.353,103.945],['Pasir Ris',1.373,103.949],['Simei',1.343,103.953],['Changi',1.357,103.987],['Paya Lebar',1.318,103.892],['Geylang',1.318,103.887],['Marine Parade',1.302,103.907],['Hougang',1.371,103.892],['Sengkang',1.391,103.895],['Punggol',1.405,103.902],['Serangoon',1.35,103.873],['Ang Mo Kio',1.369,103.846],['Bishan',1.351,103.848],['Toa Payoh',1.334,103.85],['Novena',1.32,103.843],['Orchard',1.304,103.832],['City Hall',1.29,103.851],['Bukit Merah',1.282,103.823],['Queenstown',1.294,103.786],['Clementi',1.315,103.765],['Jurong East',1.333,103.742],['Jurong West',1.34,103.706],['Boon Lay',1.346,103.712],['Bukit Batok',1.349,103.75],['Bukit Panjang',1.378,103.762],['Choa Chu Kang',1.385,103.745],['Woodlands',1.436,103.786],['Yishun',1.429,103.835],['Sembawang',1.449,103.82],['Bukit Timah',1.33,103.8],['Kallang',1.311,103.866],['Holland Village',1.311,103.796],['Tengah',1.36,103.73],['Ngee Ann Poly',1.3331,103.7759]];
+const km=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b[1]-a[1]),dn=t(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(t(a[1]))*Math.cos(t(b[1]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const town=(lat,lng)=>{let best=TOWN[0],d=1e9;for(const t of TOWN){if(t[0]=='Ngee Ann Poly')continue;const x=km([lng,lat],[t[2],t[1]]);if(x<d){d=x;best=t}}return best[0]};
+const dist=d=>d<1?Math.round(d*100)*10+' m':d<10?d.toFixed(1)+' km':Math.round(d)+' km';
+const rnd=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const lvl=s=>!s.c?'n':s.c[1]<=3?'q':s.c[1]<=6?'m':'b';
+const LBL={q:'Quiet',m:'Moderate',b:'Busy',n:'No live estimate'};
+const COL={q:'#16a34a',m:'#f59e0b',b:'#ef4444',n:'#94a3b8'};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let BASE='',S=[],map=null,ME=[103.9275,1.3335],shown=10,sec=0;
+let st={fav:{},bell:{},nudge:false,c3:'Closed',filter:'all',loc:'Bedok North',recent:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
+const name=s=>esc(s.b+(s.br&&!s.br.toLowerCase().startsWith(s.b.toLowerCase())?' '+s.br:''));
+const logo=(b,sz)=>{const B=brand(b);return `<div class="lg" style="background:${B[0]};${b=='Don Don Donki'?'color:#111;':''}${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz/3.2)}px;border-radius:${Math.round(sz/3.4)}px`:''}">${esc(B[1])}</div>`};
+const rng=c=>c?c[0]+'–'+c[1]:'—';
+const pill=s=>`<span class="pill p${lvl(s)}">${s.c?rng(s.c)+' min':'No estimate'}</span>`;
+const fill=s=>s.c?Math.min(100,s.c[1]/12*100):30;
+function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col"><small>Counters</small><div class="big">${s.c?rng(s.c)+'<u>min</u>':'<span style="font-size:20px;color:var(--mut)">No estimate</span>'}</div><em>${s.c?s.op+' open':'Usual pattern: moderate now'}</em></div>
+ <div class="col"><small>Self-checkout</small><div class="big">${s.sc?rng(s.sc)+'<u>min</u>':'<span style="font-size:20px;color:var(--mut)">None</span>'}</div><em>${s.sc?'4 kiosks':'Not at this store'}</em></div></div>
+ <div class="load"><i style="width:${fill(s)}%;background:${COL[l]}"></i></div><div class="lrow"><span>Crowd: <b style="color:${COL[l]}">${LBL[l]}</b></span><span>About ${s.ins} shoppers inside</span></div>
+ <div class="exa"><button data-fav="${s.id}" class="${st.fav[s.id]?'on':''}">${favI(s.id)}</button><button data-bell="${s.id}" class="${st.bell[s.id]?'on':''}">${bellI(s.id)}</button>${go?`<button class="go" data-open="${s.id}">Details<i class="f7-icons" style="font-size:13px">chevron_right</i></button>`:''}</div>`}
+const favI=id=>`<i class="f7-icons" style="font-size:16px">${st.fav[id]?'star_fill':'star'}</i>${st.fav[id]?'Saved':'Save'}`;
+const bellI=id=>`<i class="f7-icons" style="font-size:16px">${st.bell[id]?'bell_fill':'bell'}</i>${st.bell[id]?'Alert on':'Alert me'}`;
+const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span></div>${pill(s)}<i class="f7-icons chev">chevron_down</i></button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
+function drawNear(){$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
+function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:40px;color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
+function drawCtrs(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
+function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);shown=10;save();drawNear();drawSaved();
+ if(map){map.getSource('me').setData({type:'Point',coordinates:ME});map.jumpTo({center:ME,zoom:14})}}
+/* ---------- pages ---------- */
+function storePage(id){const s=S.find(x=>x.id==id),l=lvl(s),near=s.id==BASE;
+ const base=[1,1.5,2,2.5,3,2,1.5,1.5,3,5,7,8,6,4,2];const w=base.map((v,i)=>Math.max(.6,v*(s.c?s.c[1]/7:.6)+(rnd(s.id+i)%10)/10));const mx=Math.max(...w);
+ return `<div class="page" data-name="store"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">${esc(s.b)}</div><div class="right"><a class="link" data-fav="${id}" aria-label="Save"><i class="f7-icons" style="color:${st.fav[id]?'#f59e0b':''}">${st.fav[id]?'star_fill':'star'}</i></a></div></div></div>
+ <div class="page-content">
+ <div class="sh">${logo(s.b,52)}<div style="min-width:0"><h2>${name(s)}</h2><span>${esc(s.addr||s.area)} · ${dist(s.d)}</span></div></div>
+ ${near&&st.nudge?`<div class="nudge"><b>Busy now, no extra counter free.</b><br>Usually quieter after <b>7:30pm</b>, about 2 to 4 min.</div>`:''}
+ <div class="hero ${l}" id="hero"><div class="t"><span>Counter wait now</span><span>${s.op?s.op+' counters open':''}</span></div>
+  <div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?' · try after 7:30pm':l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
+ <div class="upd"><span id="ago">Updated just now</span><button class="ib" id="ref" aria-label="Refresh"><i class="f7-icons" style="font-size:18px">arrow_clockwise</i></button></div>
+ <div class="acts"><button class="act${st.bell[id]?' on':''}" data-bell="${id}">${bellI(id)}</button><button class="act" data-go="${id}"><i class="f7-icons" style="font-size:18px">map_fill</i>On map</button></div>
+ <div class="card"><div class="kv"><span>Self-checkout</span><b>${s.sc?rng(s.sc)+' min':'<span style="color:var(--mut);font-weight:500">Not available</span>'}</b></div><div class="kv"><span>Shoppers inside</span><b>about ${s.ins}</b></div><div class="kv"><span>Distance</span><b>${dist(s.d)}</b></div></div>
+ <div class="card"><div class="ct"><b style="color:var(--ink);font-size:15px">Usual waits today</b><span>Quietest 2pm–4pm</span></div>
+  <div class="bars">${w.map((v,i)=>`<div class="bar${i==10?' now':''}" style="height:${v/mx*100}%;animation-delay:${i*25}ms"></div>`).join('')}</div>
+  <div class="hrs">${['8a','','10a','','12p','','2p','','4p','','6p','','8p','','10p'].map(h=>`<span>${h}</span>`).join('')}</div></div>
+ <div style="margin:12px"><button class="button button-large button-tonal" id="rate" style="height:52px;border-radius:16px">Just paid? Was this estimate right?</button></div>
+ <div class="demo" style="padding-bottom:30px">Location © OpenStreetMap contributors. Wait times are demo data.</div></div></div>`}
+const searchPage=()=>`<div class="page" data-name="search"><div class="page-content" style="padding-top:0">
+ <div class="sp-bar"><label class="sp-in"><i class="f7-icons" style="font-size:18px">search</i><input id="sq" placeholder="Supermarket, chain or area" autocomplete="off" enterkeyhint="search" aria-label="Search"><button class="sp-x" id="sx" aria-label="Clear">✕</button></label><a class="sp-c back" href="#">Cancel</a></div>
+ <div id="sres"></div></div></div>`;
+const legendPage=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">What the colours mean</div></div></div><div class="page-content">
+ <div class="lst" style="margin-top:14px">${[['q','Quiet','3 min or less at the counter'],['m','Moderate','4 to 6 min'],['b','Busy','7 min or more. Try a quieter time.'],['n','No estimate','No live data. We show the usual pattern instead.']].map(r=>`<div class="lgd"><span class="pill p${r[0]}" style="min-width:92px;text-align:center">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>
+ <div class="card" style="font-size:14px;line-height:1.55;color:#334155"><b style="color:var(--ink)">How we estimate the wait</b><br>The store's counters tell us how many people paid in the last few minutes and how many counters are open. A door counter tells us how many people just came in. No cameras, no personal data.<br><br>We show a range, not one number, because no estimate is perfect.</div></div></div>`;
+const advPage=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">Advisory</div></div></div><div class="page-content">
+ <div class="card" style="font-size:14.5px;line-height:1.6;color:#334155"><b style="font-size:18px;color:var(--ink)">CNY eve, Thursday 5 Feb</b><br><br>Supermarkets near you are usually busiest from 5pm to 9pm on the eve of Chinese New Year. Counter waits can reach 15 minutes or more.<br><br><b style="color:var(--ink)">Tips</b><br>• Shop before 11am or on 3 Feb.<br>• Turn on <b>Alert me</b> for your usual store.<br>• Use self-checkout where there is one.</div></div></div>`;
+const app=new Framework7({el:'#app',theme:'ios',darkMode:false,iosSwipeBack:true,touch:{tapHold:false},routes:[
+ {path:'/store/:id/',async({to,resolve}){resolve({content:storePage(to.params.id)})}},
+ {path:'/search/',async({resolve}){resolve({content:searchPage()})},options:{transition:'f7-fade'}},
+ {path:'/legend/',async({resolve}){resolve({content:legendPage()})}},
+ {path:'/advisory/',async({resolve}){resolve({content:advPage()})}}]});
+const R=()=>app.views.main.router;
+let nT;const notify=(h,m)=>{let e=$('ntf');if(!e){e=document.createElement('div');e.id='ntf';e.className='ntf';e.onclick=()=>e.classList.remove('on');document.querySelector('.screen').appendChild(e)}e.innerHTML=`<div class="ni"><i class="f7-icons" style="font-size:20px">cart_fill</i></div><div style="flex:1;min-width:0"><small>now</small><b>${esc(h)}</b><span>${esc(m)}</span></div>`;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(nT);nT=setTimeout(()=>e.classList.remove('on'),5000)};
+let tT;const toast=m=>{let e=$('tst');if(!e){e=document.createElement('div');e.id='tst';e.className='tst';document.querySelector('.screen').appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),1900)};
+const mpop=app.popup.create({el:'.popup-map',swipeToClose:false,animate:true});
+/* ---------- search ---------- */
+const hl=(t,q)=>{const s=esc(t);if(!q)return s;const i=t.toLowerCase().indexOf(q);return i<0?s:esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+function runSearch(){const q=$('sq').value.trim().toLowerCase();$('sx').style.display=q?'flex':'none';const out=$('sres');
+ if(!q){out.innerHTML=(st.recent.length?`<div class="sec"><b>Recent</b><button class="ib" id="clr">Clear</button></div><div class="sg">${st.recent.map(r=>`<button data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:'')+
+  `<div class="sec"><b>Chains</b></div><div class="sg">${['Sheng Siong','FairPrice','Prime','U Stars','Giant','Cold Storage','HAO Mart'].map(r=>`<button data-q="${r}">${r}</button>`).join('')}</div>`+
+  `<div class="sec"><b>Set your location</b></div><div class="lst">${TOWN.slice(0,8).map(t=>`<button class="arow" data-town="${esc(t[0])}"><div class="ai"><i class="f7-icons">location</i></div>${esc(t[0])}</button>`).join('')}</div><div class="demo" style="padding-bottom:24px">Type an area name to see more places.</div>`;return}
+ const T=TOWN.filter(t=>t[0].toLowerCase().includes(q)).slice(0,4);
+ const M=S.filter(s=>(s.b+' '+s.br+' '+s.area+' '+s.addr).toLowerCase().includes(q)).slice(0,30);
+ out.innerHTML=(T.length?`<div class="sec"><b>Areas</b></div><div class="lst">${T.map(t=>`<button class="arow" data-town="${esc(t[0])}"><div class="ai"><i class="f7-icons">location</i></div><div class="nm"><b>${hl(t[0],q)}</b><span>Show supermarkets near here</span></div></button>`).join('')}</div>`:'')+
+  (M.length?`<div class="sec"><b>Supermarkets</b><span style="font-size:12px;color:var(--mut)">${M.length==30?'Nearest 30':M.length}</span></div><div class="lst">${M.map(s=>`<button class="arow" data-open="${s.id}">${logo(s.b)}<div class="nm"><b>${hl(s.b+(s.br&&!s.br.toLowerCase().startsWith(s.b.toLowerCase())?' '+s.br:''),q)}</b><span>${hl(s.area,q)} · ${dist(s.d)}</span></div>${pill(s)}</button>`).join('')}</div>`:'')+
+  (!T.length&&!M.length?`<div class="emp">No supermarket or area matches “${esc(q)}”.<br>Try a chain like Sheng Siong or an area like Tampines.</div>`:'')+'<div style="height:30px"></div>'}
+const remember=q=>{q=q.trim();if(!q)return;st.recent=[q,...st.recent.filter(r=>r.toLowerCase()!=q.toLowerCase())].slice(0,5);save()};
+app.on('pageAfterIn',p=>{if(p.name=='search'){const i=$('sq');i.focus();i.addEventListener('input',runSearch);i.addEventListener('keydown',e=>{if(e.key=='Enter'){remember(i.value);i.blur()}});$('sx').onclick=()=>{i.value='';runSearch();i.focus()};runSearch()}});
+app.on('pageInit',p=>{if(p.name=='search')runSearch()});
+/* ---------- map ---------- */
+const CH=[['all','All'],['quiet','Quiet now'],['self','Self-checkout'],['Sheng Siong','Sheng Siong'],['FairPrice','FairPrice'],['Prime','Prime'],['U Stars','U Stars'],['Giant','Giant'],['Cold Storage','Cold Storage']];
+$('chips').innerHTML=CH.map(c=>`<button class="fc${c[0]=='all'?' on':''}" data-f="${c[0]}">${c[0]=='quiet'?'<span style="width:8px;height:8px;border-radius:50%;background:var(--q)"></span>':''}${c[1]}</button>`).join('');
+const pass=s=>{const f=st.filter;return f=='all'||(f=='quiet'?lvl(s)=='q':f=='self'?!!s.sc:s.b==f)};
+const geo=()=>({type:'FeatureCollection',features:S.filter(pass).map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lng,s.lat]},properties:{id:s.id,ic:'i-'+s.b.replace(/\W/g,'')+'-'+lvl(s)}}))});
+const mcount=()=>{$('mcount').textContent=S.filter(pass).length+' stores'};
+function card(id){const s=S.find(x=>x.id==id);if(!s){document.querySelector('.popup-map').classList.remove('has-card');return}
+ $('pcard').innerHTML=`<div class="rw" style="cursor:default">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${esc(s.area)} · ${dist(s.d)} · ${s.op?s.op+' counters open':'no live data'}</span></div>${pill(s)}</div><div class="exa"><button data-fav="${s.id}" class="${st.fav[s.id]?'on':''}">${favI(s.id)}</button><button data-bell="${s.id}" class="${st.bell[s.id]?'on':''}">${bellI(s.id)}</button><button class="go" data-open="${s.id}">Details<i class="f7-icons" style="font-size:13px">chevron_right</i></button></div>`;
+ document.querySelector('.popup-map').classList.add('has-card');if(map&&map.getSource('sel'))map.getSource('sel').setData({type:'Point',coordinates:[s.lng,s.lat]})}
+let mapP=null;
+function openMap(focus){mpop.open();mcount();if(!mapP)mapP=loadMap().catch(e=>{$('pgt').textContent='Map could not load. Check your connection.';mapP=null;console.error(e)});
+ mapP&&mapP.then(()=>{map.resize();if(focus){const s=S.find(x=>x.id==focus);map.flyTo({center:[s.lng,s.lat],zoom:16,duration:1200});card(focus)}})}
+async function pmSource(){
+ try{const t=await fetch('sg.pmtiles',{headers:{Range:'bytes=0-15'}});if(t.status==206&&/^bytes 0-15\//.test(t.headers.get('Content-Range')||'')&&t.headers.get('Content-Length')=='16'&&!location.hostname.match(/^(localhost|127\.)/)){$('pg').style.width='100%';return new pmtiles.PMTiles(new URL('sg.pmtiles',location.href).href)}}catch(e){}
+ const r=await fetch('sg.pmtiles');const tot=+r.headers.get('Content-Length')||27176808;const rd=r.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('pg').style.width=Math.min(100,got/tot*100)+'%';$('pgt').textContent='Loading map of Singapore · '+Math.round(got/tot*100)+'%'}
+ const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+ return new pmtiles.PMTiles({getKey:()=>'sg',getBytes:async(off,len)=>({data:buf.buffer.slice(off,off+len)})})}
+async function loadMap(){
+ const pm=await pmSource();const proto=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',proto.tile);proto.add(pm);
+ const base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+ map=new maplibregl.Map({container:'map',attributionControl:{compact:true},center:ME,zoom:14,minZoom:10.5,maxZoom:18,maxBounds:[[103.55,1.13],[104.15,1.5]],dragRotate:false,pitchWithRotate:false,
+  style:{version:8,glyphs:base+'fonts/{fontstack}/{range}.pbf',sprite:base+'sprites/light',sources:{protomaps:{type:'vector',url:'pmtiles://'+pm.source.getKey(),attribution:'© OpenStreetMap contributors · Protomaps'}},layers:basemaps.layers('protomaps',basemaps.namedFlavor('light'),{lang:'en'})}});
+ map.touchZoomRotate.disableRotation();
+ await new Promise(ok=>map.on('load',ok));
+ for(const b of new Set(S.map(s=>s.b)))for(const l of 'qmbn'){const nm='i-'+b.replace(/\W/g,'')+'-'+l;if(map.hasImage(nm))continue;const B=brand(b),cv=document.createElement('canvas'),z=2,Rr=24*z;cv.width=cv.height=Rr*2;const x=cv.getContext('2d');
+  x.beginPath();x.arc(Rr,Rr,Rr-1,0,7);x.fillStyle=COL[l];x.fill();x.beginPath();x.arc(Rr,Rr,Rr-6*z,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(Rr,Rr,Rr-8*z,0,7);x.fillStyle=B[0];x.fill();
+  x.fillStyle=b=='Don Don Donki'?'#111':'#fff';x.font=`800 ${(B[1].length>2?10:12)*z}px "Plus Jakarta Sans",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(B[1],Rr,Rr+1);
+  map.addImage(nm,x.getImageData(0,0,Rr*2,Rr*2),{pixelRatio:z})}
+ map.addSource('st',{type:'geojson',data:geo(),cluster:true,clusterRadius:44,clusterMaxZoom:14});
+ map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'cl',type:'circle',source:'st',filter:['has','point_count'],paint:{'circle-color':'#0f766e','circle-opacity':.94,'circle-radius':['step',['get','point_count'],16,10,20,30,25],'circle-stroke-width':5,'circle-stroke-color':'rgba(15,118,110,.22)'}});
+ map.addLayer({id:'cn',type:'symbol',source:'st',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Medium'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#fff'}});
+ map.addLayer({id:'selc',type:'circle',source:'sel',paint:{'circle-radius':30,'circle-color':'#0f766e','circle-opacity':.18}});
+ map.addLayer({id:'pt',type:'symbol',source:'st',filter:['!',['has','point_count']],layout:{'icon-image':['get','ic'],'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],12,.8,16,1]}});
+ map.addSource('me',{type:'geojson',data:{type:'Point',coordinates:ME}});
+ map.addLayer({id:'meh',type:'circle',source:'me',paint:{'circle-radius':18,'circle-color':'#2563eb','circle-opacity':.15}});
+ map.addLayer({id:'med',type:'circle',source:'me',paint:{'circle-radius':7,'circle-color':'#2563eb','circle-stroke-width':3,'circle-stroke-color':'#fff'}});
+ const pulse=t=>{const k=(t%2000)/2000;map.setPaintProperty('meh','circle-radius',8+k*22);map.setPaintProperty('meh','circle-opacity',.3*(1-k));requestAnimationFrame(pulse)};requestAnimationFrame(pulse);
+ map.on('click','cl',e=>{const f=e.features[0];map.getSource('st').getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:z+.3,duration:600}))});
+ map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['pt']})[0];if(f){map.easeTo({center:f.geometry.coordinates,duration:500});card(f.properties.id)}else if(!map.queryRenderedFeatures(e.point,{layers:['cl']}).length){document.querySelector('.popup-map').classList.remove('has-card');map.getSource('sel').setData({type:'FeatureCollection',features:[]})}});
+ for(const l of ['cl','pt']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
+ const ml=$('mload');ml.style.opacity=0;setTimeout(()=>ml.remove(),400)}
+/* ---------- data ---------- */
+fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h=rnd(id+r[0]);const lo=1+h%6,busy=(h>>3)%7==0;const c=(h>>5)%17==0?null:[lo,lo+2+(h>>7)%2+(busy?2:0)];
+  const tot=r[0]=='FairPrice'||r[0]=='Giant'?6:r[0]=='Sheng Siong'||r[0]=='Cold Storage'?5:3;
+  return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,ins:20+h%60}});
+ const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
+ const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.op='4 of 6';base.sc=[2,4];$('stfp').textContent='Supervisor view · '+base.b+(base.br?' '+base.br:'')+' Bedok North'}
+ drawNear();drawSaved();drawCtrs()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+/* ---------- events ---------- */
+$('sbox').onclick=()=>R().navigate('/search/');
+$('locb').onclick=()=>R().navigate('/search/');
+$('more').onclick=()=>{shown+=10;drawNear()};
+$('ny').onclick=()=>openMap();
+$('mclose').onclick=()=>mpop.close();
+$('loc').onclick=()=>{if(map)map.flyTo({center:ME,zoom:15,duration:1200,essential:true});toast('Showing '+st.loc+' (demo location)')};
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;st.filter=c.dataset.f;document.querySelectorAll('.fc').forEach(x=>x.classList.toggle('on',x==c));mcount();if(map)map.getSource('st').setData(geo())});
+function refreshAll(done){document.querySelectorAll('#near,#saved').forEach(x=>x.classList.add('skel'));setTimeout(()=>{document.querySelectorAll('#near,#saved').forEach(x=>x.classList.remove('skel'));sec=0;$('agoall').textContent='Updated just now';done&&done()},900)}
+$('refall').onclick=()=>refreshAll(()=>toast('Waits updated'));
+app.on('ptrRefresh',(el,done)=>refreshAll(done));
+app.on('tabShow',t=>{$('ny').style.display=t.id=='t1'||t.id=='t2'?'flex':'none';if(t.id=='t3')$('nb').style.display='none'});
+const syncBtns=(attr,id,html,on)=>document.querySelectorAll(`[${attr}="${id}"]`).forEach(b=>{if(b.classList.contains('link')){b.innerHTML=`<i class="f7-icons" style="color:${on?'#f59e0b':''}">${on?'star_fill':'star'}</i>`;return}b.classList.toggle('on',on);b.innerHTML=html});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-fav],[data-bell],[data-go],[data-open],[data-town],[data-q],#clr,#rate,#ref,#open3,#nostaff');if(!t)return;
+ if(t.dataset.tog){const it=t.closest('.it');const was=it.classList.contains('open');it.parentNode.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open'));if(!was)it.classList.add('open');return}
+ if(t.dataset.fav){const id=t.dataset.fav;if(st.fav[id])delete st.fav[id];else st.fav[id]=1;save();syncBtns('data-fav',id,favI(id),!!st.fav[id]);toast(st.fav[id]?'Saved. Find it in the Saved tab.':'Removed from Saved');const op=document.querySelector('#saved .it.open');drawSaved();return}
+ if(t.dataset.bell){const id=t.dataset.bell;if(st.bell[id])delete st.bell[id];else st.bell[id]=1;save();syncBtns('data-bell',id,t.classList.contains('act')?bellI(id):bellI(id),!!st.bell[id]);toast(st.bell[id]?'We will tell you when it gets quiet':'Alert off');
+  if(st.bell[id]){const s=S.find(x=>x.id==id);setTimeout(()=>{if(!st.bell[id])return;$('advq').style.display='flex';$('advqt').textContent=s.b+' is quiet now, 1–3 min';$('nb').style.display='';notify(s.b+' '+s.area+' is quiet now','Counter wait 1–3 min. Good time to go.')},6000)}return}
+ if(t.dataset.open){const id=t.dataset.open;if(t.closest('.popup-map')){mpop.close();setTimeout(()=>R().navigate('/store/'+id+'/'),250)}else{if(t.closest('[data-name="search"]'))remember($('sq').value);R().navigate('/store/'+id+'/')}return}
+ if(t.dataset.go){openMap(t.dataset.go);return}
+ if(t.dataset.town){const x=TOWN.find(y=>y[0]==t.dataset.town);setLoc(x[0],x[1],x[2]);R().back();app.tab.show('#t1');toast('Showing supermarkets near '+x[0]);return}
+ if(t.dataset.q){$('sq').value=t.dataset.q;runSearch();return}
+ if(t.id=='clr'){st.recent=[];save();runSearch();return}
+ if(t.id=='ref'){const h=$('hero');h.classList.add('skel');setTimeout(()=>{h.classList.remove('skel');$('ago').textContent='Updated just now';toast('Wait updated')},800);return}
+ if(t.id=='rate'){const ok=()=>toast('Thanks. This makes the estimates better.');app.actions.create({buttons:[[{text:'How long did you actually wait?',label:true},{text:'About right',onClick:ok},{text:'Longer than shown',onClick:ok},{text:'Shorter than shown',onClick:ok}],[{text:'Cancel',color:'red'}]]}).open();return}
+ if(t.id=='open3'){st.c3='Opening';drawCtrs();toast('Counter 3 marked as opening');return}
+ if(t.id=='nostaff'){st.nudge=true;toast('Shoppers now see "quieter after 7:30pm" for this store');return}});
+app.on('pageBeforeIn',p=>{if(p.name=='store')sec=0});
+setInterval(()=>{sec+=15;const txt='Updated '+(sec<60?sec+' s':Math.floor(sec/60)+' min')+' ago';const a=$('ago');if(a)a.textContent=txt;$('agoall').textContent=txt},15000);
+}
+</script>
+</body>
+</html>
