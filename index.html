@@ -247,6 +247,26 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
 .fld{display:flex;flex-direction:column;gap:4px;margin:0 16px 12px}
 .fld label{font-size:12px;font-weight:700;color:var(--mut)}
 .fld div{height:50px;border-radius:14px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:15px;border:1px solid var(--line)}
+
+.lv{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid var(--line)}.lv:first-child{border-top:0}
+.lv .ai{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.lv .tx{flex:1;min-width:0}.lv .tx b{display:block;font-size:14px;line-height:1.3}.lv .tx span{font-size:12px;color:var(--mut)}
+.lv .rm{border:0;background:#f1f5f9;color:var(--ink);font-weight:700;font-size:12px;border-radius:10px;height:30px;padding:0 10px;cursor:pointer;width:auto;margin:0;flex:none}
+.pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pls button{border:1px solid var(--line);background:#fff;border-radius:999px;height:32px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;width:auto;margin:0;transition:all .2s}
+.pls button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:14px}
+.inp{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;color:var(--ink);background:#f8fafc;outline:0;resize:none}
+.inp:focus{border-color:var(--ac);background:#fff}
+.pv{margin-top:14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px 12px;font-size:13px}
+.pv b{display:block;font-size:13.5px}
+.post{width:100%;margin:14px 0 0;height:48px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.post:disabled{opacity:.4}
+.bmh{display:flex;align-items:center;gap:12px;cursor:pointer}
+.bmh .tx{flex:1}.bmh .tx b{display:block;font-size:15px}.bmh .tx span{font-size:12.5px;color:var(--mut)}
+.bmh.on .sw{background:var(--ac)}.bmh.on .sw::after{transform:translateX(20px)}
+.snote{margin:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px 14px;font-size:13.5px;color:#9a3412;line-height:1.45}
+.snote b{color:#7c2d12}
 </style>
 </head>
 <body>
@@ -266,7 +286,7 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
     <div class="hdr"><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:14px;color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:11px;color:var(--mut)">chevron_down</i></button></div>
      <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:18px">search</i>Supermarket, chain or area</button></div>
     <button class="best" id="best"></button>
-    <a href="/advisory/" class="adv1" id="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:14px">chevron_right</i></a>
+    <a href="/advisory/" class="adv1" id="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1" id="adv1t">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:14px">chevron_right</i></a>
     <div class="note"><span>Estimates may change.</span><a href="/legend/">Colour guide</a></div>
     <div class="sec"><b>Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:16px">arrow_clockwise</i></button></div>
     <div class="lst" id="near"></div>
@@ -277,7 +297,7 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
    <div id="t3" class="page-content tab"><div class="top"><h1>Updates</h1><p>Store notices and your quiet alerts</p></div>
     <div class="lst">
      <div class="adv" id="advq" style="display:none"><div class="ai"><i class="f7-icons">checkmark_seal_fill</i></div><div><b id="advqt">Your store is quiet now</b><span>Your quiet alert · just now</span></div></div>
-     <a href="/advisory/" class="adv" style="color:inherit;text-decoration:none"><div class="ai"><i class="f7-icons">speaker_2_fill</i></div><div><b>Expect longer queues on 5 Feb, CNY eve</b><span>All stores · posted 23 Jan</span></div></a>
+     <div id="updn" style="display:contents"></div>
      <div class="adv"><div class="ai"><i class="f7-icons">wrench_fill</i></div><div><b>Self-checkout kiosk 2 under repair</b><span>FairPrice Bedok North · today 10:15am</span></div></div>
      <div class="adv"><div class="ai"><i class="f7-icons">moon_fill</i></div><div><b>Weekdays 2pm to 4pm are usually quietest</b><span>Stores near you · past 8 weeks</span></div></div>
     </div><div class="demo"></div></div>
@@ -323,8 +343,12 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
   <div class="stp" id="sp3">
    <div class="sec" style="margin-top:14px"><b>Entrance screen</b><span style="font-size:12px;color:var(--mut)">Live preview</span></div>
    <div class="tv"><div class="tvi" id="tvi"></div></div><div class="stand"></div>
-   <div class="sec" style="margin-top:14px"><b>Messages to shoppers</b></div>
-   <div class="lst" id="togs"></div>
+   <div class="sec" style="margin-top:14px"><b>Live on your store</b><span id="lvc" style="font-size:12px;color:var(--mut)"></span></div>
+   <div class="lst" id="live"></div>
+   <div class="sec"><b>Busy mode</b></div>
+   <div class="card" id="busyc"></div>
+   <div class="sec"><b>Post a notice</b></div>
+   <div class="card" id="comp"></div>
    <div class="sec"><b>Shoppers see in the app</b></div>
    <div class="lst" id="sprev"></div>
    <div class="demo" style="padding-bottom:16px">Shoppers never see staff names or exact queue counts.</div>
@@ -362,7 +386,17 @@ const LBL={q:'Quiet',m:'Moderate',b:'Busy',n:'No live estimate'};
 const COL={q:'#16a34a',m:'#f59e0b',b:'#ef4444',n:'#94a3b8'};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let BASE='',S=[],map=null,ME=[103.9275,1.3335],shown=10,sec=0;
-let st={fav:{},bell:{},nudge:false,adv:true,kfault:false,filter:'all',loc:'Bedok North',recent:[]};
+let st={fav:{},bell:{},busy:false,busyDur:'quieter',kfault:false,filter:'all',loc:'Bedok North',recent:[]};
+let NT=[{id:'n1',tpl:'festive',title:'CNY eve: expect longer queues',text:'Busiest from 5pm to 9pm on 5 Feb. Shop before 11am or use self-checkout.',app:true,scr:true,ends:'Until 5 Feb',posted:'23 Jan'}],nid=2;
+let CS={tpl:'festive',app:true,scr:true,end:'today'};
+const TPL={festive:['Festive rush','Expect longer queues from 5pm','Shop earlier in the day or use self-checkout.'],hours:['Opening hours','Opening hours change','We open 8am to 6pm this Sunday.'],service:['Service down','NETS at counter 2 is down','Cash and other cards still work. Other counters take NETS.'],custom:['Custom','','']};
+const ENDS={today:'Until closing today','3d':'For 3 days',until:'Until removed'};
+const qtime=()=>{const n=CT.filter(c=>c.s=='open').length;return n>=5?'6:45pm':n==4?'7:40pm':'8:10pm'};
+const busyEnd=()=>st.busyDur=='30'?'6:35pm':st.busyDur=='60'?'7:05pm':qtime();
+const busyOn=()=>st.busy;
+function liveList(){const L=[];if(st.busy)L.push({id:'busy',kind:'busy',title:'Busy now · quieter after '+qtime(),text:'No extra counter free right now.',app:true,scr:true,ends:'Ends '+busyEnd(),src:'Busy mode'});
+ if(st.kfault)L.push({id:'kf',kind:'auto',title:'Self-checkout kiosk 2 out of service',text:'The other 3 kiosks are working.',app:true,scr:true,ends:'Until fixed',src:'From Counters'});
+ return L.concat(NT.map(n=>({...n,kind:'staff',src:'Posted by staff',ends:n.ends})))}
 let CT=[{s:'open',q:5},{s:'open',q:4},{s:'closed',q:0},{s:'open',q:5},{s:'open',q:3},{s:'closed',q:0}],handled=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
@@ -380,10 +414,10 @@ function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col
  <div class="exa"><button data-fav="${s.id}" class="${st.fav[s.id]?'on':''}">${favI(s.id)}</button><button data-bell="${s.id}" class="${st.bell[s.id]?'on':''}">${bellI(s.id)}</button>${go?`<button class="go" data-open="${s.id}">Details<i class="f7-icons" style="font-size:13px">chevron_right</i></button>`:''}</div>`}
 const favI=id=>`<i class="f7-icons" style="font-size:16px">${st.fav[id]?'star_fill':'star'}</i>${st.fav[id]?'Saved':'Save'}`;
 const bellI=id=>`<i class="f7-icons" style="font-size:16px">${st.bell[id]?'bell_fill':'bell'}</i>${st.bell[id]?'Alert on':'Alert me'}`;
-const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}${s.id==BASE&&st.nudge?'<span style="color:#b45309;font-weight:700;font-size:12px;margin-top:3px">No extra counter free · quieter after 7:30pm</span>':''}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
+const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}${s.id==BASE&&st.busy?'<span style="color:#b45309;font-weight:700;font-size:12px;margin-top:3px">Busy · quieter after '+qtime()+'</span>':''}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
 function drawBest(){const C=S.slice(0,12).filter(s=>s.c);if(!C.length){$('best').style.display='none';return}const b=C.slice().sort((x,y)=>x.c[1]-y.c[1]||x.d-y.d)[0];const avg=Math.round(S.slice(0,12).reduce((a,s)=>a+s.p,0)/12);
  $('best').dataset.open=b.id;$('best').innerHTML=`<div class="k">Best nearby right now</div><div class="r"><div style="min-width:0"><div class="s1">${name(b)}</div><div class="s2">${dist(b.d)} · ${esc(b.area)} · ${b.p}% full</div></div><div class="w">${rng(b.c)}<small>min</small></div></div><div class="f"><span>Area crowd ${avg}%</span><span>${avg>65?'Busier':'Quieter'} than usual</span></div>`}
-function drawNear(){drawBest();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
+function drawNear(){drawBest();if(typeof drawShopNotices=='function'&&$('updn'))drawShopNotices();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
 function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:40px;color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
 function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
 function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);shown=10;save();drawNear();drawSaved();
@@ -394,7 +428,7 @@ function storePage(id){const s=S.find(x=>x.id==id),l=lvl(s),near=s.id==BASE;
  return `<div class="page" data-name="store"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">${esc(s.b)}</div><div class="right"><a class="link" data-fav="${id}" aria-label="Save"><i class="f7-icons" style="color:${st.fav[id]?'#f59e0b':''}">${st.fav[id]?'star_fill':'star'}</i></a></div></div></div>
  <div class="page-content">
  <div class="sh">${logo(s.b,52)}<div style="min-width:0"><h2>${name(s)}</h2><span>${esc(s.addr||s.area)} · ${dist(s.d)}</span></div></div>
- ${near&&st.nudge?`<div class="nudge"><b>Busy now, no extra counter free.</b><br>Usually quieter after <b>7:30pm</b>, about 2 to 4 min.</div>`:''}
+ ${near?liveList().filter(n=>n.app).map(n=>`<div class="snote"><b>${esc(n.title)}</b><br>${esc(n.text)}${n.kind=='busy'?' Forecast wait then: about 2 to 4 min.':''}</div>`).join(''):''}
  <div class="hero ${l}" id="hero"><div class="t"><span>Counter wait now</span><span>${s.op?s.op+' counters open':''}</span></div>
   <div class="hr2"><div><div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?' · try after 7:30pm':l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
   <div class="gauge"><svg width="86" height="86"><circle class="bg" cx="43" cy="43" r="37"/><circle class="fg" cx="43" cy="43" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" data-off="${232.5*(1-s.p/100)}"/></svg><div><b>${s.p}%</b><small>${s.c?'full':'usual'}</small></div></div></div></div>
@@ -414,13 +448,14 @@ const legendPage=()=>`<div class="page"><div class="navbar"><div class="navbar-b
  <div class="lst" style="margin-top:14px">${[['q','Quiet','3 min or less at the counter'],['m','Moderate','4 to 6 min'],['b','Busy','7 min or more. Try a quieter time.'],['n','No estimate','No live data. We show the usual pattern instead.']].map(r=>`<div class="lgd"><span class="pill p${r[0]}" style="min-width:92px;text-align:center">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>
  <div class="card" style="font-size:14px;line-height:1.55;color:#334155"><b style="color:var(--ink)">Crowd %</b><br>How full the store is now, compared with its busiest normal hour (100%). Shown as a short bar under each store.</div>
  <div class="card" style="font-size:14px;line-height:1.55;color:#334155"><b style="color:var(--ink)">How we estimate the wait</b><br>The store's counters tell us how many people paid in the last few minutes and how many counters are open. A door counter tells us how many people just came in. No cameras, no personal data.<br><br>We show a range, not one number, because no estimate is perfect.</div></div></div>`;
-const advPage=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">Advisory</div></div></div><div class="page-content">
+const advPageOld=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">Advisory</div></div></div><div class="page-content">
  <div class="card" style="font-size:14.5px;line-height:1.6;color:#334155"><b style="font-size:18px;color:var(--ink)">CNY eve, Thursday 5 Feb</b><br><br>Supermarkets near you are usually busiest from 5pm to 9pm on the eve of Chinese New Year. Counter waits can reach 15 minutes or more.<br><br><b style="color:var(--ink)">Tips</b><br>• Shop before 11am or on 3 Feb.<br>• Turn on <b>Alert me</b> for your usual store.<br>• Use self-checkout where there is one.</div></div></div>`;
 const app=new Framework7({el:'#app',theme:'ios',darkMode:false,iosSwipeBack:true,touch:{tapHold:false},routes:[
  {path:'/store/:id/',async({to,resolve}){resolve({content:storePage(to.params.id)})}},
  {path:'/search/',async({resolve}){resolve({content:searchPage()})},options:{transition:'f7-fade'}},
  {path:'/legend/',async({resolve}){resolve({content:legendPage()})}},
  {path:'/advisory/',async({resolve}){resolve({content:advPage()})}},
+ {path:'/advisory/:id/',async({to,resolve}){resolve({content:advPage(to.params.id)})}},
  {path:'/staff-login/',async({resolve}){resolve({content:loginPage()})}}]});
 const R=()=>app.views.main.router;
 let nT;const notify=(h,m)=>{let e=$('ntf');if(!e){e=document.createElement('div');e.id='ntf';e.className='ntf';e.onclick=()=>e.classList.remove('on');document.querySelector('.screen').appendChild(e)}e.innerHTML=`<div class="ni"><i class="f7-icons" style="font-size:20px">cart_fill</i></div><div style="flex:1;min-width:0"><small>now</small><b>${esc(h)}</b><span>${esc(m)}</span></div>`;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(nT);nT=setTimeout(()=>e.classList.remove('on'),5000)};
@@ -489,9 +524,27 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- drawNear();drawSaved();drawStaff()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ drawNear();drawSaved();drawStaff();drawComp()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
+const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
+const advPage=id=>{const n=NT.find(x=>x.id==id)||NT[0];if(!n)return advPageOld();return `<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">Store notice</div></div></div><div class="page-content">
+ <div class="card" style="font-size:14.5px;line-height:1.6;color:#334155"><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${logo('Sheng Siong',36)}<div><b style="color:var(--ink)">${esc(sName())}</b><div style="font-size:12px;color:var(--mut)">Posted ${esc(n.posted)} · ${esc(n.ends)}</div></div></div><b style="font-size:18px;color:var(--ink)">${esc(n.title)}</b><br>${esc(n.text)}</div>
+ <div class="demo">Notices are written by store staff and end on their own.</div></div></div>`};
+function drawShopNotices(){const A=NT.filter(n=>n.app);const a=$('adv1');if(A.length&&S.slice(0,10).some(s=>s.id==BASE)){a.style.display='flex';a.setAttribute('href','/advisory/'+A[0].id+'/');$('adv1t').textContent=sName()+': '+A[0].title}else a.style.display='none';
+ $('updn').innerHTML=A.map(n=>`<a href="/advisory/${n.id}/" class="adv" style="color:inherit;text-decoration:none"><div class="ai"><i class="f7-icons">speaker_2_fill</i></div><div><b>${esc(n.title)}</b><span>${esc(sName())} · posted ${esc(n.posted)}</span></div></a>`).join('')}
+function drawComp(){const v=(id,d)=>{const e=$(id);return e?e.value:d};const T=TPL[CS.tpl];
+ $('comp').innerHTML=`<div style="font-size:13px;color:var(--mut)">Start from a template, then edit.</div>
+ <div class="pls">${Object.entries(TPL).map(([k,x])=>`<button data-tpl="${k}" class="${CS.tpl==k?'on':''}">${x[0]}</button>`).join('')}</div>
+ <label class="lbl" for="ntitle">Heading</label><input class="inp" id="ntitle" maxlength="48" placeholder="Short heading shoppers see first" value="${esc(T[1])}">
+ <label class="lbl" for="ntext">Message</label><textarea class="inp" id="ntext" rows="2" maxlength="140" placeholder="One or two short sentences">${esc(T[2])}</textarea>
+ <span class="lbl">Show on</span><div class="pls"><button data-wh="app" class="${CS.app?'on':''}">Shopper app</button><button data-wh="scr" class="${CS.scr?'on':''}">Entrance screen</button></div>
+ <span class="lbl">Ends</span><div class="pls">${Object.entries(ENDS).map(([k,x])=>`<button data-en="${k}" class="${CS.end==k?'on':''}">${x}</button>`).join('')}</div>
+ <div class="pv" id="npv"></div><button class="post" data-post="1" id="npost">Post notice</button>`;
+ compPv()}
+function compPv(){const h=$('ntitle').value.trim(),m=$('ntext').value.trim();$('npv').innerHTML=`<span style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7">Preview</span><b>${esc(h||'Your heading')}</b>${esc(m||'Your message')}`;$('npost').disabled=!h||(!CS.app&&!CS.scr)}
+document.addEventListener('input',e=>{if(e.target.id=='ntitle'||e.target.id=='ntext')compPv()});
+
 const openN=()=>CT.filter(c=>c.s=='open').length;
 const waitFor=n=>n>=6?[3,5]:n==5?[4,6]:n==4?[6,9]:n==3?[8,12]:[10,15];
 function applyStore(){const s=S.find(x=>x.id==BASE);if(!s)return;const n=openN();s.c=waitFor(n);s.op=n+' of 6';s.sc=st.kfault?[3,5]:[2,4];s.p=n>=5?78:86;drawNear();drawSaved()}
@@ -507,27 +560,36 @@ function drawStaff(){const n=openN(),w=waitFor(n);
  const fc=$('fcard');fc.classList.toggle('ok',handled);
  fc.innerHTML=handled?`<h3><i class="f7-icons" style="color:var(--ac)">checkmark_seal_fill</i>Rush handled</h3><p>With ${n} counters open, the forecast wait stays under 8 min for the next hour.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>`
  :`<h3><i class="f7-icons" style="color:#d97706">exclamationmark_triangle_fill</i>Rush in about 15 min</h3><p>27 shoppers came in over the last 10 minutes, 40% more than usual for 6pm. Counter wait is forecast to pass <b>8 min</b> by 6:20pm.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>
-  <div class="btns"><button class="b1" data-act="open">${CT[2].s=='opening'?'Opening…':'Open counter 3'}</button><button class="b2" data-act="nostaff">${st.nudge?'Shoppers told ✓':'No staff free'}</button></div>`;
+  <div class="btns"><button class="b1" data-act="open">${CT[2].s=='opening'?'Opening…':'Open counter 3'}</button><button class="b2" data-act="nostaff">${st.busy?'Busy mode on ✓':'Busy mode'}</button></div>`;
  $('sdot').style.display=handled?'none':'';
- const ev=[['6:05pm',handled?'Rush alert handled. Counter 3 opened.':st.nudge?'No staff free. Shoppers told "quieter after 7:30pm".':'Rush alert sent to you. Waiting for action.'],['1:40pm','Lunch rush passed. Counter 5 closed.'],['12:10pm','Rush alert handled in 1 min. Counter 5 opened.'],['10:15am','Self-checkout kiosk 2 reported faulty.'],['8:00am','Store opened. 3 counters open.']];
+ const ev=[['6:05pm',handled?'Rush alert handled. Counter 3 opened.':st.busy?'Busy mode on. Shoppers told "quieter after '+qtime()+'".':'Rush alert sent to you. Waiting for action.'],['1:40pm','Lunch rush passed. Counter 5 closed.'],['12:10pm','Rush alert handled in 1 min. Counter 5 opened.'],['10:15am','Self-checkout kiosk 2 reported faulty.'],['8:00am','Store opened. 3 counters open.']];
  $('tline').innerHTML=ev.map(e=>`<div><span>${e[0]}</span>${e[1]}</div>`).join('');
  $('cgrid').innerHTML=CT.map((c,i)=>`<button class="ctr" data-ctr="${i}"><div class="h"><b>Counter ${i+1}</b><span class="chip2 c-${c.s}">${c.s=='open'?'Open':c.s=='opening'?'Opening':'Closed'}</span></div><div class="q">${c.s=='open'?c.q+' in queue':c.s=='opening'?'Staff on the way':'Not staffed'}</div><div class="qd">${c.s=='open'?Array.from({length:c.q},()=>'<i></i>').join(''):''}</div></button>`).join('');
  $('kgrid').innerHTML=[1,2,3,4].map(k=>{const f=k==2&&st.kfault;return `<button class="ctr" data-kiosk="${k}"><div class="h"><b>Kiosk ${k}</b><span class="chip2 c-${f?'fault':'open'}">${f?'Fault':'Working'}</span></div><div class="q">${f?'Shoppers are told it is down':'In use'}</div></button>`}).join('');
- const T=[['nudge','No staff free notice','Tell shoppers when it will be quieter (after 7:30pm)'],['adv','CNY eve advisory','Warn shoppers about longer queues on 5 Feb'],['kfault','Kiosk 2 out of service','Shown on the store page and entrance screen']];
- $('togs').innerHTML=T.map(x=>`<div class="tog${st[x[0]]?' on':''}" data-tg="${x[0]}"><div class="tx"><b>${x[1]}</b><span>${x[2]}</span></div><div class="sw"></div></div>`).join('');
+ const LV=liveList();$('lvc').textContent=LV.length+' active';
+ $('live').innerHTML=LV.length?LV.map(n=>`<div class="lv"><div class="ai" style="background:${n.kind=='busy'?'#fef3c7;color:#b45309':n.kind=='auto'?'#fee2e2;color:#b91c1c':'#ccfbf1;color:#0f766e'}"><i class="f7-icons" style="font-size:18px">${n.kind=='busy'?'timer':n.kind=='auto'?'wrench_fill':'speaker_2_fill'}</i></div><div class="tx"><b>${esc(n.title)}</b><span>${n.src} · ${esc(n.ends)} · ${[n.app?'App':'',n.scr?'Screen':''].filter(Boolean).join(' + ')}</span></div><button class="rm" data-rm="${n.id}">${n.kind=='auto'?'Fixed':'End'}</button></div>`).join(''):'<div class="emp" style="padding:20px">Nothing showing. Shoppers just see the live wait.</div>';
+ $('busyc').innerHTML=`<div class="bmh${st.busy?' on':''}" data-busy="1"><div class="tx"><b>${st.busy?'Busy mode is on':'Turn on Busy mode'}</b><span>Use when you can't open another counter. Shoppers see "quieter after ${qtime()}", worked out from the forecast.</span></div><div class="sw"></div></div>
+ <span class="lbl">How long</span><div class="pls">${[['30','30 min'],['60','1 hour'],['quieter','Until quieter ('+qtime()+')']].map(d=>`<button data-bd="${d[0]}" class="${st.busyDur==d[0]?'on':''}">${d[1]}</button>`).join('')}</div>`;
+ drawShopNotices();
  const s=S.find(x=>x.id==BASE);if(s){$('sprev').innerHTML=item(s);}
- $('tvi').innerHTML=`<div class="a"><span>Sheng Siong · Bedok North</span><span>6:05pm</span></div><div class="m"><div><small>Counters</small><b>${w[0]}–${w[1]}</b> <small style="display:inline">min</small></div><div><small>Self-checkout</small><b>${st.kfault?'3–5':'2–4'}</b> <small style="display:inline">min</small></div></div><div class="n">${st.nudge?'Busy now. Quieter after 7:30pm.':st.kfault?'Kiosk 2 is out of service today.':n>=5?'Extra counter open. Thanks for waiting.':'Self-checkout is usually faster right now.'}</div>`;
- $('adv1').style.display=st.adv?'flex':'none';
+ $('tvi').innerHTML=`<div class="a"><span>Sheng Siong · Bedok North</span><span>6:05pm</span></div><div class="m"><div><small>Counters</small><b>${w[0]}–${w[1]}</b> <small style="display:inline">min</small></div><div><small>Self-checkout</small><b>${st.kfault?'3–5':'2–4'}</b> <small style="display:inline">min</small></div></div><div class="n">${(()=>{const s=liveList().find(x=>x.scr);return s?esc(s.title):n>=5?'Extra counter open. Thanks for waiting.':'Self-checkout is usually faster right now.'})()}</div>`;
+
  const td=[2,2,3,4,6,4,3,2,3,5,8,7],us=[2,3,3,4,5,4,3,3,4,6,7,8],W=320,H=130,bw=(W-40)/12,y=v=>H-20-v/10*(H-34);
  $('ins').innerHTML=`<svg class="fsvg" viewBox="0 0 ${W} ${H}">${[0,5,10].map(v=>`<line x1="28" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="0" y="${y(v)+3}" font-size="10" fill="#94a3b8" font-family="Plus Jakarta Sans">${v}m</text>`).join('')}${td.map((v,i)=>`<rect x="${32+i*bw+3}" y="${y(v)}" width="${bw-6}" height="${H-20-y(v)}" rx="4" fill="${i==11?'#0f766e':v>=8?'#fca5a5':'#99f6e4'}"/>`).join('')}<path d="${us.map((v,i)=>(i?'L':'M')+(32+i*bw+bw/2)+' '+y(v)).join(' ')}" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>${['8a','10a','12p','2p','4p','6p'].map((l,i)=>`<text x="${32+i*2*bw+bw/2}" y="${H-4}" font-size="10" fill="#64748b" text-anchor="middle" font-family="Plus Jakarta Sans">${l}</text>`).join('')}</svg>`}
-$('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[data-act],[data-ctr],[data-kiosk],[data-tg],#sout');if(!t)return;
+$('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[data-act],[data-ctr],[data-kiosk],[data-busy],[data-bd],[data-tpl],[data-wh],[data-en],[data-post],[data-rm],#sout');if(!t)return;
  if(t.id=='sout'){$('staff').classList.remove('on');toast('Signed out. Back to the shopper app.');return}
  if(t.dataset.sp){document.querySelectorAll('#stn button').forEach(b=>b.classList.toggle('on',b==t));document.querySelectorAll('.stp').forEach(p=>p.classList.toggle('on',p.id==t.dataset.sp));document.querySelector('.stb').scrollTop=0;return}
  if(t.dataset.act=='open'){if(CT[2].s!='closed')return;CT[2].s='opening';drawStaff();toast('Counter 3 asked to open');setTimeout(()=>{CT[2]={s:'open',q:1};handled=true;applyStore();drawStaff();const w=waitFor(openN());notify('Counter 3 is open','Shoppers now see '+w[0]+'–'+w[1]+' min.')},3000);return}
- if(t.dataset.act=='nostaff'){st.nudge=!st.nudge;applyStore();drawStaff();toast(st.nudge?'Shoppers now see "quieter after 7:30pm"':'Notice removed');return}
+ if(t.dataset.act=='nostaff'){st.busy=!st.busy;st.busyDur='quieter';applyStore();drawStaff();toast(st.busy?'Busy mode on. Shoppers see "quieter after '+qtime()+'"':'Busy mode off');return}
  if(t.dataset.ctr){const c=CT[+t.dataset.ctr];if(c.s=='opening')return;if(c.s=='open'){c.s='closed';c.q=0}else{c.s='open';c.q=1}handled=openN()>=5;applyStore();drawStaff();toast('Counter '+(+t.dataset.ctr+1)+(c.s=='open'?' opened':' closed')+'. Shoppers see '+waitFor(openN()).join('–')+' min.');return}
  if(t.dataset.kiosk){if(t.dataset.kiosk!='2'){toast('Kiosk '+t.dataset.kiosk+' is working');return}st.kfault=!st.kfault;applyStore();drawStaff();toast(st.kfault?'Kiosk 2 marked as faulty':'Kiosk 2 back in service');return}
- if(t.dataset.tg){const k=t.dataset.tg;st[k]=!st[k];applyStore();drawStaff();return}});
+ if(t.dataset.busy){st.busy=!st.busy;applyStore();drawStaff();toast(st.busy?'Busy mode on until '+busyEnd():'Busy mode off');return}
+ if(t.dataset.bd){st.busyDur=t.dataset.bd;applyStore();drawStaff();if(st.busy)toast('Busy mode now ends '+busyEnd());return}
+ if(t.dataset.tpl){CS.tpl=t.dataset.tpl;drawComp();return}
+ if(t.dataset.wh){CS[t.dataset.wh]=!CS[t.dataset.wh];t.classList.toggle('on',CS[t.dataset.wh]);compPv();return}
+ if(t.dataset.en){CS.end=t.dataset.en;document.querySelectorAll('[data-en]').forEach(b=>b.classList.toggle('on',b==t));return}
+ if(t.dataset.post){const h=$('ntitle').value.trim(),m=$('ntext').value.trim();if(!h)return;NT.unshift({id:'n'+(nid++),tpl:CS.tpl,title:h,text:m,app:CS.app,scr:CS.scr,ends:ENDS[CS.end],posted:'today 6:05pm'});applyStore();drawStaff();CS.tpl='custom';drawComp();document.querySelector('.stb').scrollTop=0;toast('Posted. Shoppers can see it now.');return}
+ if(t.dataset.rm){const id=t.dataset.rm;if(id=='busy')st.busy=false;else if(id=='kf')st.kfault=false;else NT=NT.filter(n=>n.id!=id);applyStore();drawStaff();toast(id=='kf'?'Kiosk 2 marked as working':'Notice ended');return}});
 const loginPage=()=>`<div class="page" data-name="login"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Me</span></a></div><div class="title">Staff sign in</div></div></div><div class="page-content">
  <div style="text-align:center;padding:26px 20px 18px"><div style="width:72px;height:72px;border-radius:22px;background:#0f172a;color:#fff;display:inline-flex;align-items:center;justify-content:center"><i class="f7-icons" style="font-size:34px">building_2_fill</i></div><h2 style="margin:14px 0 4px;font-size:22px">Store dashboard</h2><p style="margin:0;color:var(--mut);font-size:13.5px">For supervisors at partner supermarkets</p></div>
  <div class="fld"><label>Store</label><div>Sheng Siong · Bedok North</div></div>
