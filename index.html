@@ -343,27 +343,14 @@ mark{background:#ccfbf1;color:inherit;border-radius:3px}
   <div class="stp" id="sp3">
    <div class="sec" style="margin-top:14px"><b>Entrance screen</b><span style="font-size:12px;color:var(--mut)">Live preview</span></div>
    <div class="tv"><div class="tvi" id="tvi"></div></div><div class="stand"></div>
-   <div class="sec" style="margin-top:14px"><b>Live on your store</b><span id="lvc" style="font-size:12px;color:var(--mut)"></span></div>
+   <div class="sec" style="margin-top:14px"><b>Showing to shoppers now</b><span id="lvc" style="font-size:12px;color:var(--mut)"></span></div>
    <div class="lst" id="live"></div>
-   <div class="sec"><b>Busy mode</b></div>
-   <div class="card" id="busyc"></div>
-   <div class="sec"><b>Post a notice</b></div>
-   <div class="card" id="comp"></div>
    <div class="sec"><b>Shoppers see in the app</b></div>
    <div class="lst" id="sprev"></div>
-   <div class="demo" style="padding-bottom:16px">Shoppers never see staff names or exact queue counts.</div>
-  </div>
-  <div class="stp" id="sp4">
-   <div class="kpis"><div class="kpi"><small>Accuracy</small><b>84%</b><em style="color:var(--q)">within range</em></div><div class="kpi"><small>Rush alerts</small><b>3</b><em style="color:var(--mut)">today</em></div><div class="kpi"><small>Acted on</small><b>3/3</b><em style="color:var(--q)">in 2 min avg</em></div></div>
-   <div class="card"><div class="ct"><b style="color:var(--ink);font-size:15px">Counter wait today</b><span>Line = usual</span></div><div id="ins"></div></div>
-   <div class="card" style="font-size:13.5px;line-height:1.55;color:#334155"><b style="color:var(--ink);font-size:15px">What shoppers told us</b><div style="display:flex;gap:6px;margin:10px 0 4px;height:10px;border-radius:5px;overflow:hidden"><i style="flex:84;background:#16a34a"></i><i style="flex:11;background:#f59e0b"></i><i style="flex:5;background:#ef4444"></i></div>
-    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>84% about right</span><span>11% longer</span><span>5% shorter</span></div>
-    <p style="margin:12px 0 0">From 212 "Was this estimate right?" taps this week. Estimates run long on Saturday evenings, so the range there was widened by 1 min.</p></div>
-   <div class="card" style="font-size:13.5px;line-height:1.55;color:#334155"><b style="color:var(--ink);font-size:15px">Plan ahead</b><br>Busiest this week: <b>Sat 6pm–7pm</b>. Quietest: <b>Tue 2pm–4pm</b>.<br>CNY eve (5 Feb) is forecast to be 30% busier than a normal Saturday.</div>
-   <div class="demo" style="padding-bottom:16px">All numbers are demo data for this prototype.</div>
+   <div class="demo" style="padding-bottom:16px">Nothing to fill in here. Festive and opening-hours notices come from head office. Busy mode is set from the Today alert and ends by itself.</div>
   </div>
  </div>
- <div class="stn" id="stn"><button class="on" data-sp="sp1"><i class="f7-icons">speedometer</i>Today<span class="dot" id="sdot"></span></button><button data-sp="sp2"><i class="f7-icons">square_grid_2x2_fill</i>Counters</button><button data-sp="sp3"><i class="f7-icons">tv_fill</i>Shoppers</button><button data-sp="sp4"><i class="f7-icons">chart_bar_alt_fill</i>Insights</button></div>
+ <div class="stn" id="stn"><button class="on" data-sp="sp1"><i class="f7-icons">speedometer</i>Today<span class="dot" id="sdot"></span></button><button data-sp="sp2"><i class="f7-icons">square_grid_2x2_fill</i>Counters</button><button data-sp="sp3"><i class="f7-icons">tv_fill</i>Shoppers</button></div>
 </div>
 </div></div></div>
 
@@ -394,9 +381,9 @@ const ENDS={today:'Until closing today','3d':'For 3 days',until:'Until removed'}
 const qtime=()=>{const n=CT.filter(c=>c.s=='open').length;return n>=5?'6:45pm':n==4?'7:40pm':'8:10pm'};
 const busyEnd=()=>st.busyDur=='30'?'6:35pm':st.busyDur=='60'?'7:05pm':qtime();
 const busyOn=()=>st.busy;
-function liveList(){const L=[];if(st.busy)L.push({id:'busy',kind:'busy',title:'Busy now · quieter after '+qtime(),text:'No extra counter free right now.',app:true,scr:true,ends:'Ends '+busyEnd(),src:'Busy mode'});
+function liveList(){const L=[];if(st.busy)L.push({id:'busy',kind:'busy',title:'Busy now · quieter after '+qtime(),text:'No extra counter free right now.',app:true,scr:true,ends:'Ends by itself when the queue eases',src:'Busy mode'});
  if(st.kfault)L.push({id:'kf',kind:'auto',title:'Self-checkout kiosk 2 out of service',text:'The other 3 kiosks are working.',app:true,scr:true,ends:'Until fixed',src:'From Counters'});
- return L.concat(NT.map(n=>({...n,kind:'staff',src:'Posted by staff',ends:n.ends})))}
+ return L.concat(NT.map(n=>({...n,kind:'staff',src:'From head office',ends:n.ends})))}
 let CT=[{s:'open',q:5},{s:'open',q:4},{s:'closed',q:0},{s:'open',q:5},{s:'open',q:3},{s:'closed',q:0}],handled=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
@@ -524,7 +511,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- drawNear();drawSaved();drawStaff();drawComp()}).catch(()=>{$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ drawNear();drawSaved();drawStaff()}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
@@ -560,27 +547,24 @@ function drawStaff(){const n=openN(),w=waitFor(n);
  const fc=$('fcard');fc.classList.toggle('ok',handled);
  fc.innerHTML=handled?`<h3><i class="f7-icons" style="color:var(--ac)">checkmark_seal_fill</i>Rush handled</h3><p>With ${n} counters open, the forecast wait stays under 8 min for the next hour.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>`
  :`<h3><i class="f7-icons" style="color:#d97706">exclamationmark_triangle_fill</i>Rush in about 15 min</h3><p>27 shoppers came in over the last 10 minutes, 40% more than usual for 6pm. Counter wait is forecast to pass <b>8 min</b> by 6:20pm.</p>${fsvg()}<p style="font-size:12px;color:var(--mut)">Forecast counter wait, next 60 min</p>
-  <div class="btns"><button class="b1" data-act="open">${CT[2].s=='opening'?'Opening…':'Open counter 3'}</button><button class="b2" data-act="nostaff">${st.busy?'Busy mode on ✓':'Busy mode'}</button></div>`;
+  <div class="btns"><button class="b1" data-act="open">${CT[2].s=='opening'?'Opening…':'Open a counter'}</button><button class="b2" data-act="nostaff">${st.busy?'Busy mode on ✓':'Busy mode'}</button></div><p style="font-size:12px;color:var(--mut);margin-top:8px">${st.busy?'Shoppers see "quieter after '+qtime()+'". It ends by itself when the queue eases.':'Can\'t open a counter? Busy mode tells shoppers when it will be quieter.'}</p><div></div>`;
  $('sdot').style.display=handled?'none':'';
- const ev=[['6:05pm',handled?'Rush alert handled. Counter 3 opened.':st.busy?'Busy mode on. Shoppers told "quieter after '+qtime()+'".':'Rush alert sent to you. Waiting for action.'],['1:40pm','Lunch rush passed. Counter 5 closed.'],['12:10pm','Rush alert handled in 1 min. Counter 5 opened.'],['10:15am','Self-checkout kiosk 2 reported faulty.'],['8:00am','Store opened. 3 counters open.']];
+ const ev=[['6:05pm',handled?'Rush alert handled. Counter 3 opened.'+(st.autoEnded?' Busy mode ended by itself.':''):st.busy?'Busy mode on. Shoppers told "quieter after '+qtime()+'".':'Rush alert sent to you. Waiting for action.'],['1:40pm','Lunch rush passed. Counter 5 closed.'],['12:10pm','Rush alert handled in 1 min. Counter 5 opened.'],['10:15am','Self-checkout kiosk 2 reported faulty.'],['8:00am','Store opened. 3 counters open.']];
  $('tline').innerHTML=ev.map(e=>`<div><span>${e[0]}</span>${e[1]}</div>`).join('');
  $('cgrid').innerHTML=CT.map((c,i)=>`<button class="ctr" data-ctr="${i}"><div class="h"><b>Counter ${i+1}</b><span class="chip2 c-${c.s}">${c.s=='open'?'Open':c.s=='opening'?'Opening':'Closed'}</span></div><div class="q">${c.s=='open'?c.q+' in queue':c.s=='opening'?'Staff on the way':'Not staffed'}</div><div class="qd">${c.s=='open'?Array.from({length:c.q},()=>'<i></i>').join(''):''}</div></button>`).join('');
  $('kgrid').innerHTML=[1,2,3,4].map(k=>{const f=k==2&&st.kfault;return `<button class="ctr" data-kiosk="${k}"><div class="h"><b>Kiosk ${k}</b><span class="chip2 c-${f?'fault':'open'}">${f?'Fault':'Working'}</span></div><div class="q">${f?'Shoppers are told it is down':'In use'}</div></button>`}).join('');
  const LV=liveList();$('lvc').textContent=LV.length+' active';
  $('live').innerHTML=LV.length?LV.map(n=>`<div class="lv"><div class="ai" style="background:${n.kind=='busy'?'#fef3c7;color:#b45309':n.kind=='auto'?'#fee2e2;color:#b91c1c':'#ccfbf1;color:#0f766e'}"><i class="f7-icons" style="font-size:18px">${n.kind=='busy'?'timer':n.kind=='auto'?'wrench_fill':'speaker_2_fill'}</i></div><div class="tx"><b>${esc(n.title)}</b><span>${n.src} · ${esc(n.ends)} · ${[n.app?'App':'',n.scr?'Screen':''].filter(Boolean).join(' + ')}</span></div><button class="rm" data-rm="${n.id}">${n.kind=='auto'?'Fixed':'End'}</button></div>`).join(''):'<div class="emp" style="padding:20px">Nothing showing. Shoppers just see the live wait.</div>';
- $('busyc').innerHTML=`<div class="bmh${st.busy?' on':''}" data-busy="1"><div class="tx"><b>${st.busy?'Busy mode is on':'Turn on Busy mode'}</b><span>Use when you can't open another counter. Shoppers see "quieter after ${qtime()}", worked out from the forecast.</span></div><div class="sw"></div></div>
- <span class="lbl">How long</span><div class="pls">${[['30','30 min'],['60','1 hour'],['quieter','Until quieter ('+qtime()+')']].map(d=>`<button data-bd="${d[0]}" class="${st.busyDur==d[0]?'on':''}">${d[1]}</button>`).join('')}</div>`;
  drawShopNotices();
  const s=S.find(x=>x.id==BASE);if(s){$('sprev').innerHTML=item(s);}
  $('tvi').innerHTML=`<div class="a"><span>Sheng Siong · Bedok North</span><span>6:05pm</span></div><div class="m"><div><small>Counters</small><b>${w[0]}–${w[1]}</b> <small style="display:inline">min</small></div><div><small>Self-checkout</small><b>${st.kfault?'3–5':'2–4'}</b> <small style="display:inline">min</small></div></div><div class="n">${(()=>{const s=liveList().find(x=>x.scr);return s?esc(s.title):n>=5?'Extra counter open. Thanks for waiting.':'Self-checkout is usually faster right now.'})()}</div>`;
 
- const td=[2,2,3,4,6,4,3,2,3,5,8,7],us=[2,3,3,4,5,4,3,3,4,6,7,8],W=320,H=130,bw=(W-40)/12,y=v=>H-20-v/10*(H-34);
- $('ins').innerHTML=`<svg class="fsvg" viewBox="0 0 ${W} ${H}">${[0,5,10].map(v=>`<line x1="28" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="0" y="${y(v)+3}" font-size="10" fill="#94a3b8" font-family="Plus Jakarta Sans">${v}m</text>`).join('')}${td.map((v,i)=>`<rect x="${32+i*bw+3}" y="${y(v)}" width="${bw-6}" height="${H-20-y(v)}" rx="4" fill="${i==11?'#0f766e':v>=8?'#fca5a5':'#99f6e4'}"/>`).join('')}<path d="${us.map((v,i)=>(i?'L':'M')+(32+i*bw+bw/2)+' '+y(v)).join(' ')}" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>${['8a','10a','12p','2p','4p','6p'].map((l,i)=>`<text x="${32+i*2*bw+bw/2}" y="${H-4}" font-size="10" fill="#64748b" text-anchor="middle" font-family="Plus Jakarta Sans">${l}</text>`).join('')}</svg>`}
+}
 $('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[data-act],[data-ctr],[data-kiosk],[data-busy],[data-bd],[data-tpl],[data-wh],[data-en],[data-post],[data-rm],#sout');if(!t)return;
  if(t.id=='sout'){$('staff').classList.remove('on');toast('Signed out. Back to the shopper app.');return}
  if(t.dataset.sp){document.querySelectorAll('#stn button').forEach(b=>b.classList.toggle('on',b==t));document.querySelectorAll('.stp').forEach(p=>p.classList.toggle('on',p.id==t.dataset.sp));document.querySelector('.stb').scrollTop=0;return}
- if(t.dataset.act=='open'){if(CT[2].s!='closed')return;CT[2].s='opening';drawStaff();toast('Counter 3 asked to open');setTimeout(()=>{CT[2]={s:'open',q:1};handled=true;applyStore();drawStaff();const w=waitFor(openN());notify('Counter 3 is open','Shoppers now see '+w[0]+'–'+w[1]+' min.')},3000);return}
- if(t.dataset.act=='nostaff'){st.busy=!st.busy;st.busyDur='quieter';applyStore();drawStaff();toast(st.busy?'Busy mode on. Shoppers see "quieter after '+qtime()+'"':'Busy mode off');return}
+ if(t.dataset.act=='open'){if(CT[2].s!='closed')return;CT[2].s='opening';drawStaff();toast('Counter 3 asked to open');setTimeout(()=>{CT[2]={s:'open',q:1};handled=true;if(st.busy){st.busy=false;st.autoEnded=true};applyStore();drawStaff();const w=waitFor(openN());notify('Counter 3 is open','Shoppers now see '+w[0]+'–'+w[1]+' min.')},3000);return}
+ if(t.dataset.act=='nostaff'){st.busy=!st.busy;st.busyDur='quieter';st.autoEnded=false;applyStore();drawStaff();toast(st.busy?'Busy mode on. Shoppers see "quieter after '+qtime()+'"':'Busy mode off');return}
  if(t.dataset.ctr){const c=CT[+t.dataset.ctr];if(c.s=='opening')return;if(c.s=='open'){c.s='closed';c.q=0}else{c.s='open';c.q=1}handled=openN()>=5;applyStore();drawStaff();toast('Counter '+(+t.dataset.ctr+1)+(c.s=='open'?' opened':' closed')+'. Shoppers see '+waitFor(openN()).join('–')+' min.');return}
  if(t.dataset.kiosk){if(t.dataset.kiosk!='2'){toast('Kiosk '+t.dataset.kiosk+' is working');return}st.kfault=!st.kfault;applyStore();drawStaff();toast(st.kfault?'Kiosk 2 marked as faulty':'Kiosk 2 back in service');return}
  if(t.dataset.busy){st.busy=!st.busy;applyStore();drawStaff();toast(st.busy?'Busy mode on until '+busyEnd():'Busy mode off');return}
