@@ -6,3 +6,6 @@ A clickable phone mock-up for a school innovation project. It shows estimated ch
 - For a full-screen app feel, use "Add to Home Screen" from the browser menu.
 
 All wait times are demo data. Store locations © OpenStreetMap contributors (ODbL). Map data from Protomaps.
+
+## Credits
+- 3D icons on the accessibility page: Microsoft Fluent Emoji, MIT licence (github.com/microsoft/fluentui-emoji).

@@ -360,6 +360,27 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .sw.on{background:linear-gradient(135deg,#7c3aed,#a855f7)}
 .ghost{display:flex;align-items:center;justify-content:center;gap:6px;color:#7c3aed;border-color:#ddd6fe}
 html.hc .glance div{outline:1.5px solid #1e1b4b}
+
+/* accessibility v2 */
+.asw{width:51px;height:31px;border-radius:99px;background:#ddd6fe;position:relative;flex:none;transition:background .2s}.asw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(76,29,149,.25);transition:left .2s}
+.asw.on{background:linear-gradient(135deg,#7c3aed,#a855f7)}.asw.on i{left:22px}
+.ahero img{flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.acard{margin:10px 12px 0;background:#fff;border:1px solid #efeafc;border-radius:22px;padding:14px;box-shadow:0 10px 26px rgba(76,29,149,.07)}
+.ahd{display:flex;align-items:center;gap:12px}.ahd.tg{cursor:pointer}.ahd img{width:44px;height:44px;flex:none;filter:drop-shadow(0 4px 6px rgba(76,29,149,.18))}
+.ahd>div{flex:1;min-width:0}.ahd b{display:block;font-size:calc(15.5px*var(--ts,1));color:var(--ink)}.ahd span{display:block;font-size:calc(12.5px*var(--ts,1));color:var(--mut);margin-top:2px;line-height:1.4}
+.acard .seg{margin:12px 0 0;box-shadow:none;border-color:#f1edfd;background:#faf8ff}
+.lng{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.lng button{height:44px;border-radius:14px;border:1.5px solid #ede9fe;background:#faf8ff;font-family:inherit;font-weight:700;font-size:calc(13.5px*var(--ts,1));color:var(--ink);cursor:pointer;margin:0;width:auto}
+.lng button.on{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(124,58,237,.3)}
+.anote{margin:8px 2px 0;font-size:calc(11.5px*var(--ts,1));color:var(--mut)}
+.say{margin:12px 0 0;width:100%;height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#f5f3ff,#fdf4ff);color:#6d28d9;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.say i{font-size:16px}
+.wave{display:flex;gap:3px;align-items:center;height:18px;margin-left:4px}.wave u{width:3px;border-radius:2px;background:#a78bfa;height:6px;animation:wv 1s ease-in-out infinite}.wave u:nth-child(2){animation-delay:.15s}.wave u:nth-child(3){animation-delay:.3s}.wave u:nth-child(4){animation-delay:.45s}.wave u:nth-child(5){animation-delay:.6s}
+@keyframes wv{50%{height:16px}}
+.cvx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.cvx div{background:#faf8ff;border-radius:14px;padding:10px;text-align:center}.cvx b{display:block;font-size:calc(20px*var(--ts,1));font-weight:800}.cvx em{display:block;font-style:normal;font-size:calc(11.5px*var(--ts,1));font-weight:700;color:#334155;margin-top:2px}
+.lvw{font-style:normal;font-size:calc(11px*var(--ts,1));font-weight:800;color:#334155;margin-top:2px;white-space:nowrap}
+html.simple .glance,html.simple .note,html.simple .adv1,html.simple .cm,html.simple .hi{display:none!important}
+html.simple .rw{padding:16px 14px}html.simple .lg{width:54px!important;height:54px!important}html.simple .nm b{font-size:calc(18px*var(--ts,1))}
+html.simple .wn b{font-size:calc(32px*var(--ts,1))}html.simple .wn small{font-size:calc(13px*var(--ts,1))}
+html.simple .best .w{font-size:calc(42px*var(--ts,1))}
 </style>
 </head>
 <body>
@@ -368,23 +389,23 @@ html.hc .glance div{outline:1.5px solid #1e1b4b}
 <div class="view view-main view-init" data-url="/">
  <div class="page" data-name="home">
   <div class="toolbar tabbar tabbar-icons toolbar-bottom"><div class="toolbar-inner">
-   <a href="#t1" class="tab-link tab-link-active"><i class="f7-icons">placemark_fill</i><span class="tabbar-label">Nearby</span></a>
-   <a href="#t2" class="tab-link"><i class="f7-icons">star_fill</i><span class="tabbar-label">Saved</span></a>
-   <a href="#t3" class="tab-link"><i class="f7-icons">bell_fill<span class="badge color-red" id="nb" style="display:none">1</span></i><span class="tabbar-label">Updates</span></a>
-   <a href="#t4" class="tab-link"><i class="f7-icons">person_crop_circle_fill</i><span class="tabbar-label">Me</span></a>
+   <a href="#t1" class="tab-link tab-link-active"><i class="f7-icons">placemark_fill</i><span class="tabbar-label" data-i18n="Nearby">Nearby</span></a>
+   <a href="#t2" class="tab-link"><i class="f7-icons">star_fill</i><span class="tabbar-label" data-i18n="Saved">Saved</span></a>
+   <a href="#t3" class="tab-link"><i class="f7-icons">bell_fill<span class="badge color-red" id="nb" style="display:none">1</span></i><span class="tabbar-label" data-i18n="Updates">Updates</span></a>
+   <a href="#t4" class="tab-link"><i class="f7-icons">person_crop_circle_fill</i><span class="tabbar-label" data-i18n="Me">Me</span></a>
   </div></div>
   <div class="tabs-animated-wrap"><div class="tabs">
    <div id="t1" class="page-content tab tab-active ptr-content" data-ptr-distance="55" style="padding-top:0">
     <div class="ptr-preloader"><div class="preloader"></div><div class="ptr-arrow"></div></div>
-    <div class="hdr"><div class="hi"><span class="hdot"></span>Live checkout waits</div><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:calc(11px*var(--ts,1));color:var(--mut)">chevron_down</i></button></div>
-     <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">search</i>Supermarket, chain or area</button></div>
+    <div class="hdr"><div class="hi"><span class="hdot"></span><span data-i18n="Live checkout waits">Live checkout waits</span></div><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:calc(11px*var(--ts,1));color:var(--mut)">chevron_down</i></button></div>
+     <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">search</i><span data-i18n="Supermarket, chain or area">Supermarket, chain or area</span></button></div>
     <button class="best" id="best"></button>
     <div class="glance" id="glance"></div>
     <a href="/advisory/" class="adv1" id="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1" id="adv1t">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:calc(14px*var(--ts,1))">chevron_right</i></a>
     <div class="note"><span>Estimates may change.</span><a href="/legend/">Colour guide</a></div>
-    <div class="sec"><b>Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">arrow_clockwise</i></button></div>
+    <div class="sec"><b data-i18n="Nearby stores">Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">arrow_clockwise</i></button></div>
     <div class="lst" id="near"></div>
-    <button class="more" id="more">Show more nearby</button>
+    <button class="more" id="more" data-i18n="Show more nearby">Show more nearby</button>
     <div class="demo">Store locations © OpenStreetMap contributors. Wait times are demo data for this prototype.</div>
    </div>
    <div id="t2" class="page-content tab"><div class="top"><h1>Saved</h1><p>Your usual supermarkets</p></div><div id="saved"></div><div class="demo"></div></div>
@@ -407,7 +428,7 @@ html.hc .glance div{outline:1.5px solid #1e1b4b}
     <div class="demo">Prototype with demo data. Store locations © OpenStreetMap contributors.</div></div>
 </div></div>
   <div class="tour" id="tour" role="dialog" aria-label="Quick guide"><div class="th"></div><div class="tc"></div></div>
-  <button class="ny" id="ny"><i class="f7-icons" style="font-size:calc(17px*var(--ts,1))">map_fill</i>Map near you</button>
+  <button class="ny" id="ny"><i class="f7-icons" style="font-size:calc(17px*var(--ts,1))">map_fill</i><span data-i18n="Map near you">Map near you</span></button>
  </div>
 </div>
 <div class="popup mp popup-map">
@@ -479,8 +500,8 @@ const rnd=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.ab
 const lvl=s=>!s.c?'n':s.c[1]<=3?'q':s.c[1]<=6?'m':'b';
 const LBL={q:'Quiet',m:'Moderate',b:'Busy',n:'No live estimate'};
 const COLN={q:'#16a34a',m:'#f59e0b',b:'#ef4444',n:'#94a3b8'},COLC={q:'#004488',m:'#ddaa33',b:'#bb5566',n:'#94a3b8'};let COL=COLN;
-let A={ts:1,hc:false,cvd:false,rm:false};try{Object.assign(A,JSON.parse(localStorage.getItem('lcc3a')||'{}'))}catch(e){}
-function applyA(redraw){const h=document.documentElement;h.style.setProperty('--ts',A.ts);h.classList.toggle('hc',A.hc);h.classList.toggle('cvd',A.cvd);h.classList.toggle('rm',A.rm);COL=A.cvd?COLC:COLN;try{localStorage.setItem('lcc3a',JSON.stringify(A))}catch(e){}
+let A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false};try{Object.assign(A,JSON.parse(localStorage.getItem('lcc3a')||'{}'))}catch(e){}
+function applyA(redraw){const h=document.documentElement;h.style.setProperty('--ts',A.ts);h.classList.toggle('hc',A.hc);h.classList.toggle('cvd',A.cvd);h.classList.toggle('rm',A.rm);h.classList.toggle('simple',A.simple);try{applyLang()}catch(e){}COL=A.cvd?COLC:COLN;try{localStorage.setItem('lcc3a',JSON.stringify(A))}catch(e){}
  if(redraw){if(S.length){drawNear();drawSaved()}pins();const c=$('a11yc');if(c)c.innerHTML=a11yBody()}}
 applyA();
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -504,9 +525,10 @@ const logo=(b,sz)=>{const B=brand(b),z=sz||44;return `<div class="lg" style="bac
 const rng=c=>c?c[0]+'–'+c[1]:'—';
 const pill=s=>`<span class="pill p${lvl(s)}">${s.c?rng(s.c)+' min':'No estimate'}</span>`;
 const plv=p=>p<45?'q':p<72?'m':'b';
-const pctT=s=>s.c?s.p+'% full':'Usually '+s.p+'%';
+const pctT=s=>A.lang=='zh'?(s.c?'人流 '+s.p+'%':'通常 '+s.p+'%'):A.lang=='ms'?(s.c?s.p+'% penuh':'Biasanya '+s.p+'%'):A.lang=='ta'?(s.c?s.p+'% நிரம்பியது':'வழக்கமாக '+s.p+'%'):(s.c?s.p+'% full':'Usually '+s.p+'%');
 const cm=s=>`<span class="cm" style="--p:${s.p}%;--c:${COL[s.c?lvl(s):'n']}"><i></i>${pctT(s)}</span>`;
-const wn=s=>`<div class="wn ${lvl(s)}"><b>${s.c?rng(s.c):'—'}</b><small>${s.c?'min wait':'no live data'}</small></div>`;
+const SHP={q:'●',m:'▲',b:'■'},LVW={q:'Quick',m:'Moderate',b:'Busy'};
+const wn=s=>{const l=lvl(s);return `<div class="wn ${l}"><b>${s.c?rng(s.c):'—'}</b><small>${s.c?L('min wait'):L('no live data')}</small>${A.cvd&&s.c?`<em class="lvw">${SHP[l]} ${L(LVW[l])}</em>`:''}</div>`};
 function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col"><small>Counters</small><div class="big">${s.c?rng(s.c)+'<u>min</u>':'<span style="font-size:calc(20px*var(--ts,1));color:var(--mut)">No estimate</span>'}</div><em>${s.c?s.op+' open':'Usual pattern: moderate now'}</em></div>
  <div class="col"><small>Self-checkout</small><div class="big">${s.sc?rng(s.sc)+'<u>min</u>':'<span style="font-size:calc(20px*var(--ts,1));color:var(--mut)">None</span>'}</div><em>${s.sc?'4 kiosks':'Not at this store'}</em></div></div>
  <div class="load"><i style="width:${s.p}%;background:${COL[l]}"></i></div><div class="lrow"><span>Crowd: <b style="color:${COL[l]}">${LBL[l]}</b></span><span><b style="color:var(--ink)">${s.p}%</b> full</span></div>
@@ -515,9 +537,9 @@ const favI=id=>`<i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">${s
 const bellI=id=>`<i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">${st.bell[id]?'bell_fill':'bell'}</i>${st.bell[id]?'Alert on':'Alert me'}`;
 const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}${s.id==BASE&&st.busy?'<span style="color:#b45309;font-weight:700;font-size:calc(12px*var(--ts,1));margin-top:3px">Busy · quieter after '+qtime()+'</span>':''}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
 function drawGlance(){const N=S.slice(0,12),u=N.filter(s=>s.c&&s.c[1]<=5).length,avg=Math.round(N.reduce((a,s)=>a+s.p,0)/Math.max(1,N.length));const g=$('glance');if(!g)return;
- g.innerHTML=`<div><i class="f7-icons" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">bolt_fill</i><b>${u}</b><span>stores under 5 min</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#db2777,#f472b6)">moon_stars_fill</i><b>2–4pm</b><span>quietest today</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">location_fill</i><b>${S.filter(s=>s.d<=1).length}</b><span>stores within 1 km</span></div>`}
+ g.innerHTML=`<div><i class="f7-icons" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">bolt_fill</i><b>${u}</b><span>${L('stores under 5 min')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#db2777,#f472b6)">moon_stars_fill</i><b>2–4pm</b><span>${L('quietest today')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">location_fill</i><b>${S.filter(s=>s.d<=1).length}</b><span>${L('stores within 1 km')}</span></div>`}
 function drawBest(){drawGlance();const C=S.slice(0,12).filter(s=>s.c);if(!C.length){$('best').style.display='none';return}const b=C.slice().sort((x,y)=>x.c[1]-y.c[1]||x.d-y.d)[0];const avg=Math.round(S.slice(0,12).reduce((a,s)=>a+s.p,0)/12);
- $('best').dataset.open=b.id;$('best').innerHTML=`<div class="k">Best nearby right now</div><div class="r"><div style="min-width:0"><div class="s1">${name(b)}</div><div class="s2">${dist(b.d)} · ${esc(b.area)} · ${b.p}% full</div></div><div class="w">${rng(b.c)}<small>min</small></div></div><div class="f"><span>Area crowd ${avg}%</span><span>${avg>65?'Busier':'Quieter'} than usual</span></div>`}
+ $('best').dataset.open=b.id;$('best').innerHTML=`<div class="k">${L('Best nearby right now')}</div><div class="r"><div style="min-width:0"><div class="s1">${name(b)}</div><div class="s2">${dist(b.d)} · ${esc(b.area)} · ${pctT(b)}</div></div><div class="w">${rng(b.c)}<small>${L('min')}</small></div></div><div class="f"><span>${L('Area crowd')} ${avg}%</span><span>${L(avg>65?'Busier than usual':'Quieter than usual')}</span></div>`}
 function drawNear(){drawBest();if(typeof drawShopNotices=='function'&&$('updn'))drawShopNotices();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
 function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:calc(40px*var(--ts,1));color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
 function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
@@ -545,22 +567,36 @@ function storePage(id){const s=S.find(x=>x.id==id),l=lvl(s),near=s.id==BASE;
 const searchPage=()=>`<div class="page" data-name="search"><div class="page-content" style="padding-top:0">
  <div class="sp-bar"><label class="sp-in"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">search</i><input id="sq" placeholder="Supermarket, chain or area" autocomplete="off" enterkeyhint="search" aria-label="Search"><button class="sp-x" id="sx" aria-label="Clear">✕</button></label><a class="sp-c back" href="#">Cancel</a></div>
  <div id="sres"></div></div></div>`;
+const DICT={
+ zh:{'Nearby':'附近','Saved':'收藏','Updates':'通知','Me':'我的','Live checkout waits':'实时结账等候','Supermarket, chain or area':'超市、连锁店或地区','Nearby stores':'附近超市','Show more nearby':'显示更多','Map near you':'附近地图','Best nearby right now':'附近最快结账','stores under 5 min':'家店少于5分钟','quietest today':'今天最空闲','stores within 1 km':'家店在1公里内','min wait':'分钟等候','no live data':'暂无数据','Quick':'快','Moderate':'中等','Busy':'繁忙','min':'分钟','Area crowd':'区域人流','Busier than usual':'比平时忙','Quieter than usual':'比平时空闲'},
+ ms:{'Nearby':'Berdekatan','Saved':'Disimpan','Updates':'Makluman','Me':'Saya','Live checkout waits':'Masa menunggu kaunter','Supermarket, chain or area':'Pasar raya, rangkaian atau kawasan','Nearby stores':'Berdekatan','Show more nearby':'Tunjuk lagi','Map near you':'Peta berdekatan','Best nearby right now':'Paling cepat berdekatan','stores under 5 min':'kedai bawah 5 min','quietest today':'paling lengang hari ini','stores within 1 km':'kedai dalam 1 km','min wait':'min menunggu','no live data':'tiada data','Quick':'Cepat','Moderate':'Sederhana','Busy':'Sibuk','Area crowd':'Kesesakan kawasan','Busier than usual':'Lebih sibuk daripada biasa','Quieter than usual':'Lebih lengang daripada biasa'},
+ ta:{'Nearby':'அருகில்','Saved':'சேமித்தவை','Updates':'அறிவிப்புகள்','Me':'நான்','Live checkout waits':'நேரடி காத்திருப்பு நேரம்','Supermarket, chain or area':'பல்பொருள் அங்காடி அல்லது பகுதி','Nearby stores':'அருகிலுள்ளவை','Show more nearby':'மேலும் காட்டு','Map near you':'அருகிலுள்ள வரைபடம்','Best nearby right now':'இப்போது அருகில் சிறந்தது','stores under 5 min':'கடைகள் 5 நிமிடத்திற்குள்','quietest today':'இன்று அமைதியான நேரம்','stores within 1 km':'கடைகள் 1 கி.மீ.க்குள்','min wait':'நிமிட காத்திருப்பு','no live data':'தரவு இல்லை','Quick':'விரைவு','Moderate':'மிதமான','Busy':'நெரிசல்','min':'நிமி','Area crowd':'பகுதி கூட்டம்','Busier than usual':'வழக்கத்தை விட நெரிசல்','Quieter than usual':'வழக்கத்தை விட அமைதி'}};
+const L=k=>(DICT[A.lang]||{})[k]||k;
+function applyLang(){document.documentElement.lang={zh:'zh',ms:'ms',ta:'ta'}[A.lang]||'en';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n))}
+const SAYL={en:'en-SG',zh:'zh-CN',ms:'ms-MY',ta:'ta-IN'};
+function sayStore(s){if(!('speechSynthesis' in window)||!s)return;const l=lvl(s),a=s.c?s.c[0]:0,b=s.c?s.c[1]:0,n=s.b+' '+(s.area||''),w=L(LVW[l]||'Busy');
+ const txt=!s.c?n+'. '+L('no live data'):A.lang=='zh'?`${n}，等候${a}到${b}分钟，${w}。`:A.lang=='ms'?`${n}. Menunggu ${a} hingga ${b} minit. ${w}.`:A.lang=='ta'?`${n}. ${a} முதல் ${b} நிமிடம் காத்திருப்பு. ${w}.`:`${n}. ${a} to ${b} minute wait. ${w}.`;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=SAYL[A.lang]||'en-SG';u.rate=.95;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
 const tsL=v=>v<=.9?'Smaller':v<1.05?'Default':v<1.2?'Large':v<1.35?'Larger':'Largest';
 const sw=(k,on)=>`<span class="sw${on?' on':''}" role="switch" aria-checked="${on}"><i></i></span>`;
 const TS=[[.9,'Small',14],[1,'Default',17],[1.15,'Large',21],[1.3,'Largest',25]];
-const a11yBody=()=>`<div class="ahero"><div class="ahi"><i class="f7-icons">textformat_size</i></div><div><b>Make it easier to use</b><span>Changes apply across the whole app and stay on this phone.</span></div></div>
+const asw=on=>`<span class="asw${on?' on':''}" role="switch" aria-checked="${on}"><i></i></span>`;
+const a11yBody=()=>`<div class="ahero"><img src="img/bulb.png" alt="" width="52" height="52"><div><b>Make it work for you</b><span>For older shoppers, other languages and colour blindness. Saved on this phone.</span></div></div>
  <div class="sec"><b>Preview</b></div>
  <div class="lst apv" style="pointer-events:none">${S.length?item(S.find(s=>s.c)||S[0]):''}</div>
- <div class="sec"><b>Text size</b><span class="sm">${Math.round(A.ts*100)}%</span></div>
- <div class="seg" role="radiogroup" aria-label="Text size">${TS.map(o=>`<button data-a11y="ts:${o[0]}" class="${Math.abs(A.ts-o[0])<.01?'on':''}" role="radio" aria-checked="${Math.abs(A.ts-o[0])<.01}"><b style="font-size:${o[2]}px">A</b><span>${o[1]}</span></button>`).join('')}</div>
- <div class="sec"><b>Display</b></div>
- <div class="lst agrp">
-  <button class="arw" data-a11y="hc"><i class="f7-icons" style="background:linear-gradient(135deg,#1e1b4b,#4c1d95)">circle_lefthalf_fill</i><div><b>High contrast</b><span>Darker text and clear edges on cards</span></div>${sw('hc',A.hc)}</button>
-  <button class="arw" data-a11y="cvd"><i class="f7-icons" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">eye_fill</i><div><b>Colour-blind friendly</b><span>Blue, gold and rose instead of green, amber and red</span><em class="swt">${['q','m','b'].map((l,k)=>`<u style="background:${(A.cvd?COLC:COLN)[l]}"></u>${['Quick','Moderate','Busy'][k]}`).join('')}</em></div>${sw('cvd',A.cvd)}</button>
-  <button class="arw" data-a11y="rm"><i class="f7-icons" style="background:linear-gradient(135deg,#db2777,#f472b6)">tortoise_fill</i><div><b>Reduce motion</b><span>No slides or fades. Follows your phone's setting too.</span></div>${sw('rm',A.rm)}</button>
- </div>
- <button class="ghost" data-a11y="reset"><i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">arrow_counterclockwise</i> Reset to default</button>
- <div class="demo" style="padding-bottom:24px"></div>`;
+ <div class="acard"><div class="ahd"><img src="img/magnifier.png" alt=""><div><b>Text size</b><span>${Math.round(A.ts*100)}% · ${TS.find(o=>Math.abs(o[0]-A.ts)<.01)?.[1]||''}</span></div></div>
+  <div class="seg" role="radiogroup" aria-label="Text size">${TS.map(o=>`<button data-a11y="ts:${o[0]}" class="${Math.abs(A.ts-o[0])<.01?'on':''}" role="radio" aria-checked="${Math.abs(A.ts-o[0])<.01}"><b style="font-size:${o[2]}px">A</b><span>${o[1]}</span></button>`).join('')}</div></div>
+ <div class="acard"><div class="ahd"><img src="img/globe.png" alt=""><div><b>Language</b><span>Singapore's 4 official languages</span></div></div>
+  <div class="lng">${[['en','English'],['zh','中文'],['ms','Melayu'],['ta','தமிழ்']].map(o=>`<button data-a11y="lang:${o[0]}" class="${A.lang==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
+  <p class="anote">The main screens are translated in this prototype.</p></div>
+ <div class="acard"><div class="ahd tg" data-a11y="tts"><img src="img/speaker.png" alt=""><div><b>Read wait times aloud</b><span>Tap any store and your phone says its wait, in your language.</span></div>${asw(A.tts)}</div>
+  <button class="say" data-a11y="say"><i class="f7-icons">play_fill</i>Hear an example<span class="wave"><u></u><u></u><u></u><u></u><u></u></span></button></div>
+ <div class="acard"><div class="ahd tg" data-a11y="cvd"><img src="img/palette.png" alt=""><div><b>Colour-blind friendly</b><span>Every wait also gets a word and a shape, so colour is never the only clue.</span></div>${asw(A.cvd)}</div>
+  <div class="cvx">${['q','m','b'].map(l=>`<div><b style="color:${(A.cvd?COLC:COLN)[l]}">${{q:'1–3',m:'4–6',b:'7–9'}[l]}</b>${A.cvd?`<em>${SHP[l]} ${L(LVW[l])}</em>`:'<em style="opacity:.35">colour only</em>'}</div>`).join('')}</div></div>
+ <div class="acard"><div class="ahd tg" data-a11y="simple"><img src="img/phone.png" alt=""><div><b>Simple view</b><span>Bigger waits and fewer extras on the home screen. Easier for older shoppers.</span></div>${asw(A.simple)}</div></div>
+ <div class="acard"><div class="ahd tg" data-a11y="hc"><img src="img/sun.png" alt=""><div><b>High contrast</b><span>Darker text and clear edges, easier to read in bright light.</span></div>${asw(A.hc)}</div></div>
+ <button class="ghost" data-a11y="reset"><i class="f7-icons" style="font-size:16px">arrow_counterclockwise</i> Reset to default</button>
+ <div class="demo" style="padding-bottom:24px">Reduce motion follows your phone's setting. 3D icons: Microsoft Fluent Emoji (MIT licence).</div>`;
 const a11yPage=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">Accessibility</div></div></div><div class="page-content" id="a11yc">${a11yBody()}</div></div>`;
 const legendPage=()=>`<div class="page"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">What the colours mean</div></div></div><div class="page-content">
  <div class="lst" style="margin-top:14px">${[['q','Quiet','3 min or less at the counter'],['m','Moderate','4 to 6 min'],['b','Busy','7 min or more. Try a quieter time.'],['n','No estimate','No live data. We show the usual pattern instead.']].map(r=>`<div class="lgd"><span class="pill p${r[0]}" style="min-width:92px;text-align:center">${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>
@@ -662,7 +698,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- drawNear();drawSaved();drawStaff();if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();drawNear();drawSaved();drawStaff();if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
@@ -772,7 +808,8 @@ setInterval(()=>{sec+=15;const txt='Updated '+(sec<60?sec+' s':Math.floor(sec/60
 document.addEventListener('click',e=>{const g=e.target.closest('[data-tour]');if(g){const v=g.dataset.tour;
   if(v=='go'){tourGo(0)}else if(v=='next')tourGo(tI+1);else if(v=='back')tourGo(tI-1);else if(v=='end')tourEnd();else if(v=='a11y'){tourEnd();app.views.main.router.navigate('/a11y/')}return}
  const a=e.target.closest('[data-a11y]');if(!a)return;const v=a.dataset.a11y;
- if(v.startsWith('ts:'))A.ts=+v.slice(3);else if(v=='ts-')A.ts=Math.max(.85,Math.round((A.ts-.05)*100)/100);else if(v=='ts+')A.ts=Math.min(1.4,Math.round((A.ts+.05)*100)/100);else if(v=='reset')A={ts:1,hc:false,cvd:false,rm:false};else A[v]=!A[v];applyA(true)});
+ if(v.startsWith('ts:'))A.ts=+v.slice(3);else if(v=='ts-')A.ts=Math.max(.85,Math.round((A.ts-.05)*100)/100);else if(v=='ts+')A.ts=Math.min(1.4,Math.round((A.ts+.05)*100)/100);else if(v=='reset')A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false};else if(v.startsWith('lang:'))A.lang=v.slice(5);else if(v=='say'){sayStore(S.find(s=>s.c)||S[0]);return}else A[v]=!A[v];applyA(true);if(v=='tts'&&A.tts)sayStore(S.find(s=>s.c)||S[0])});
+document.addEventListener('click',e=>{if(!A.tts)return;const r=e.target.closest('.rw[data-tog]');if(r)sayStore(S.find(s=>s.id==r.dataset.tog))},true);
 document.addEventListener('input',e=>{if(e.target.id=='tsr'){A.ts=+e.target.value;const h=document.documentElement;h.style.setProperty('--ts',A.ts);const s=document.querySelector('.a11 .ah span');if(s)s.textContent=Math.round(A.ts*100)+'% · '+tsL(A.ts)}});
 document.addEventListener('change',e=>{if(e.target.id=='tsr')applyA(true)});
 window.tourGo=tourGo;
