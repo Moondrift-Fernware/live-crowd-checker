@@ -553,7 +553,7 @@ function storePage(id){const s=S.find(x=>x.id==id),l=lvl(s),near=s.id==BASE;
  <div class="sh">${logo(s.b,52)}<div style="min-width:0"><h2>${name(s)}</h2><span>${esc(s.addr||s.area)} · ${dist(s.d)}</span></div></div>
  ${near?liveList().filter(n=>n.app).map(n=>`<div class="snote"><b>${esc(n.title)}</b><br>${esc(n.text)}${n.kind=='busy'?' Forecast wait then: about 2 to 4 min.':''}</div>`).join(''):''}
  <div class="hero ${l}" id="hero"><div class="t"><span>Counter wait now</span><span>${s.op?s.op+' counters open':''}</span></div>
-  <div class="hr2"><div><div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?' · try after 7:30pm':l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
+  <div class="hr2"><div><div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?' · quieter after '+(s.id==BASE?qtime():'7:30pm'):l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
   <div class="gauge"><svg width="86" height="86"><circle class="bg" cx="43" cy="43" r="37"/><circle class="fg" cx="43" cy="43" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" data-off="${232.5*(1-s.p/100)}"/></svg><div><b>${s.p}%</b><small>${s.c?'full':'usual'}</small></div></div></div></div>
  <div class="upd"><span id="ago">Updated just now</span><button class="ib" id="ref" aria-label="Refresh"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">arrow_clockwise</i></button></div>
  <div class="acts"><button class="act${st.bell[id]?' on':''}" data-bell="${id}">${bellI(id)}</button><button class="act" data-go="${id}"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">map_fill</i>On map</button></div>
@@ -698,7 +698,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();drawNear();drawSaved();drawStaff();if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
