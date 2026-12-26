@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--ac:#6d28d9;--ink:#1e1b4b;--mut:#64748b;--line:#e8ecf1;--bg:#f7f5ff;--q:#16a34a;--m:#f59e0b;--b:#ef4444;
+:root{color-scheme:light;--q:#16a34a;--m:#f59e0b;--b:#ef4444;
 --f7-theme-color:#6d28d9;--f7-theme-color-rgb:124,58,237;--f7-font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif;--f7-page-bg-color:#f7f5ff;--f7-bars-bg-color:#fff;--f7-tabbar-label-font-size:calc(11px*var(--ts,1));--f7-navbar-title-font-weight:700}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#dfe4ea;font-family:"Plus Jakarta Sans",sans-serif}
@@ -69,7 +69,7 @@ button{font:inherit}
 .lrow{display:flex;justify-content:space-between;font-size:calc(12px*var(--ts,1));color:var(--mut)}
 .exa{display:flex;gap:8px;margin-top:12px}
 .exa button{margin:0;width:auto;flex:1;height:42px;border:0;border-radius:12px;background:#f1f5f9;font-weight:700;font-size:calc(13px*var(--ts,1));color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background .2s,color .2s}
-.exa button.on{background:#ede9fe;color:#5b21b6}
+.exa button.on{background:var(--p100);color:var(--p800)}
 .exa button.go{background:var(--ac);color:#fff}
 .more{display:block;width:calc(100% - 24px);margin:0 12px 16px;height:46px;border:0;border-radius:14px;background:#fff;font-weight:700;color:var(--ac);cursor:pointer}
 .skel .pill{opacity:.25;animation:pl 1s infinite}@keyframes pl{50%{opacity:.08}}
@@ -92,7 +92,7 @@ button{font:inherit}
 .sh h2{margin:0;font-size:calc(21px*var(--ts,1));letter-spacing:-.02em}.sh span{font-size:calc(13px*var(--ts,1));color:var(--mut)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px}
 .act{background:#fff;border:0;border-radius:16px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:calc(14px*var(--ts,1));color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.act.on{background:#ede9fe;color:#5b21b6}
+.act.on{background:var(--p100);color:var(--p800)}
 .bars{display:flex;align-items:flex-end;gap:5px;height:110px;margin-top:14px}
 .bar{flex:1;border-radius:6px;background:#e2e8f0;transform-origin:bottom;animation:gr .6s ease-out both}.bar.now{background:var(--ac)}
 @keyframes gr{from{transform:scaleY(0)}}
@@ -120,7 +120,7 @@ button{font:inherit}
 .arow{margin:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:transparent;text-align:left;font-size:calc(15px*var(--ts,1));color:var(--ink)}
 .lst .arow:first-child{border-top:0}
 .arow .ai{width:44px;height:44px;border-radius:13px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:var(--ac);flex:none}
-mark{background:#ede9fe;color:inherit;border-radius:3px}
+mark{background:var(--p100);color:inherit;border-radius:3px}
 /* map popup */
 .popup.mp{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important}
 .tst{position:absolute;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:15000;background:rgba(15,23,42,.94);color:#fff;border-radius:14px;padding:12px 16px;font-size:calc(14px*var(--ts,1));font-weight:600;text-align:center;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s;pointer-events:none}.tst.on{opacity:1;transform:none}
@@ -150,28 +150,28 @@ mark{background:#ede9fe;color:inherit;border-radius:3px}
 
 /* tour + accessibility */
 .tour{position:absolute;inset:0;z-index:13000;display:none}.tour.on{display:block}
-.tour .th{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(15,23,42,.74),0 0 0 3px #c4b5fd;transition:all .3s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.tour .th{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(15,23,42,.74),0 0 0 3px var(--p300);transition:all .3s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .tour .th.c{box-shadow:0 0 0 9999px rgba(15,23,42,.74)}
 .tour .tc{position:absolute;left:14px;right:14px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.tour .bd{display:inline-block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;color:#6d28d9;background:#ede9fe;padding:4px 10px;border-radius:99px;margin-bottom:10px}
-.tour h3{margin:0;font-size:calc(19px*var(--ts,1));letter-spacing:-.02em;color:#1e1b4b}
+.tour .bd{display:inline-block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;color:var(--p700);background:var(--p100);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.tour h3{margin:0;font-size:calc(19px*var(--ts,1));letter-spacing:-.02em;color:var(--ink)}
 .tour p{margin:6px 0 0;font-size:calc(14px*var(--ts,1));line-height:1.5;color:#475569}
-.tour .dots{display:flex;gap:5px;margin-top:14px}.tour .dots i{height:6px;width:6px;border-radius:9px;background:#cbd5e1;transition:width .2s}.tour .dots i.on{width:20px;background:#6d28d9}
+.tour .dots{display:flex;gap:5px;margin-top:14px}.tour .dots i{height:6px;width:6px;border-radius:9px;background:#cbd5e1;transition:width .2s}.tour .dots i.on{width:20px;background:var(--p700)}
 .trw{display:flex;align-items:center;gap:8px;margin-top:14px}
 .trw button,.tlk{min-height:44px;padding:0 16px;border-radius:12px;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));border:0;cursor:pointer;width:auto;margin:0}
-.tsk{background:none;color:#64748b;padding:0 6px!important}.tbk{background:#f1f5f9;color:#1e1b4b}.tnx{background:#6d28d9;color:#fff}
-.tlk{display:flex;align-items:center;gap:8px;background:#f5f3ff;color:#6d28d9;margin-top:12px!important;padding:0 12px;font-size:calc(13px*var(--ts,1))}.tlk i{font-size:calc(18px*var(--ts,1))}
-.thero{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#6d28d9,#a78bfa);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.thero i{font-size:calc(28px*var(--ts,1))}
-.a11{margin-top:10px}.a11 .ah{display:flex;justify-content:space-between;align-items:baseline}.a11 .ah b{font-size:calc(16px*var(--ts,1))}.a11 .ah span{font-size:calc(13px*var(--ts,1));font-weight:700;color:#6d28d9}
+.tsk{background:none;color:#64748b;padding:0 6px!important}.tbk{background:#f1f5f9;color:var(--ink)}.tnx{background:var(--p700);color:#fff}
+.tlk{display:flex;align-items:center;gap:8px;background:var(--p50);color:var(--p700);margin-top:12px!important;padding:0 12px;font-size:calc(13px*var(--ts,1))}.tlk i{font-size:calc(18px*var(--ts,1))}
+.thero{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--p700),var(--p400));color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.thero i{font-size:calc(28px*var(--ts,1))}
+.a11{margin-top:10px}.a11 .ah{display:flex;justify-content:space-between;align-items:baseline}.a11 .ah b{font-size:calc(16px*var(--ts,1))}.a11 .ah span{font-size:calc(13px*var(--ts,1));font-weight:700;color:var(--p700)}
 .a11 p{margin:4px 0 0;font-size:calc(13px*var(--ts,1));color:var(--mut);line-height:1.45}
-.tsz{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.tsz input{flex:1;accent-color:#6d28d9;height:30px}
-.tsz button{width:52px;height:52px;flex:none;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:800;font-size:calc(15px*var(--ts,1));color:#1e1b4b;cursor:pointer;margin:0}.tsz small{font-size:calc(12px*var(--ts,1));margin-left:1px}
+.tsz{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.tsz input{flex:1;accent-color:var(--p700);height:30px}
+.tsz button{width:52px;height:52px;flex:none;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:800;font-size:calc(15px*var(--ts,1));color:var(--ink);cursor:pointer;margin:0}.tsz small{font-size:calc(12px*var(--ts,1));margin-left:1px}
 .a11.tg{display:flex;align-items:center;gap:14px;cursor:pointer}.a11.tg>div{flex:1;min-width:0}.a11.tg b{font-size:calc(16px*var(--ts,1))}
-.sw{width:51px;height:31px;border-radius:99px;background:#e2e8f0;position:relative;flex:none;transition:background .2s}.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}.sw.on{background:#6d28d9}.sw.on i{left:22px}
-.ghost{display:block;margin:14px 12px 0;width:calc(100% - 24px);min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));color:#1e1b4b;cursor:pointer}
+.sw{width:51px;height:31px;border-radius:99px;background:#e2e8f0;position:relative;flex:none;transition:background .2s}.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}.sw.on{background:var(--p700)}.sw.on i{left:22px}
+.ghost{display:block;margin:14px 12px 0;width:calc(100% - 24px);min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));color:var(--ink);cursor:pointer}
 .lg i{line-height:1}
-html.hc{--mut:#1e293b;--line:#334155}
-html.hc .page-content{background:#fff}html.hc .lst,html.hc .card{box-shadow:none!important;outline:1.5px solid #1e1b4b}
+html.hc{--mut:#1e293b!important;--line:#334155!important}
+html.hc .page-content{background:#fff}html.hc .lst,html.hc .card{box-shadow:none!important;outline:1.5px solid var(--ink)}
 html.hc .wn.q b{color:#14532d}html.hc .wn.m b{color:#7c2d12}html.hc .wn.b b{color:#7f1d1d}html.hc .demo{color:#1e293b}
 html.cvd .wn.q b{color:#004488}html.cvd .wn.m b{color:#8a6200}html.cvd .wn.b b{color:#993355}
 html.cvd .hero.q{background:linear-gradient(135deg,#004488,#3b78b8)}html.cvd .hero.m{background:linear-gradient(135deg,#a37400,#ddaa33)}html.cvd .hero.b{background:linear-gradient(135deg,#883355,#bb5566)}
@@ -188,7 +188,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .nm .cm{display:flex;align-items:center;gap:7px;font-size:calc(12px*var(--ts,1));color:var(--mut);margin-top:4px;font-weight:600}
 .cm i{width:44px;height:6px;border-radius:3px;background:#e8edf2;position:relative;overflow:hidden;display:inline-block;flex:none}
 .cm i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--c);border-radius:3px}
-.best{position:relative;overflow:hidden;display:block;margin:12px 12px 0;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,#6d28d9 0%,#7c3aed 55%,#d946ef 130%);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(124,58,237,.28);cursor:pointer;width:calc(100% - 24px);border:0;text-align:left}
+.best{position:relative;overflow:hidden;display:block;margin:12px 12px 0;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,var(--p700) 0%,var(--p600) 55%,#d946ef 130%);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(var(--prgb),.28);cursor:pointer;width:calc(100% - 24px);border:0;text-align:left}
 .best::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
 .best::after{content:"";position:absolute;right:40px;bottom:-70px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
 .best .k{font-size:calc(12px*var(--ts,1));font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
@@ -203,7 +203,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .toolbar.tabbar{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
 .toolbar.tabbar .toolbar-inner{background:transparent}
 .tab-link i.f7-icons{transition:background .25s,padding .25s;border-radius:999px;padding:2px 0}
-.tab-link-active i.f7-icons{background:#ede9fe;padding:2px 16px}
+.tab-link-active i.f7-icons{background:var(--p100);padding:2px 16px}
 .hr2{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
 .gauge{position:relative;width:86px;height:86px;flex:none}
 .gauge svg{transform:rotate(-90deg)}
@@ -220,11 +220,11 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 
 /* staff dashboard */
 #sprev{pointer-events:none}
-.stf{position:absolute;inset:0;z-index:12000;background:#f7f5ff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+.stf{position:absolute;inset:0;z-index:12000;background:var(--bg2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1);visibility:hidden}
 .stf.on{transform:none;visibility:visible}
-.sth{background:#1e1b4b;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+.sth{background:var(--ink);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
 .sth .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sth .tag{font-size:calc(11px*var(--ts,1));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd}
+.sth .tag{font-size:calc(11px*var(--ts,1));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p300)}
 .sth h2{margin:2px 0 0;font-size:calc(19px*var(--ts,1));letter-spacing:-.02em}
 .sth .so{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;height:34px;padding:0 14px;font-weight:600;font-size:calc(13px*var(--ts,1));cursor:pointer;width:auto;margin:0}
 .sth .clk{font-size:calc(12px*var(--ts,1));color:#94a3b8;margin-top:6px;display:flex;align-items:center;gap:6px}
@@ -234,7 +234,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .stn{display:flex;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .stn button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:calc(11px*var(--ts,1));font-weight:600;color:#94a3b8;cursor:pointer;padding:4px 0;width:auto;margin:0;position:relative}
 .stn button i{font-size:calc(22px*var(--ts,1));border-radius:999px;padding:2px 14px;transition:background .25s}
-.stn button.on{color:var(--ac)}.stn button.on i{background:#ede9fe}
+.stn button.on{color:var(--ac)}.stn button.on i{background:var(--p100)}
 .stn .dot{position:absolute;top:2px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid #fff}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px}
 .kpi{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05)}
@@ -242,11 +242,11 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .kpi b{display:block;font-size:calc(22px*var(--ts,1));font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi em{font-style:normal;font-size:calc(11px*var(--ts,1));font-weight:700}
 .fc2{margin:0 12px 12px;border-radius:22px;padding:16px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05);border:1px solid #fde68a;position:relative;transition:border-color .3s}
-.fc2.ok{border-color:#ddd6fe}
-.auto{margin:14px 12px 4px;display:flex;gap:12px;align-items:flex-start;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:18px;padding:12px 14px}.auto>i{font-size:calc(20px*var(--ts,1));color:#6d28d9;margin-top:2px}.auto b{display:block;font-size:calc(14px*var(--ts,1));color:#1e1b4b}.auto span{display:block;font-size:calc(12.5px*var(--ts,1));color:#334155;line-height:1.45;margin-top:2px}
+.fc2.ok{border-color:var(--p200)}
+.auto{margin:14px 12px 4px;display:flex;gap:12px;align-items:flex-start;background:var(--p50);border:1px solid var(--p200);border-radius:18px;padding:12px 14px}.auto>i{font-size:calc(20px*var(--ts,1));color:var(--p700);margin-top:2px}.auto b{display:block;font-size:calc(14px*var(--ts,1));color:var(--ink)}.auto span{display:block;font-size:calc(12.5px*var(--ts,1));color:#334155;line-height:1.45;margin-top:2px}
 .sm{font-size:calc(12px*var(--ts,1));color:var(--mut)}.sm2{font-size:calc(12px*var(--ts,1));color:var(--mut)!important}
-.call{margin-top:12px;background:#1e1b4b;color:#fff;border-radius:16px;padding:12px 14px}.call small{display:block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd}.call b{display:block;font-size:calc(14.5px*var(--ts,1));margin-top:3px}.call span{display:block;font-size:calc(12.5px*var(--ts,1));color:#cbd5e1;margin-top:3px;line-height:1.4}
-.did{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.did small{display:block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.did div{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:calc(13px*var(--ts,1));color:#334155;line-height:1.4}.did i{font-size:calc(16px*var(--ts,1));color:#6d28d9;margin-top:1px}
+.call{margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px}.call small{display:block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p300)}.call b{display:block;font-size:calc(14.5px*var(--ts,1));margin-top:3px}.call span{display:block;font-size:calc(12.5px*var(--ts,1));color:#cbd5e1;margin-top:3px;line-height:1.4}
+.did{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.did small{display:block;font-size:calc(10.5px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.did div{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:calc(13px*var(--ts,1));color:#334155;line-height:1.4}.did i{font-size:calc(16px*var(--ts,1));color:var(--p700);margin-top:1px}
 .dm{margin-top:12px;border:1.5px dashed #cbd5e1;border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dm span{font-size:calc(11px*var(--ts,1));font-weight:700;color:var(--mut)}.dm button{border:0;background:#f1f5f9;border-radius:10px;padding:7px 10px;font-family:inherit;font-weight:700;font-size:calc(12px*var(--ts,1));color:#334155;cursor:pointer;width:auto;margin:0}
 .ctr.ro{cursor:default}.ctr.ro:active{transform:none}
 .hm{display:grid;grid-template-columns:34px repeat(7,1fr);gap:4px;align-items:center}.hm i{display:block;height:22px;border-radius:6px}.hm .hh{font-size:calc(10px*var(--ts,1));color:var(--mut);text-align:center}.hm .hd{font-size:calc(11px*var(--ts,1));font-weight:700;color:#334155}
@@ -273,7 +273,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
 .tog.on .sw{background:var(--ac)}.tog.on .sw::after{transform:translateX(20px)}
 .tv{margin:0 12px 12px;background:#0b1220;border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(15,23,42,.25)}
-.tvi{border-radius:10px;background:linear-gradient(160deg,#6d28d9,#0b3b37);color:#fff;padding:16px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between}
+.tvi{border-radius:10px;background:linear-gradient(160deg,var(--p700),#0b3b37);color:#fff;padding:16px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between}
 .tvi .a{display:flex;justify-content:space-between;font-size:calc(11px*var(--ts,1));opacity:.85;font-weight:600}
 .tvi .m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tvi .m div{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px}
@@ -306,74 +306,79 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .snote b{color:#7c2d12}
 
 /* ===== violet theme ===== */
-:root{--ac:#7c3aed;--ink:#1e1b4b;--mut:#6b6894;--line:#ece8fb;--bg:#f7f5ff;--f7-theme-color:#7c3aed;--f7-theme-color-rgb:124,58,237;--f7-page-bg-color:#f7f5ff;--f7-tabbar-link-active-color:#7c3aed}
-.page-content{background:radial-gradient(90% 260px at 100% 0,#efe9ff 0,rgba(239,233,255,0) 100%),radial-gradient(70% 220px at 0 40%,#fdf2ff 0,rgba(253,242,255,0) 100%),#f7f5ff}
-.hdr{background:linear-gradient(160deg,#ede9fe 0%,#f5f3ff 55%,#fdf4ff 100%);border-bottom:0;position:relative;overflow:hidden}
-.hdr::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-70px;top:-110px;background:radial-gradient(circle,#c4b5fd 0,rgba(196,181,253,0) 70%)}
+:root{--p950:#2e1065;--p900:#4c1d95;--p800:#5b21b6;--p700:#6d28d9;--p600:#7c3aed;--p500:#a855f7;--p400:#a78bfa;--p300:#c4b5fd;--p200:#ddd6fe;--p100:#ede9fe;--p50:#f5f3ff;--acc2:#c026d3;--bg2:#f7f5ff;--ink:#1e1b4b;--line:#ece8fb;--mut:#6b6894;--prgb:124,58,237}
+:root{--ac:var(--p600);--bg:var(--bg2);--f7-theme-color:var(--p600);--f7-theme-color-rgb:var(--prgb);--f7-page-bg-color:var(--bg2);--f7-tabbar-link-active-color:var(--p600)}
+html[data-th="ocean"]{--p950:#172554;--p900:#1e3a8a;--p800:#1e40af;--p700:#1d4ed8;--p600:#2563eb;--p500:#3b82f6;--p400:#60a5fa;--p300:#93c5fd;--p200:#bfdbfe;--p100:#dbeafe;--p50:#eff6ff;--acc2:#0891b2;--bg2:#f4f7ff;--ink:#0f1e46;--line:#e3eafb;--mut:#5f6b8a;--prgb:37,99,235}
+html[data-th="lagoon"]{--p950:#042f2e;--p900:#134e4a;--p800:#115e59;--p700:#0f766e;--p600:#0d9488;--p500:#14b8a6;--p400:#2dd4bf;--p300:#5eead4;--p200:#99f6e4;--p100:#ccfbf1;--p50:#f0fdfa;--acc2:#0284c7;--bg2:#f3fbfa;--ink:#0b2a2a;--line:#dff3ef;--mut:#5b7774;--prgb:13,148,136}
+html[data-th="rose"]{--p950:#500724;--p900:#831843;--p800:#9d174d;--p700:#be185d;--p600:#db2777;--p500:#ec4899;--p400:#f472b6;--p300:#f9a8d4;--p200:#fbcfe8;--p100:#fce7f3;--p50:#fdf2f8;--acc2:#7c3aed;--bg2:#fff6fa;--ink:#3b0a24;--line:#fbe4ee;--mut:#8a6176;--prgb:219,39,119}
+html[data-th="graphite"]{--p950:#020617;--p900:#0f172a;--p800:#1e293b;--p700:#334155;--p600:#475569;--p500:#64748b;--p400:#94a3b8;--p300:#cbd5e1;--p200:#e2e8f0;--p100:#f1f5f9;--p50:#f8fafc;--acc2:#6366f1;--bg2:#f5f7fa;--ink:#0f172a;--line:#e5e9f0;--mut:#64748b;--prgb:71,85,105}
+.page-content{background:radial-gradient(90% 260px at 100% 0,#efe9ff 0,rgba(239,233,255,0) 100%),radial-gradient(70% 220px at 0 40%,#fdf2ff 0,rgba(253,242,255,0) 100%),var(--bg2)}
+.hdr{background:linear-gradient(160deg,var(--p100) 0%,var(--p50) 55%,#fdf4ff 100%);border-bottom:0;position:relative;overflow:hidden}
+.hdr::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-70px;top:-110px;background:radial-gradient(circle,var(--p300) 0,rgba(196,181,253,0) 70%)}
 .hdr::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;left:-60px;bottom:-110px;background:radial-gradient(circle,#f5d0fe 0,rgba(245,208,254,0) 70%)}
 .hdr>*{position:relative;z-index:1}
-.hdr h1{background:linear-gradient(90deg,#4c1d95,#7c3aed 60%,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hi{display:flex;align-items:center;gap:6px;font-size:calc(11px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7c3aed;margin-bottom:2px}
+.hdr h1{background:linear-gradient(90deg,var(--p900),var(--p600) 60%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hi{display:flex;align-items:center;gap:6px;font-size:calc(11px*var(--ts,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p600);margin-bottom:2px}
 .hdot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
-.sbox{background:#fff!important;border:1px solid #ede9fe!important;box-shadow:0 6px 18px rgba(124,58,237,.10)}
-.locb{background:#fff!important;box-shadow:0 2px 8px rgba(124,58,237,.12)}
-.best{background-color:#6d28d9;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px),linear-gradient(135deg,#5b21b6 0%,#7c3aed 45%,#c026d3 120%);background-size:14px 14px,auto;box-shadow:0 16px 32px rgba(124,58,237,.32)}
+.sbox{background:#fff!important;border:1px solid var(--p100)!important;box-shadow:0 6px 18px rgba(var(--prgb),.10)}
+.locb{background:#fff!important;box-shadow:0 2px 8px rgba(var(--prgb),.12)}
+.best{background-color:var(--p700);background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px),linear-gradient(135deg,var(--p800) 0%,var(--p600) 45%,var(--acc2) 120%);background-size:14px 14px,auto;box-shadow:0 16px 32px rgba(var(--prgb),.32)}
 .best::before{background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
 .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 12px 0}
 .glance div{background:rgba(255,255,255,.9);border:1px solid #efeafc;border-radius:18px;padding:11px 10px;box-shadow:0 6px 18px rgba(76,29,149,.06);min-width:0}
-.glance i{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(15px*var(--ts,1));color:#fff;box-shadow:0 4px 10px rgba(124,58,237,.25)}
+.glance i{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(15px*var(--ts,1));color:#fff;box-shadow:0 4px 10px rgba(var(--prgb),.25)}
 .glance b{display:block;font-size:calc(17px*var(--ts,1));margin-top:8px;color:var(--ink);letter-spacing:-.02em}
 .glance span{display:block;font-size:calc(11px*var(--ts,1));color:var(--mut);line-height:1.25;margin-top:1px}
-.sec b{color:#5b21b6;display:flex;align-items:center}
-.sec b::before{content:"";width:4px;height:13px;border-radius:2px;background:linear-gradient(#7c3aed,#d946ef);margin-right:8px;flex:none}
+.sec b{color:var(--p800);display:flex;align-items:center}
+.sec b::before{content:"";width:4px;height:13px;border-radius:2px;background:linear-gradient(var(--p600),#d946ef);margin-right:8px;flex:none}
 .lst,.card{border:1px solid #efeafc;box-shadow:0 1px 2px rgba(76,29,149,.04),0 10px 26px rgba(76,29,149,.07)!important}
 .lst{border-radius:22px}
 .lg{box-shadow:inset 0 -12px 18px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(30,27,75,.16)}
 .cm i{background:#efeafc}
-.more{color:#7c3aed!important;background:#fff!important;border:1px solid #ede9fe!important}
-.ny{background:linear-gradient(135deg,#5b21b6,#9333ea)!important;color:#fff!important;box-shadow:0 12px 26px rgba(124,58,237,.38)!important}
-.tab-link-active i.f7-icons{background:linear-gradient(135deg,#ede9fe,#fae8ff)!important;color:#6d28d9}
-.tab-link-active .tabbar-label{color:#6d28d9!important;font-weight:700}
-.top{background:linear-gradient(160deg,#ede9fe 0%,rgba(245,243,255,0) 100%);position:relative;overflow:hidden}
-.top::after{content:"";position:absolute;right:-50px;top:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ddd6fe 0,rgba(221,214,254,0) 70%)}
-.top h1{position:relative;z-index:1;color:#2e1065}.top p{position:relative;z-index:1}
-.adv .ai,.arow .ai{background:linear-gradient(135deg,#ede9fe,#fae8ff)!important;color:#7c3aed!important}
-.sth{background:linear-gradient(135deg,#2e1065 0%,#5b21b6 70%,#86198f 130%)!important}
-.call{background:linear-gradient(135deg,#2e1065,#5b21b6)!important}
-.stn button.on{color:#7c3aed!important}
-.auto{background:linear-gradient(135deg,#f5f3ff,#fdf4ff)!important;border-color:#ddd6fe!important}
+.more{color:var(--p600)!important;background:#fff!important;border:1px solid var(--p100)!important}
+.ny{background:linear-gradient(135deg,var(--p800),#9333ea)!important;color:#fff!important;box-shadow:0 12px 26px rgba(var(--prgb),.38)!important}
+.tab-link-active i.f7-icons{background:linear-gradient(135deg,var(--p100),#fae8ff)!important;color:var(--p700)}
+.tab-link-active .tabbar-label{color:var(--p700)!important;font-weight:700}
+.top{background:linear-gradient(160deg,var(--p100) 0%,rgba(245,243,255,0) 100%);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-50px;top:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--p200) 0,rgba(221,214,254,0) 70%)}
+.top h1{position:relative;z-index:1;color:var(--p950)}.top p{position:relative;z-index:1}
+.adv .ai,.arow .ai{background:linear-gradient(135deg,var(--p100),#fae8ff)!important;color:var(--p600)!important}
+.sth{background:linear-gradient(135deg,var(--p950) 0%,var(--p800) 70%,#86198f 130%)!important}
+.call{background:linear-gradient(135deg,var(--p950),var(--p800))!important}
+.stn button.on{color:var(--p600)!important}
+.auto{background:linear-gradient(135deg,var(--p50),#fdf4ff)!important;border-color:var(--p200)!important}
 .navbar-bg{background:rgba(247,245,255,.85)!important}
 /* accessibility page */
-.ahero{margin:12px;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;color:#fff;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px),linear-gradient(135deg,#5b21b6,#7c3aed 50%,#c026d3 130%);background-size:14px 14px,auto;box-shadow:0 14px 30px rgba(124,58,237,.3)}
+.ahero{margin:12px;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;color:#fff;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px),linear-gradient(135deg,var(--p800),var(--p600) 50%,var(--acc2) 130%);background-size:14px 14px,auto;box-shadow:0 14px 30px rgba(var(--prgb),.3)}
 .ahi{width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}.ahi i{font-size:calc(26px*var(--ts,1))}
 .ahero b{display:block;font-size:calc(17px*var(--ts,1))}.ahero span{display:block;font-size:calc(12.5px*var(--ts,1));opacity:.88;margin-top:2px;line-height:1.4}
-.apv{outline:2px dashed #ddd6fe;outline-offset:3px}
+.apv{outline:2px dashed var(--p200);outline-offset:3px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 12px;background:#fff;border:1px solid #efeafc;border-radius:20px;padding:6px;box-shadow:0 10px 26px rgba(76,29,149,.07)}
 .seg button{border:0;background:transparent;border-radius:15px;height:76px;margin:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:10px;cursor:pointer;font-family:inherit;color:var(--ink);transition:background .2s}
 .seg button b{line-height:1;font-weight:800}.seg button span{font-size:calc(11px*var(--ts,1));font-weight:700;color:var(--mut)}
-.seg button.on{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.35)}.seg button.on span{color:rgba(255,255,255,.9)}
+.seg button.on{background:linear-gradient(135deg,var(--p600),var(--p500));color:#fff;box-shadow:0 8px 18px rgba(var(--prgb),.35)}.seg button.on span{color:rgba(255,255,255,.9)}
 .arw{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:14px;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}.arw:first-child{border-top:0}
 .arw>i{width:38px;height:38px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(19px*var(--ts,1));flex:none}
 .arw>div{flex:1;min-width:0}.arw b{display:block;font-size:calc(15px*var(--ts,1))}.arw span{display:block;font-size:calc(12.5px*var(--ts,1));color:var(--mut);margin-top:2px;line-height:1.35}
 .swt{display:flex;gap:10px;margin-top:7px;font-style:normal;font-size:calc(11px*var(--ts,1));font-weight:700;color:var(--mut);align-items:center}.swt u{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:-6px}
-.sw.on{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.ghost{display:flex;align-items:center;justify-content:center;gap:6px;color:#7c3aed;border-color:#ddd6fe}
-html.hc .glance div{outline:1.5px solid #1e1b4b}
+.sw.on{background:linear-gradient(135deg,var(--p600),var(--p500))}
+.ghost{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--p600);border-color:var(--p200)}
+html.hc .glance div{outline:1.5px solid var(--ink)}
 
 /* accessibility v2 */
-.asw{width:51px;height:31px;border-radius:99px;background:#ddd6fe;position:relative;flex:none;transition:background .2s}.asw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(76,29,149,.25);transition:left .2s}
-.asw.on{background:linear-gradient(135deg,#7c3aed,#a855f7)}.asw.on i{left:22px}
+.asw{width:51px;height:31px;border-radius:99px;background:var(--p200);position:relative;flex:none;transition:background .2s}.asw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(76,29,149,.25);transition:left .2s}
+.asw.on{background:linear-gradient(135deg,var(--p600),var(--p500))}.asw.on i{left:22px}
 .ahero img{flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 .acard{margin:10px 12px 0;background:#fff;border:1px solid #efeafc;border-radius:22px;padding:14px;box-shadow:0 10px 26px rgba(76,29,149,.07)}
 .ahd{display:flex;align-items:center;gap:12px}.ahd.tg{cursor:pointer}.ahd img{width:44px;height:44px;flex:none;filter:drop-shadow(0 4px 6px rgba(76,29,149,.18))}
 .ahd>div{flex:1;min-width:0}.ahd b{display:block;font-size:calc(15.5px*var(--ts,1));color:var(--ink)}.ahd span{display:block;font-size:calc(12.5px*var(--ts,1));color:var(--mut);margin-top:2px;line-height:1.4}
 .acard .seg{margin:12px 0 0;box-shadow:none;border-color:#f1edfd;background:#faf8ff}
-.lng{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.lng button{height:44px;border-radius:14px;border:1.5px solid #ede9fe;background:#faf8ff;font-family:inherit;font-weight:700;font-size:calc(13.5px*var(--ts,1));color:var(--ink);cursor:pointer;margin:0;width:auto}
-.lng button.on{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(124,58,237,.3)}
+.lng{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.lng button{height:44px;border-radius:14px;border:1.5px solid var(--p100);background:#faf8ff;font-family:inherit;font-weight:700;font-size:calc(13.5px*var(--ts,1));color:var(--ink);cursor:pointer;margin:0;width:auto}
+.lng button.on{background:linear-gradient(135deg,var(--p600),var(--p500));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(var(--prgb),.3)}
 .anote{margin:8px 2px 0;font-size:calc(11.5px*var(--ts,1));color:var(--mut)}
-.say{margin:12px 0 0;width:100%;height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#f5f3ff,#fdf4ff);color:#6d28d9;font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.say i{font-size:16px}
-.wave{display:flex;gap:3px;align-items:center;height:18px;margin-left:4px}.wave u{width:3px;border-radius:2px;background:#a78bfa;height:6px;animation:wv 1s ease-in-out infinite}.wave u:nth-child(2){animation-delay:.15s}.wave u:nth-child(3){animation-delay:.3s}.wave u:nth-child(4){animation-delay:.45s}.wave u:nth-child(5){animation-delay:.6s}
+.say{margin:12px 0 0;width:100%;height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--p50),#fdf4ff);color:var(--p700);font-family:inherit;font-weight:700;font-size:calc(14px*var(--ts,1));display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.say i{font-size:16px}
+.wave{display:flex;gap:3px;align-items:center;height:18px;margin-left:4px}.wave u{width:3px;border-radius:2px;background:var(--p400);height:6px;animation:wv 1s ease-in-out infinite}.wave u:nth-child(2){animation-delay:.15s}.wave u:nth-child(3){animation-delay:.3s}.wave u:nth-child(4){animation-delay:.45s}.wave u:nth-child(5){animation-delay:.6s}
 @keyframes wv{50%{height:16px}}
 .cvx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.cvx div{background:#faf8ff;border-radius:14px;padding:10px;text-align:center}.cvx b{display:block;font-size:calc(20px*var(--ts,1));font-weight:800}.cvx em{display:block;font-style:normal;font-size:calc(11.5px*var(--ts,1));font-weight:700;color:#334155;margin-top:2px}
 .lvw{font-style:normal;font-size:calc(11px*var(--ts,1));font-weight:800;color:#334155;margin-top:2px;white-space:nowrap}
@@ -381,6 +386,14 @@ html.simple .glance,html.simple .note,html.simple .adv1,html.simple .cm,html.sim
 html.simple .rw{padding:16px 14px}html.simple .lg{width:54px!important;height:54px!important}html.simple .nm b{font-size:calc(18px*var(--ts,1))}
 html.simple .wn b{font-size:calc(32px*var(--ts,1))}html.simple .wn small{font-size:calc(13px*var(--ts,1))}
 html.simple .best .w{font-size:calc(42px*var(--ts,1))}
+.thc{padding:14px 16px 16px}.thc p{margin:8px 0 0;font-size:calc(12.5px*var(--ts,1));color:var(--mut);line-height:1.45}
+.sws{display:flex;justify-content:space-between;gap:6px}
+.sws button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;font-size:calc(11.5px*var(--ts,1));font-weight:600;color:var(--mut)}
+.sws i{width:40px;height:40px;border-radius:50%;display:block;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line);transition:transform .2s,box-shadow .2s;position:relative}
+.sws button.on i{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--p600);transform:scale(1.06)}
+.sws button.on i::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sws button.on{color:var(--ink)}
+html.th-anim *{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
 </style>
 </head>
 <body>
@@ -403,7 +416,7 @@ html.simple .best .w{font-size:calc(42px*var(--ts,1))}
     <div class="glance" id="glance"></div>
     <a href="/advisory/" class="adv1" id="adv1"><i class="f7-icons">speaker_2_fill</i><span style="flex:1" id="adv1t">CNY eve, 5 Feb: expect longer queues after 5pm</span><i class="f7-icons" style="font-size:calc(14px*var(--ts,1))">chevron_right</i></a>
     <div class="note"><span>Estimates may change.</span><a href="/legend/">Colour guide</a></div>
-    <div class="sec"><b data-i18n="Nearby stores">Nearby</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">arrow_clockwise</i></button></div>
+    <div class="sec"><b data-i18n="Nearby stores">Nearby stores</b><button class="ib" id="refall" aria-label="Refresh"><span id="agoall">Updated just now</span><i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">arrow_clockwise</i></button></div>
     <div class="lst" id="near"></div>
     <button class="more" id="more" data-i18n="Show more nearby">Show more nearby</button>
     <div class="demo">Store locations © OpenStreetMap contributors. Wait times are demo data for this prototype.</div>
@@ -424,7 +437,9 @@ html.simple .best .w{font-size:calc(42px*var(--ts,1))}
      <button class="arow" data-tour="go"><div class="ai"><i class="f7-icons">lightbulb_fill</i></div><div class="nm"><b>Quick guide</b><span>4 steps on how the app works</span></div><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:#cbd5e1">chevron_right</i></button>
      <a href="/legend/" class="arow" style="text-decoration:none"><div class="ai"><i class="f7-icons">info_circle_fill</i></div><div class="nm"><b>How the estimates work</b><span>Colours, crowd % and data used</span></div><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:#cbd5e1">chevron_right</i></a>
     </div>
-    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ai" style="width:44px;height:44px;border-radius:13px;background:#1e1b4b;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><i class="f7-icons" style="font-size:calc(20px*var(--ts,1))">building_2_fill</i></div><div style="flex:1;min-width:0"><b style="font-size:calc(15px*var(--ts,1))">Store staff?</b><div style="font-size:calc(12.5px*var(--ts,1));color:var(--mut)">Sign in for your store's forecast and insights</div></div><a href="/staff-login/" class="button button-fill" style="width:auto;flex:none;padding:0 14px;border-radius:12px">Sign in</a></div>
+    <div class="sec"><b>App colour</b></div>
+    <div class="card thc"><div class="sws" role="radiogroup" aria-label="App colour"><button data-theme="violet" aria-label="Violet colour"><i style="background:linear-gradient(135deg,#7c3aed,#c026d3)"></i><span data-en="Violet">Violet</span></button><button data-theme="ocean" aria-label="Ocean colour"><i style="background:linear-gradient(135deg,#2563eb,#0891b2)"></i><span data-en="Ocean">Ocean</span></button><button data-theme="lagoon" aria-label="Lagoon colour"><i style="background:linear-gradient(135deg,#0d9488,#0284c7)"></i><span data-en="Lagoon">Lagoon</span></button><button data-theme="rose" aria-label="Rose colour"><i style="background:linear-gradient(135deg,#db2777,#7c3aed)"></i><span data-en="Rose">Rose</span></button><button data-theme="graphite" aria-label="Graphite colour"><i style="background:linear-gradient(135deg,#475569,#6366f1)"></i><span data-en="Graphite">Graphite</span></button></div><p>Changes the look of the whole app. Wait colours always stay green, amber and red, so they mean the same thing in every theme.</p></div>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ai" style="width:44px;height:44px;border-radius:13px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><i class="f7-icons" style="font-size:calc(20px*var(--ts,1))">building_2_fill</i></div><div style="flex:1;min-width:0"><b style="font-size:calc(15px*var(--ts,1))">Store staff?</b><div style="font-size:calc(12.5px*var(--ts,1));color:var(--mut)">Sign in for your store's forecast and insights</div></div><a href="/staff-login/" class="button button-fill" style="width:auto;flex:none;padding:0 14px;border-radius:12px">Sign in</a></div>
     <div class="demo">Prototype with demo data. Store locations © OpenStreetMap contributors.</div></div>
 </div></div>
   <div class="tour" id="tour" role="dialog" aria-label="Quick guide"><div class="th"></div><div class="tc"></div></div>
@@ -500,8 +515,8 @@ const rnd=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.ab
 const lvl=s=>!s.c?'n':s.c[1]<=3?'q':s.c[1]<=6?'m':'b';
 const LBL={q:'Quiet',m:'Moderate',b:'Busy',n:'No live estimate'};
 const COLN={q:'#16a34a',m:'#f59e0b',b:'#ef4444',n:'#94a3b8'},COLC={q:'#004488',m:'#ddaa33',b:'#bb5566',n:'#94a3b8'};let COL=COLN;
-let A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false};try{Object.assign(A,JSON.parse(localStorage.getItem('lcc3a')||'{}'))}catch(e){}
-function applyA(redraw){const h=document.documentElement;h.style.setProperty('--ts',A.ts);h.classList.toggle('hc',A.hc);h.classList.toggle('cvd',A.cvd);h.classList.toggle('rm',A.rm);h.classList.toggle('simple',A.simple);try{applyLang()}catch(e){}COL=A.cvd?COLC:COLN;try{localStorage.setItem('lcc3a',JSON.stringify(A))}catch(e){}
+let A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false,theme:'violet'};try{Object.assign(A,JSON.parse(localStorage.getItem('lcc3a')||'{}'))}catch(e){}
+function applyA(redraw){const h=document.documentElement;h.style.setProperty('--ts',A.ts);h.classList.toggle('hc',A.hc);h.classList.toggle('cvd',A.cvd);h.classList.toggle('rm',A.rm);h.classList.toggle('simple',A.simple);try{applyTheme()}catch(e){}try{applyLang()}catch(e){}COL=A.cvd?COLC:COLN;try{localStorage.setItem('lcc3a',JSON.stringify(A))}catch(e){}
  if(redraw){if(S.length){drawNear();drawSaved()}pins();const c=$('a11yc');if(c)c.innerHTML=a11yBody()}}
 applyA();
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -537,7 +552,7 @@ const favI=id=>`<i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">${s
 const bellI=id=>`<i class="f7-icons" style="font-size:calc(16px*var(--ts,1))">${st.bell[id]?'bell_fill':'bell'}</i>${st.bell[id]?'Alert on':'Alert me'}`;
 const item=s=>`<div class="it" data-id="${s.id}"><button class="rw" data-tog="${s.id}">${logo(s.b)}<div class="nm"><b>${name(s)}</b><span>${dist(s.d)} · ${esc(s.area)}</span>${cm(s)}${s.id==BASE&&st.busy?'<span style="color:#b45309;font-weight:700;font-size:calc(12px*var(--ts,1));margin-top:3px">Busy · quieter after '+qtime()+'</span>':''}</div>${wn(s)}</button><div class="exw"><div class="ex"><div class="exi">${exp(s)}</div></div></div></div>`;
 function drawGlance(){const N=S.slice(0,12),u=N.filter(s=>s.c&&s.c[1]<=5).length,avg=Math.round(N.reduce((a,s)=>a+s.p,0)/Math.max(1,N.length));const g=$('glance');if(!g)return;
- g.innerHTML=`<div><i class="f7-icons" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">bolt_fill</i><b>${u}</b><span>${L('stores under 5 min')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#db2777,#f472b6)">moon_stars_fill</i><b>2–4pm</b><span>${L('quietest today')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">location_fill</i><b>${S.filter(s=>s.d<=1).length}</b><span>${L('stores within 1 km')}</span></div>`}
+ g.innerHTML=`<div><i class="f7-icons" style="background:linear-gradient(135deg,var(--p600),var(--p400))">bolt_fill</i><b>${u}</b><span>${L('stores under 5 min')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#db2777,#f472b6)">moon_stars_fill</i><b>2–4pm</b><span>${L('quietest today')}</span></div><div><i class="f7-icons" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">location_fill</i><b>${S.filter(s=>s.d<=1).length}</b><span>${L('stores within 1 km')}</span></div>`}
 function drawBest(){drawGlance();const C=S.slice(0,12).filter(s=>s.c);if(!C.length){$('best').style.display='none';return}const b=C.slice().sort((x,y)=>x.c[1]-y.c[1]||x.d-y.d)[0];const avg=Math.round(S.slice(0,12).reduce((a,s)=>a+s.p,0)/12);
  $('best').dataset.open=b.id;$('best').innerHTML=`<div class="k">${L('Best nearby right now')}</div><div class="r"><div style="min-width:0"><div class="s1">${name(b)}</div><div class="s2">${dist(b.d)} · ${esc(b.area)} · ${pctT(b)}</div></div><div class="w">${rng(b.c)}<small>${L('min')}</small></div></div><div class="f"><span>${L('Area crowd')} ${avg}%</span><span>${L(avg>65?'Busier than usual':'Quieter than usual')}</span></div>`}
 function drawNear(){drawBest();if(typeof drawShopNotices=='function'&&$('updn'))drawShopNotices();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
@@ -571,8 +586,218 @@ const DICT={
  zh:{'Nearby':'附近','Saved':'收藏','Updates':'通知','Me':'我的','Live checkout waits':'实时结账等候','Supermarket, chain or area':'超市、连锁店或地区','Nearby stores':'附近超市','Show more nearby':'显示更多','Map near you':'附近地图','Best nearby right now':'附近最快结账','stores under 5 min':'家店少于5分钟','quietest today':'今天最空闲','stores within 1 km':'家店在1公里内','min wait':'分钟等候','no live data':'暂无数据','Quick':'快','Moderate':'中等','Busy':'繁忙','min':'分钟','Area crowd':'区域人流','Busier than usual':'比平时忙','Quieter than usual':'比平时空闲'},
  ms:{'Nearby':'Berdekatan','Saved':'Disimpan','Updates':'Makluman','Me':'Saya','Live checkout waits':'Masa menunggu kaunter','Supermarket, chain or area':'Pasar raya, rangkaian atau kawasan','Nearby stores':'Berdekatan','Show more nearby':'Tunjuk lagi','Map near you':'Peta berdekatan','Best nearby right now':'Paling cepat berdekatan','stores under 5 min':'kedai bawah 5 min','quietest today':'paling lengang hari ini','stores within 1 km':'kedai dalam 1 km','min wait':'min menunggu','no live data':'tiada data','Quick':'Cepat','Moderate':'Sederhana','Busy':'Sibuk','Area crowd':'Kesesakan kawasan','Busier than usual':'Lebih sibuk daripada biasa','Quieter than usual':'Lebih lengang daripada biasa'},
  ta:{'Nearby':'அருகில்','Saved':'சேமித்தவை','Updates':'அறிவிப்புகள்','Me':'நான்','Live checkout waits':'நேரடி காத்திருப்பு நேரம்','Supermarket, chain or area':'பல்பொருள் அங்காடி அல்லது பகுதி','Nearby stores':'அருகிலுள்ளவை','Show more nearby':'மேலும் காட்டு','Map near you':'அருகிலுள்ள வரைபடம்','Best nearby right now':'இப்போது அருகில் சிறந்தது','stores under 5 min':'கடைகள் 5 நிமிடத்திற்குள்','quietest today':'இன்று அமைதியான நேரம்','stores within 1 km':'கடைகள் 1 கி.மீ.க்குள்','min wait':'நிமிட காத்திருப்பு','no live data':'தரவு இல்லை','Quick':'விரைவு','Moderate':'மிதமான','Busy':'நெரிசல்','min':'நிமி','Area crowd':'பகுதி கூட்டம்','Busier than usual':'வழக்கத்தை விட நெரிசல்','Quieter than usual':'வழக்கத்தை விட அமைதி'}};
-const L=k=>(DICT[A.lang]||{})[k]||k;
-function applyLang(){document.documentElement.lang={zh:'zh',ms:'ms',ta:'ta'}[A.lang]||'en';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n))}
+const L=k=>{if(A.lang=='en')return k;try{const v=TRD[A.lang][k];if(v)return v}catch(e){}return (DICT[A.lang]||{})[k]||k};
+const TRR=`Nearby|附近|Berdekatan|அருகில்
+Saved|收藏|Disimpan|சேமித்தவை
+Updates|通知|Makluman|அறிவிப்புகள்
+Me|我的|Saya|நான்
+Live checkout waits|实时结账等候|Masa menunggu kaunter|நேரடி காத்திருப்பு நேரம்
+Supermarket, chain or area|超市、连锁店或地区|Pasar raya, rangkaian atau kawasan|அங்காடி, சங்கிலி அல்லது பகுதி
+Best nearby right now|附近现在最快|Paling cepat berdekatan|இப்போது அருகில் சிறந்தது
+min|分钟|min|நிமி
+Busier than usual|比平时忙|Lebih sibuk daripada biasa|வழக்கத்தை விட நெரிசல்
+Quieter than usual|比平时空闲|Lebih lengang daripada biasa|வழக்கத்தை விட அமைதி
+stores under 5 min|家少于5分钟|kedai bawah 5 min|கடைகள் 5 நிமிடத்திற்குள்
+quietest today|今天最空闲|paling lengang hari ini|இன்று அமைதியான நேரம்
+stores within 1 km|家在1公里内|kedai dalam 1 km|கடைகள் 1 கி.மீ.க்குள்
+Estimates may change.|估计时间可能会变。|Anggaran mungkin berubah.|மதிப்பீடுகள் மாறலாம்.
+Colour guide|颜色说明|Panduan warna|வண்ண வழிகாட்டி
+Nearby stores|附近超市|Kedai berdekatan|அருகிலுள்ள கடைகள்
+Updated just now|刚刚更新|Baru dikemas kini|இப்போது புதுப்பிக்கப்பட்டது
+min wait|分钟等候|min menunggu|நிமி காத்திருப்பு
+Counters|柜台|Kaunter|கவுண்டர்கள்
+Self-checkout|自助结账|Bayar sendiri|சுய கட்டணம்
+Crowd:|人流：|Orang ramai:|கூட்டம்:
+Busy|忙|Sibuk|நெரிசல்
+Moderate|一般|Sederhana|மிதமான
+Quick|快|Cepat|விரைவு
+Quiet|空闲|Lengang|அமைதி
+full|满|penuh|நிரம்பியது
+Save|收藏|Simpan|சேமி
+Alert me|提醒我|Beritahu saya|எனக்கு அறிவி
+Alert on|已提醒|Makluman aktif|எச்சரிக்கை இயக்கத்தில்
+Details|详情|Butiran|விவரங்கள்
+None|无|Tiada|இல்லை
+Not at this store|本店没有|Tiada di kedai ini|இந்தக் கடையில் இல்லை
+no live data|没有实时数据|tiada data langsung|நேரடி தரவு இல்லை
+No estimate|没有估计|Tiada anggaran|மதிப்பீடு இல்லை
+Usual pattern: moderate now|通常这时：一般|Biasanya: sederhana sekarang|வழக்கமாக: இப்போது மிதமான
+No live estimate|没有实时估计|Tiada anggaran langsung|நேரடி மதிப்பீடு இல்லை
+Show more nearby|显示更多|Tunjuk lagi|மேலும் காட்டு
+Store locations © OpenStreetMap contributors. Wait times are demo data for this prototype.|超市位置 © OpenStreetMap 贡献者。等候时间是原型的演示数据。|Lokasi kedai © penyumbang OpenStreetMap. Masa menunggu ialah data demo prototaip ini.|கடை இருப்பிடங்கள் © OpenStreetMap பங்களிப்பாளர்கள். காத்திருப்பு நேரங்கள் மாதிரி தரவு.
+Your usual supermarkets|你常去的超市|Pasar raya biasa anda|நீங்கள் வழக்கமாகச் செல்லும் அங்காடிகள்
+Tap|点|Tekan|தட்டவும்
+on a store to keep it here,|收藏超市，|pada kedai untuk simpan di sini,|கடையை இங்கே வைத்திருக்க,
+like a favourite bus stop.|就像常用的巴士站。|seperti hentian bas kegemaran.|பிடித்த பேருந்து நிறுத்தம் போல.
+Store notices and your quiet alerts|超市通知和空闲提醒|Notis kedai dan makluman lengang|கடை அறிவிப்புகளும் அமைதி எச்சரிக்கைகளும்
+Your store is quiet now|你的超市现在空闲|Kedai anda lengang sekarang|உங்கள் கடை இப்போது அமைதியாக உள்ளது
+Your quiet alert|你的空闲提醒|Makluman lengang anda|உங்கள் அமைதி எச்சரிக்கை
+just now|刚刚|baru tadi|இப்போது
+CNY eve: expect longer queues|除夕：排队会更长|Malam Tahun Baru Cina: barisan lebih panjang|சீனப் புத்தாண்டு முன்தினம்: நீண்ட வரிசைகள்
+Self-checkout kiosk 2 under repair|2号自助结账机维修中|Kiosk bayar sendiri 2 sedang dibaiki|சுய கட்டண இயந்திரம் 2 பழுதுபார்ப்பில்
+Self-checkout kiosk 2 out of service|2号自助结账机暂停服务|Kiosk bayar sendiri 2 rosak|சுய கட்டண இயந்திரம் 2 இயங்கவில்லை
+The other 3 kiosks are working.|其他3台正常运作。|3 kiosk lain berfungsi.|மற்ற 3 இயந்திரங்கள் இயங்குகின்றன.
+Weekdays 2pm to 4pm are usually quietest|平日下午2点到4点通常最空闲|Hari biasa 2pm hingga 4pm biasanya paling lengang|வார நாட்களில் மதியம் 2 முதல் 4 வரை பொதுவாக அமைதி
+Stores near you|你附近的超市|Kedai berdekatan anda|உங்கள் அருகிலுள்ள கடைகள்
+past 8 weeks|过去8周|8 minggu lalu|கடந்த 8 வாரங்கள்
+No account needed to check waits|查看等候时间无需账号|Tiada akaun diperlukan untuk semak masa menunggu|காத்திருப்பைப் பார்க்க கணக்கு தேவையில்லை
+Your location|你的位置|Lokasi anda|உங்கள் இருப்பிடம்
+Quiet alerts|空闲提醒|Makluman lengang|அமைதி எச்சரிக்கைகள்
+None yet|暂无|Belum ada|இன்னும் இல்லை
+Accessibility|无障碍设置|Kebolehcapaian|அணுகல்தன்மை
+Text size, contrast, colours, motion|字体大小、对比度、颜色、动画|Saiz teks, kontras, warna, gerakan|எழுத்து அளவு, மாறுபாடு, வண்ணங்கள், இயக்கம்
+Quick guide|快速指南|Panduan ringkas|விரைவு வழிகாட்டி
+4 steps on how the app works|4步了解这个应用|4 langkah cara aplikasi berfungsi|செயலி எப்படி இயங்குகிறது, 4 படிகள்
+How the estimates work|等候时间怎么算|Cara anggaran dikira|மதிப்பீடுகள் எப்படி கணக்கிடப்படுகின்றன
+Colours, crowd % and data used|颜色、人流%和数据来源|Warna, % orang ramai dan data|வண்ணங்கள், கூட்டம் % மற்றும் தரவு
+Store staff?|超市员工？|Kakitangan kedai?|கடை ஊழியரா?
+Sign in for your store's forecast and insights|登录查看超市的预测和分析|Log masuk untuk ramalan dan analisis kedai anda|உங்கள் கடையின் முன்னறிவிப்பைப் பார்க்க உள்நுழைக
+Sign in|登录|Log masuk|உள்நுழை
+Prototype with demo data. Store locations © OpenStreetMap contributors.|原型，使用演示数据。超市位置 © OpenStreetMap 贡献者。|Prototaip dengan data demo. Lokasi kedai © penyumbang OpenStreetMap.|மாதிரி தரவுடன் கூடிய முன்மாதிரி. கடை இருப்பிடங்கள் © OpenStreetMap பங்களிப்பாளர்கள்.
+App colour|应用颜色|Warna aplikasi|செயலி வண்ணம்
+Changes the look of the whole app. Wait colours always stay green, amber and red, so they mean the same thing in every theme.|改变整个应用的外观。等候颜色一直是绿、橙、红，意思不变。|Tukar rupa seluruh aplikasi. Warna masa menunggu kekal hijau, kuning dan merah supaya maksudnya sama.|முழு செயலியின் தோற்றத்தை மாற்றும். காத்திருப்பு வண்ணங்கள் பச்சை, மஞ்சள், சிவப்பாகவே இருக்கும்.
+Violet|紫罗兰|Ungu|ஊதா
+Ocean|海洋|Lautan|கடல்
+Lagoon|湖水绿|Lagun|காயல்
+Rose|玫瑰|Mawar|ரோஜா
+Graphite|石墨|Grafit|கிராஃபைட்
+Colour changed|颜色已更改|Warna ditukar|வண்ணம் மாற்றப்பட்டது
+Map near you|附近地图|Peta berdekatan|அருகிலுள்ள வரைபடம்
+Loading map of Singapore|正在加载新加坡地图|Memuatkan peta Singapura|சிங்கப்பூர் வரைபடம் ஏற்றப்படுகிறது
+Near you|你附近|Berdekatan anda|உங்கள் அருகில்
+All|全部|Semua|அனைத்தும்
+Quiet now|现在空闲|Lengang sekarang|இப்போது அமைதி
+stores|家超市|kedai|கடைகள்
+Back|返回|Kembali|பின்
+Counter wait now|现在柜台等候|Masa menunggu kaunter sekarang|இப்போது கவுண்டர் காத்திருப்பு
+On map|地图|Pada peta|வரைபடத்தில்
+Crowd level|人流|Tahap orang ramai|கூட்ட அளவு
+Distance|距离|Jarak|தூரம்
+How full it gets today|今天人流变化|Tahap sesak hari ini|இன்று எவ்வளவு நிரம்பும்
+Just paid? Was this estimate right?|刚付款？估计准吗？|Baru bayar? Adakah anggaran ini tepat?|இப்போது பணம் செலுத்தினீர்களா? மதிப்பீடு சரியா?
+Location © OpenStreetMap contributors. Wait times are demo data.|位置 © OpenStreetMap 贡献者。等候时间是演示数据。|Lokasi © penyumbang OpenStreetMap. Masa menunggu ialah data demo.|இருப்பிடம் © OpenStreetMap பங்களிப்பாளர்கள். காத்திருப்பு நேரங்கள் மாதிரி தரவு.
+Busiest from 5pm to 9pm on 5 Feb. Shop before 11am or use self-checkout.|2月5日下午5点到9点最忙。请在上午11点前来，或使用自助结账。|Paling sibuk 5pm hingga 9pm pada 5 Feb. Beli sebelum 11am atau guna bayar sendiri.|பிப்ரவரி 5 மாலை 5 முதல் 9 வரை அதிக நெரிசல். காலை 11க்கு முன் வாருங்கள் அல்லது சுய கட்டணம் பயன்படுத்துங்கள்.
+Notices are written by store staff and end on their own.|通知由超市员工发布，会自动结束。|Notis ditulis oleh kakitangan kedai dan tamat dengan sendirinya.|அறிவிப்புகளை கடை ஊழியர்கள் எழுதுகிறார்கள், அவை தானாக முடியும்.
+Make it work for you|按你的需要设置|Sesuaikan untuk anda|உங்களுக்கு ஏற்றபடி அமைக்கவும்
+For older shoppers, other languages and colour blindness. Saved on this phone.|适合年长顾客、其他语言和色盲人士。设置保存在这部手机上。|Untuk warga emas, bahasa lain dan buta warna. Disimpan pada telefon ini.|முதியோர், பிற மொழிகள், நிறக்குருடு உள்ளவர்களுக்கு. இந்தத் தொலைபேசியில் சேமிக்கப்படும்.
+Preview|预览|Pratonton|முன்னோட்டம்
+Text size|字体大小|Saiz teks|எழுத்து அளவு
+Small|小|Kecil|சிறியது
+Smaller|较小|Lebih kecil|சிறியது
+Default|默认|Lalai|இயல்பு
+Large|大|Besar|பெரியது
+Larger|较大|Lebih besar|பெரியது
+Largest|最大|Paling besar|மிகப் பெரியது
+Language|语言|Bahasa|மொழி
+Singapore's 4 official languages|新加坡4种官方语言|4 bahasa rasmi Singapura|சிங்கப்பூரின் 4 அதிகாரப்பூர்வ மொழிகள்
+Every shopper screen is translated. Store and street names stay as they are.|所有顾客页面都已翻译。超市和街道名称保持不变。|Semua skrin pembeli diterjemahkan. Nama kedai dan jalan kekal.|அனைத்து வாடிக்கையாளர் திரைகளும் மொழிபெயர்க்கப்பட்டுள்ளன. கடை, தெரு பெயர்கள் மாறாது.
+Read wait times aloud|朗读等候时间|Baca masa menunggu dengan kuat|காத்திருப்பு நேரத்தைப் படித்துக் காட்டு
+Tap any store and your phone says its wait, in your language.|点任何超市，手机会用你的语言读出等候时间。|Tekan mana-mana kedai dan telefon akan sebut masa menunggu dalam bahasa anda.|எந்தக் கடையைத் தட்டினாலும் உங்கள் மொழியில் காத்திருப்பு நேரம் சொல்லப்படும்.
+Hear an example|听示例|Dengar contoh|உதாரணம் கேளுங்கள்
+Colour-blind friendly|色盲友好|Mesra buta warna|நிறக்குருடு நட்பு
+Every wait also gets a word and a shape, so colour is never the only clue.|每个等候时间都有文字和形状，不只靠颜色。|Setiap masa menunggu juga ada perkataan dan bentuk, bukan warna sahaja.|ஒவ்வொரு காத்திருப்புக்கும் சொல்லும் வடிவமும் உண்டு, வண்ணம் மட்டும் அல்ல.
+colour only|只有颜色|warna sahaja|வண்ணம் மட்டும்
+Simple view|简单模式|Paparan ringkas|எளிய காட்சி
+Bigger waits and fewer extras on the home screen. Easier for older shoppers.|主页的等候时间更大、内容更少，方便年长顾客。|Masa menunggu lebih besar dan kurang perkara tambahan. Lebih mudah untuk warga emas.|பெரிய எண்கள், குறைவான கூடுதல் விவரங்கள். முதியோருக்கு எளிது.
+High contrast|高对比度|Kontras tinggi|உயர் மாறுபாடு
+Darker text and clear edges, easier to read in bright light.|文字更深、边框更清楚，在强光下更易阅读。|Teks lebih gelap dan tepi jelas, mudah dibaca di tempat terang.|அடர்ந்த எழுத்தும் தெளிவான ஓரங்களும், வெளிச்சத்தில் படிக்க எளிது.
+Reset to default|恢复默认|Set semula|இயல்புக்கு மீட்டமை
+Reduce motion follows your phone's setting. 3D icons: Microsoft Fluent Emoji (MIT licence).|减少动画会跟随手机设置。3D图标：Microsoft Fluent Emoji（MIT许可）。|Kurangkan gerakan ikut tetapan telefon anda. Ikon 3D: Microsoft Fluent Emoji (lesen MIT).|இயக்கக் குறைப்பு உங்கள் தொலைபேசி அமைப்பைப் பின்பற்றும். 3D சின்னங்கள்: Microsoft Fluent Emoji (MIT உரிமம்).
+Welcome to Hush Hour|欢迎使用 Hush Hour|Selamat datang ke Hush Hour|Hush Hour-க்கு வரவேற்கிறோம்
+Know the queue before you go. See the checkout wait at supermarkets near you, worked out from open counters and a door counter. No cameras.|出门前就知道排队情况。查看附近超市的结账等候时间，根据开放的柜台和门口人数计算，不用摄像头。|Tahu barisan sebelum pergi. Lihat masa menunggu di pasar raya berdekatan, dikira daripada kaunter yang dibuka dan pengira di pintu. Tiada kamera.|செல்லும் முன் வரிசையை அறியுங்கள். திறந்த கவுண்டர்களும் வாசல் எண்ணியும் கொண்டு காத்திருப்பு கணக்கிடப்படுகிறது. கேமரா இல்லை.
+Need bigger text or other colours?|需要更大的字或其他颜色？|Perlu teks lebih besar atau warna lain?|பெரிய எழுத்து அல்லது வேறு வண்ணம் வேண்டுமா?
+The quickest store near you|附近最快的超市|Kedai paling cepat berdekatan|அருகிலுள்ள விரைவான கடை
+This card picks the shortest wait close by. Tap it to see how busy the store gets today.|这张卡显示附近等候最短的超市。点一下看看今天有多忙。|Kad ini pilih masa menunggu paling singkat berdekatan. Tekan untuk lihat kesesakan hari ini.|இந்த அட்டை அருகிலுள்ள குறைந்த காத்திருப்பைக் காட்டும். இன்றைய நெரிசலைப் பார்க்க தட்டவும்.
+Wait time and how full it is|等候时间和人流|Masa menunggu dan tahap sesak|காத்திருப்பு நேரமும் நெரிசலும்
+Each store shows a wait range and a crowd %. Green is quick, amber is moderate, red is busy. Tap a row for more.|每家超市显示等候时间范围和人流%。绿色是快，橙色是一般，红色是忙。点一行看更多。|Setiap kedai tunjuk julat masa menunggu dan % orang ramai. Hijau cepat, kuning sederhana, merah sibuk. Tekan baris untuk butiran.|ஒவ்வொரு கடையும் காத்திருப்பு வரம்பையும் கூட்டம் %-ஐயும் காட்டும். பச்சை விரைவு, மஞ்சள் மிதமான, சிவப்பு நெரிசல். மேலும் அறிய தட்டவும்.
+Save stores, get a quiet alert|收藏超市，接收空闲提醒|Simpan kedai, dapat makluman lengang|கடைகளைச் சேமித்து அமைதி எச்சரிக்கை பெறுங்கள்
+Star the stores you use. On a store page, tap the bell and you get a message when its queue is short.|给常去的超市加星。在超市页面点铃铛，排队短时会通知你。|Bintangkan kedai yang anda guna. Di halaman kedai, tekan loceng dan anda akan dapat mesej bila barisan pendek.|நீங்கள் செல்லும் கடைகளுக்கு நட்சத்திரம் இடுங்கள். மணியைத் தட்டினால் வரிசை குறையும்போது செய்தி வரும்.
+Skip|跳过|Langkau|தவிர்
+Next|下一步|Seterusnya|அடுத்து
+Got it|知道了|Faham|புரிந்தது
+Saved. Find it in the Saved tab.|已收藏，可在"收藏"里找到。|Disimpan. Cari di tab Disimpan.|சேமிக்கப்பட்டது. சேமித்தவை தாவலில் பாருங்கள்.
+Removed from Saved|已取消收藏|Dibuang daripada Disimpan|சேமித்தவையிலிருந்து நீக்கப்பட்டது
+We will tell you when it gets quiet|空闲时会通知你|Kami akan beritahu bila lengang|அமைதியானதும் சொல்வோம்
+Alert off|提醒已关闭|Makluman dimatikan|எச்சரிக்கை அணைக்கப்பட்டது
+Waits updated|等候时间已更新|Masa menunggu dikemas kini|காத்திருப்பு நேரங்கள் புதுப்பிக்கப்பட்டன
+Wait updated|等候时间已更新|Masa menunggu dikemas kini|காத்திருப்பு நேரம் புதுப்பிக்கப்பட்டது
+Thanks. This makes the estimates better.|谢谢，这能让估计更准确。|Terima kasih. Ini bantu anggaran jadi lebih tepat.|நன்றி. இது மதிப்பீடுகளை மேம்படுத்தும்.
+How long did you actually wait?|你实际等了多久？|Berapa lama anda sebenarnya menunggu?|உண்மையில் எவ்வளவு நேரம் காத்திருந்தீர்கள்?
+About right|差不多|Lebih kurang tepat|சரியாக இருந்தது
+Longer than shown|比显示的久|Lebih lama daripada ditunjukkan|காட்டியதை விட அதிகம்
+Shorter than shown|比显示的短|Lebih singkat daripada ditunjukkan|காட்டியதை விட குறைவு
+Cancel|取消|Batal|ரத்து
+Tap "Alert me" on a store to get one.|在超市页面点"提醒我"就能设置。|Tekan "Beritahu saya" pada kedai untuk dapatkannya.|கடையில் "எனக்கு அறிவி" என்பதைத் தட்டவும்.
+Counter wait 1–3 min. Good time to go.|柜台等候1–3分钟，现在去正好。|Menunggu di kaunter 1–3 min. Masa sesuai untuk pergi.|கவுண்டர் காத்திருப்பு 1–3 நிமி. செல்ல நல்ல நேரம்.
+Recent|最近|Terkini|சமீபத்தியவை
+Clear|清除|Padam|அழி
+Chains|连锁超市|Rangkaian|சங்கிலிகள்
+Set your location|设置你的位置|Tetapkan lokasi anda|உங்கள் இருப்பிடத்தை அமைக்கவும்
+Type an area name to see more places.|输入地区名称查看更多地方。|Taip nama kawasan untuk lihat lebih banyak tempat.|மேலும் இடங்களைப் பார்க்க பகுதியின் பெயரைத் தட்டச்சு செய்யவும்.
+Areas|地区|Kawasan|பகுதிகள்
+Supermarkets|超市|Pasar raya|அங்காடிகள்
+Show supermarkets near here|显示这附近的超市|Tunjuk pasar raya berdekatan|இங்கு அருகிலுள்ள அங்காடிகளைக் காட்டு
+Nearest 30|最近的30家|30 terdekat|அருகிலுள்ள 30
+Search|搜索|Cari|தேடு
+What the colours mean|颜色代表什么|Maksud warna|வண்ணங்களின் பொருள்
+3 min or less at the counter|柜台3分钟或更少|3 min atau kurang di kaunter|கவுண்டரில் 3 நிமிடம் அல்லது குறைவு
+4 to 6 min|4到6分钟|4 hingga 6 min|4 முதல் 6 நிமி
+7 min or more. Try a quieter time.|7分钟或以上。试试人少的时间。|7 min atau lebih. Cuba waktu lengang.|7 நிமிடம் அல்லது அதிகம். அமைதியான நேரத்தில் வாருங்கள்.
+No live data. We show the usual pattern instead.|没有实时数据，改为显示平时的情况。|Tiada data langsung. Kami tunjuk corak biasa.|நேரடி தரவு இல்லை. வழக்கமான முறையைக் காட்டுகிறோம்.
+Crowd %|人流%|% orang ramai|கூட்டம் %
+How we estimate the wait|我们怎么估计等候时间|Cara kami anggar masa menunggu|காத்திருப்பை எப்படி மதிப்பிடுகிறோம்
+We show a range, not one number, because no estimate is perfect.|我们显示一个范围而不是一个数字，因为没有估计是完美的。|Kami tunjuk julat, bukan satu nombor, kerana tiada anggaran yang sempurna.|எந்த மதிப்பீடும் முழுமையானதல்ல, எனவே ஒரு எண்ணுக்குப் பதில் வரம்பைக் காட்டுகிறோம்.`.trim().split('\n').map(r=>r.split('|'));
+const TRD={zh:{},ms:{},ta:{}},TRV={};
+for(const r of TRR){['zh','ms','ta'].forEach((l,i)=>{if(r[i+1]){TRD[l][r[0]]=r[i+1];if(!TRV[r[i+1]]||TRV[r[i+1]].length<r[0].length)TRV[r[i+1]]=r[0]}})}
+for(const l of ['zh','ms','ta'])for(const [k,v] of Object.entries(DICT[l]||{})){if(!TRD[l][k])TRD[l][k]=v;if(!TRV[v])TRV[v]=k}
+const TRP=[
+ [/^(\d+)% full$/,{zh:'$1% 满',ms:'$1% penuh',ta:'$1% நிரம்பியது'}],
+ [/^(\d+) of (\d+) counters open$/,{zh:'$2个柜台开了$1个',ms:'$1 daripada $2 kaunter dibuka',ta:'$2 கவுண்டர்களில் $1 திறந்துள்ளன'}],
+ [/^(\d+) of (\d+) open$/,{zh:'$2个开了$1个',ms:'$1 daripada $2 dibuka',ta:'$2-இல் $1 திறந்துள்ளன'}],
+ [/^(\d+) stores$/,{zh:'$1家超市',ms:'$1 kedai',ta:'$1 கடைகள்'}],
+ [/^(\d+) kiosks?$/,{zh:'$1台自助机',ms:'$1 kiosk',ta:'$1 இயந்திரங்கள்'}],
+ [/^Area crowd (\d+)%$/,{zh:'地区人流 $1%',ms:'Orang ramai kawasan $1%',ta:'பகுதி கூட்டம் $1%'}],
+ [/^Usually (\d+)%$/,{zh:'通常 $1%',ms:'Biasanya $1%',ta:'வழக்கமாக $1%'}],
+ [/^Now (\d+)%$/,{zh:'现在 $1%',ms:'Sekarang $1%',ta:'இப்போது $1%'}],
+ [/^Updated (\d+) s ago$/,{zh:'$1秒前更新',ms:'Dikemas kini $1 saat lalu',ta:'$1 வினாடி முன் புதுப்பிக்கப்பட்டது'}],
+ [/^Updated (\d+) min ago$/,{zh:'$1分钟前更新',ms:'Dikemas kini $1 min lalu',ta:'$1 நிமி முன் புதுப்பிக்கப்பட்டது'}],
+ [/^quieter after (.+)$/i,{zh:'$1后较空',ms:'lebih lengang selepas $1',ta:'$1-க்குப் பின் அமைதி'}],
+ [/^Quietest (.+)$/,{zh:'最空闲 $1',ms:'Paling lengang $1',ta:'அமைதியான நேரம் $1'}],
+ [/^STEP (\d+) OF (\d+)$/,{zh:'第 $1 步，共 $2 步',ms:'LANGKAH $1 DARIPADA $2',ta:'படி $1 / $2'}],
+ [/^Showing supermarkets near (.+)$/,{zh:'显示$1附近的超市',ms:'Tunjuk pasar raya dekat $1',ta:'$1 அருகிலுள்ள அங்காடிகள்'}],
+ [/^Showing (.+) \(demo location\)$/,{zh:'显示$1（演示位置）',ms:'Tunjuk $1 (lokasi demo)',ta:'$1 காட்டப்படுகிறது (மாதிரி இருப்பிடம்)'}],
+ [/^(.+) is quiet now, 1–3 min$/,{zh:'$1现在空闲，1–3分钟',ms:'$1 lengang sekarang, 1–3 min',ta:'$1 இப்போது அமைதி, 1–3 நிமி'}],
+ [/^(.+) is quiet now$/,{zh:'$1现在空闲',ms:'$1 lengang sekarang',ta:'$1 இப்போது அமைதி'}],
+ [/^(\d+) stores? · we tell you when it is quiet$/,{zh:'$1家超市 · 空闲时通知你',ms:'$1 kedai · kami beritahu bila lengang',ta:'$1 கடைகள் · அமைதியானதும் சொல்வோம்'}],
+ [/^You have (\d+) quiet alerts?\. Turn them off on each store\.$/,{zh:'你有$1个空闲提醒。可在每家超市页面关闭。',ms:'Anda ada $1 makluman lengang. Matikan di setiap kedai.',ta:'உங்களுக்கு $1 அமைதி எச்சரிக்கைகள் உள்ளன. ஒவ்வொரு கடையிலும் அணைக்கலாம்.'}],
+ [/^(.+) \(demo\)$/,{zh:'$1（演示）',ms:'$1 (demo)',ta:'$1 (மாதிரி)'}],
+ [/^posted (.+)$/,{zh:'发布于 $1',ms:'disiarkan $1',ta:'$1 அன்று வெளியிடப்பட்டது'}],
+ [/^No supermarket or area matches “(.+)”\.$/,{zh:'没有符合“$1”的超市或地区。',ms:'Tiada pasar raya atau kawasan sepadan “$1”.',ta:'“$1” உடன் பொருந்தும் அங்காடி அல்லது பகுதி இல்லை.'}]];
+function trCore(s,l){const d=TRD[l];if(!d||!s)return s;if(d[s])return d[s];
+ for(const [re,o] of TRP){if(re.test(s)&&o[l])return s.replace(re,o[l])}
+ if(s.includes(' · '))return s.split(' · ').map(p=>trCore(p,l)).join(' · ');
+ const m=s.match(/^(.+?): (.+)$/);if(m&&(d[m[2]]||TRP.some(p=>p[0].test(m[2]))))return m[1]+': '+trCore(m[2],l);
+ return s}
+const LT=k=>A.lang=='en'?k:trCore(k,A.lang);
+const TRO=new WeakMap(),TRL=new WeakMap();
+const trSkip=n=>{const p=n.parentElement;return !p||p.closest('#staff,.f7-icons,script,style,.maplibregl-map,.lng,[data-notr]')};
+function trNode(n){if(trSkip(n))return;const v=n.nodeValue;if(!v||!/[A-Za-z\u4e00-\u9fff\u0b80-\u0bff]/.test(v))return;
+ if(TRL.get(n)!==v){const c=v.trim();TRO.set(n,TRV[c]?v.replace(c,TRV[c]):v)}
+ const o=TRO.get(n),c=o.trim(),x=A.lang=='en'?o:o.replace(c,trCore(c,A.lang));TRL.set(n,x);if(x!==v)n.nodeValue=x}
+function trTree(r){if(!r)return;if(r.nodeType==3)return trNode(r);if(r.nodeType!=1)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);
+ r.querySelectorAll&&r.querySelectorAll('[placeholder]').forEach(e=>{if(e.closest('#staff'))return;if(!e.dataset.enph)e.dataset.enph=e.placeholder;e.placeholder=A.lang=='en'?e.dataset.enph:trCore(e.dataset.enph,A.lang)})}
+new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')trNode(m.target);else m.addedNodes.forEach(trTree)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+
+const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme(){const h=document.documentElement;if(A.theme&&A.theme!='violet')h.dataset.th=A.theme;else delete h.dataset.th;
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=CV('--p700')||'#6d28d9';
+ document.querySelectorAll('[data-theme]').forEach(b=>{const on=b.dataset.theme==(A.theme||'violet');b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ try{if(map&&map.getLayer('cl')){map.setPaintProperty('cl','circle-color',CV('--p700'));map.setPaintProperty('cl','circle-stroke-color','rgba('+CV('--prgb')+',.22)');map.setPaintProperty('selc','circle-color',CV('--p700'))}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;const h=document.documentElement;h.classList.add('th-anim');A.theme=b.dataset.theme;applyTheme();try{localStorage.setItem('lcc3a',JSON.stringify(A))}catch(e){}
+ setTimeout(()=>h.classList.remove('th-anim'),450);toast(LT('Colour changed')+': '+LT(b.querySelector('span').dataset.en))});
+applyTheme();
+
+function applyLang(){document.documentElement.lang={zh:'zh',ms:'ms',ta:'ta'}[A.lang]||'en';trTree(document.body)}
 const SAYL={en:'en-SG',zh:'zh-CN',ms:'ms-MY',ta:'ta-IN'};
 function sayStore(s){if(!('speechSynthesis' in window)||!s)return;const l=lvl(s),a=s.c?s.c[0]:0,b=s.c?s.c[1]:0,n=s.b+' '+(s.area||''),w=L(LVW[l]||'Busy');
  const txt=!s.c?n+'. '+L('no live data'):A.lang=='zh'?`${n}，等候${a}到${b}分钟，${w}。`:A.lang=='ms'?`${n}. Menunggu ${a} hingga ${b} minit. ${w}.`:A.lang=='ta'?`${n}. ${a} முதல் ${b} நிமிடம் காத்திருப்பு. ${w}.`:`${n}. ${a} to ${b} minute wait. ${w}.`;
@@ -588,7 +813,7 @@ const a11yBody=()=>`<div class="ahero"><img src="img/bulb.png" alt="" width="52"
   <div class="seg" role="radiogroup" aria-label="Text size">${TS.map(o=>`<button data-a11y="ts:${o[0]}" class="${Math.abs(A.ts-o[0])<.01?'on':''}" role="radio" aria-checked="${Math.abs(A.ts-o[0])<.01}"><b style="font-size:${o[2]}px">A</b><span>${o[1]}</span></button>`).join('')}</div></div>
  <div class="acard"><div class="ahd"><img src="img/globe.png" alt=""><div><b>Language</b><span>Singapore's 4 official languages</span></div></div>
   <div class="lng">${[['en','English'],['zh','中文'],['ms','Melayu'],['ta','தமிழ்']].map(o=>`<button data-a11y="lang:${o[0]}" class="${A.lang==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
-  <p class="anote">The main screens are translated in this prototype.</p></div>
+  <p class="anote">Every shopper screen is translated. Store and street names stay as they are.</p></div>
  <div class="acard"><div class="ahd tg" data-a11y="tts"><img src="img/speaker.png" alt=""><div><b>Read wait times aloud</b><span>Tap any store and your phone says its wait, in your language.</span></div>${asw(A.tts)}</div>
   <button class="say" data-a11y="say"><i class="f7-icons">play_fill</i>Hear an example<span class="wave"><u></u><u></u><u></u><u></u><u></u></span></button></div>
  <div class="acard"><div class="ahd tg" data-a11y="cvd"><img src="img/palette.png" alt=""><div><b>Colour-blind friendly</b><span>Every wait also gets a word and a shape, so colour is never the only clue.</span></div>${asw(A.cvd)}</div>
@@ -680,9 +905,9 @@ async function loadMap(){
  await document.fonts.load('36px "Framework7 Icons"','cart_fill').catch(()=>{});pins();
  map.addSource('st',{type:'geojson',data:geo(),cluster:true,clusterRadius:44,clusterMaxZoom:14});
  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'cl',type:'circle',source:'st',filter:['has','point_count'],paint:{'circle-color':'#6d28d9','circle-opacity':.94,'circle-radius':['step',['get','point_count'],16,10,20,30,25],'circle-stroke-width':5,'circle-stroke-color':'rgba(124,58,237,.22)'}});
+ map.addLayer({id:'cl',type:'circle',source:'st',filter:['has','point_count'],paint:{'circle-color':CV('--p700'),'circle-opacity':.94,'circle-radius':['step',['get','point_count'],16,10,20,30,25],'circle-stroke-width':5,'circle-stroke-color':'rgba('+CV('--prgb')+',.22)'}});
  map.addLayer({id:'cn',type:'symbol',source:'st',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Medium'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#fff'}});
- map.addLayer({id:'selc',type:'circle',source:'sel',paint:{'circle-radius':30,'circle-color':'#6d28d9','circle-opacity':.18}});
+ map.addLayer({id:'selc',type:'circle',source:'sel',paint:{'circle-radius':30,'circle-color':CV('--p700'),'circle-opacity':.18}});
  map.addLayer({id:'pt',type:'symbol',source:'st',filter:['!',['has','point_count']],layout:{'icon-image':['get','ic'],'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],12,.8,16,1]}});
  map.addSource('me',{type:'geojson',data:{type:'Point',coordinates:ME}});
  map.addLayer({id:'meh',type:'circle',source:'me',paint:{'circle-radius':18,'circle-color':'#2563eb','circle-opacity':.15}});
@@ -730,7 +955,7 @@ function fsvg(){const pts=handled?[7,7.5,7,6.5,6,5.5,5,5,4.8,4.6,4.5,4.4,4.2]:[7
  <circle cx="${x(0)}" cy="${y(pts[0])}" r="5" fill="#1e1b4b"/><text x="${x(0)}" y="${H-4}" font-size="10" fill="#64748b" font-family="Plus Jakarta Sans">Now</text>
  ${['+15','+30','+45','+60'].map((l,i)=>`<text x="${x(3*(i+1))}" y="${H-4}" font-size="10" fill="#64748b" text-anchor="${i==3?'end':'middle'}" font-family="Plus Jakarta Sans">${l} min</text>`).join('')}</svg>`}
 function drawStaff(){const n=openN(),w=waitFor(n);
- $('k1').textContent=(n>=5?78:86)+'%';$('k1e').textContent=handled?'▼ easing':'▲ rising';$('k1e').style.color=handled?'#6d28d9':'#dc2626';$('k2').textContent=w[0]+'–'+w[1];$('k2e').textContent='min · '+(w[1]<=6?'moderate':'busy');$('k2e').style.color=w[1]<=6?'#d97706':'#dc2626';$('k3').textContent=n+'/6';
+ $('k1').textContent=(n>=5?78:86)+'%';$('k1e').textContent=handled?'▼ easing':'▲ rising';$('k1e').style.color=handled?'var(--p700)':'#dc2626';$('k2').textContent=w[0]+'–'+w[1];$('k2e').textContent='min · '+(w[1]<=6?'moderate':'busy');$('k2e').style.color=w[1]<=6?'#d97706':'#dc2626';$('k3').textContent=n+'/6';
  const fc=$('fcard');fc.classList.toggle('ok',handled);
  const did=handled?[['checkmark_circle_fill','Saw counter 3 sign on at the till at 6:09pm'],['person_2_fill','Shoppers now see '+w[0]+'–'+w[1]+' min, in the app and at the entrance'],['timer','Took the "quieter after" message down by itself']]
   :st.busy?[['person_2_fill','Shoppers see the rising wait, '+w[0]+'–'+w[1]+' min'],['timer','No counter opened by 6:15pm, so shoppers are told "quieter after '+qtime()+'"'],['tv_fill','Entrance screen points shoppers to self-checkout']]
@@ -746,7 +971,7 @@ function drawStaff(){const n=openN(),w=waitFor(n);
  $('cgrid').innerHTML=CT.map((c,i)=>`<div class="ctr ro"><div class="h"><b>Counter ${i+1}</b><span class="chip2 c-${c.s}">${c.s=='open'?'Open':'Closed'}</span></div><div class="q">${c.s=='open'?c.q+' in queue':'No one signed on'}</div><div class="qd">${c.s=='open'?Array.from({length:c.q},()=>'<i></i>').join(''):''}</div></div>`).join('');
  $('kgrid').innerHTML=[1,2,3,4].map(k=>{const f=k==2&&st.kfault;return `<div class="ctr ro"><div class="h"><b>Kiosk ${k}</b><span class="chip2 c-${f?'fault':'open'}">${f?'Fault':'Working'}</span></div><div class="q">${f?'Card reader fault · shoppers told':'In use'}</div></div>`}).join('');
  const LV=liveList();$('lvc').textContent=LV.length+' showing';
- $('live').innerHTML=LV.length?LV.map(n=>`<div class="lv"><div class="ai" style="background:${n.kind=='busy'?'#fef3c7;color:#b45309':n.kind=='auto'?'#fee2e2;color:#b91c1c':'#ede9fe;color:#6d28d9'}"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">${n.kind=='busy'?'timer':n.kind=='auto'?'wrench_fill':'speaker_2_fill'}</i></div><div class="tx"><b>${esc(n.title)}</b><span>${n.src} · ${esc(n.ends)}</span></div></div>`).join(''):'<div class="emp" style="padding:20px">No messages. Shoppers just see the live wait.</div>';
+ $('live').innerHTML=LV.length?LV.map(n=>`<div class="lv"><div class="ai" style="background:${n.kind=='busy'?'#fef3c7;color:#b45309':n.kind=='auto'?'#fee2e2;color:#b91c1c':'var(--p100);color:var(--p700)'}"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">${n.kind=='busy'?'timer':n.kind=='auto'?'wrench_fill':'speaker_2_fill'}</i></div><div class="tx"><b>${esc(n.title)}</b><span>${n.src} · ${esc(n.ends)}</span></div></div>`).join(''):'<div class="emp" style="padding:20px">No messages. Shoppers just see the live wait.</div>';
  drawShopNotices();
  const s=S.find(x=>x.id==BASE);if(s){$('sprev').innerHTML=item(s);}
  $('tvi').innerHTML=`<div class="a"><span>Sheng Siong · Bedok North</span><span>6:05pm</span></div><div class="m"><div><small>Counters</small><b>${w[0]}–${w[1]}</b> <small style="display:inline">min</small></div><div><small>Self-checkout</small><b>${st.kfault?'3–5':'2–4'}</b> <small style="display:inline">min</small></div></div><div class="n">${(()=>{const s=liveList().find(x=>x.scr&&x.kind!='auto');return s?esc(s.title):n>=5?'Extra counter open. Thanks for waiting.':'Self-checkout is usually faster right now.'})()}</div>`;
@@ -759,7 +984,7 @@ function drawIns(){if(!$('heat')||$('heat').dataset.d)return;$('heat').dataset.d
  $('heat').innerHTML=`<div class="hm"><span></span>${H.map(h=>`<span class="hh">${h}</span>`).join('')}${D.map((d,i)=>`<span class="hd">${d}</span>${H.map((_,j)=>{const x=v(i,j);return `<i style="background:${c(x)}" title="${d} ${H[j]}: ${x}% full"></i>`}).join('')}`).join('')}</div>
  <div class="hk"><span><i style="background:#d1fae5"></i>Quiet</span><span><i style="background:#fbbf24"></i>Moderate</span><span><i style="background:#dc2626"></i>Busy</span></div>`;
  const sg=[['person_badge_plus_fill','Fri and Sat, 5pm to 8pm','Busy 7 of the last 8 weeks. Plan 5 counters instead of 4.'],['person_badge_minus_fill','Weekdays, 2pm to 4pm','Wait stayed under 3 min with 3 counters. A 4th cashier could restock instead.'],['clock_fill','Sat and Sun, 8am to 10am','Busier than weekdays. Open the 3rd counter at 8:30am, not 10am.']];
- $('sugg').innerHTML=sg.map(s=>`<div class="lv"><div class="ai" style="background:#ede9fe;color:#6d28d9"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">${s[0]}</i></div><div class="tx"><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('');
+ $('sugg').innerHTML=sg.map(s=>`<div class="lv"><div class="ai" style="background:var(--p100);color:var(--p700)"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">${s[0]}</i></div><div class="tx"><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('');
  $('upc').innerHTML=`<div class="lv"><div class="ai" style="background:#fef3c7;color:#b45309"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">calendar</i></div><div class="tx"><b>CNY eve, 5 Feb</b><span>Last year this store was 60% busier than a normal Friday from 5pm. Plan all 6 counters.</span></div></div>`}
 $('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[data-demo],#sout');if(!t)return;
  if(t.id=='sout'){$('staff').classList.remove('on');toast('Signed out. Back to the shopper app.');return}
@@ -767,7 +992,7 @@ $('staff').addEventListener('click',e=>{const t=e.target.closest('[data-sp],[dat
  if(t.dataset.demo=='open'){CT[2]={s:'open',q:1};handled=true;st.busy=false;applyStore();drawStaff();const w=waitFor(openN());notify('Counter 3 signed on','The app updated shoppers by itself: '+w[0]+'–'+w[1]+' min.');return}
  if(t.dataset.demo=='wait'){st.busy=true;applyStore();drawStaff();notify('No counter opened','Shoppers are now told "quieter after '+qtime()+'". Nothing for you to do.');return}});
 const loginPage=()=>`<div class="page" data-name="login"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Me</span></a></div><div class="title">Staff sign in</div></div></div><div class="page-content">
- <div style="text-align:center;padding:26px 20px 18px"><div style="width:72px;height:72px;border-radius:22px;background:#1e1b4b;color:#fff;display:inline-flex;align-items:center;justify-content:center"><i class="f7-icons" style="font-size:calc(34px*var(--ts,1))">building_2_fill</i></div><h2 style="margin:14px 0 4px;font-size:calc(22px*var(--ts,1))">Store dashboard</h2><p style="margin:0;color:var(--mut);font-size:calc(13.5px*var(--ts,1))">Read-only insights for supervisors. Nothing to set up.</p></div>
+ <div style="text-align:center;padding:26px 20px 18px"><div style="width:72px;height:72px;border-radius:22px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center"><i class="f7-icons" style="font-size:calc(34px*var(--ts,1))">building_2_fill</i></div><h2 style="margin:14px 0 4px;font-size:calc(22px*var(--ts,1))">Store dashboard</h2><p style="margin:0;color:var(--mut);font-size:calc(13.5px*var(--ts,1))">Read-only insights for supervisors. Nothing to set up.</p></div>
  <div class="fld"><label>Store</label><div>Sheng Siong · Bedok North</div></div>
  <div class="fld"><label>Staff ID</label><div>DEMO-024</div></div>
  <div class="fld"><label>PIN</label><div style="letter-spacing:6px">••••</div></div>
@@ -808,7 +1033,7 @@ setInterval(()=>{sec+=15;const txt='Updated '+(sec<60?sec+' s':Math.floor(sec/60
 document.addEventListener('click',e=>{const g=e.target.closest('[data-tour]');if(g){const v=g.dataset.tour;
   if(v=='go'){tourGo(0)}else if(v=='next')tourGo(tI+1);else if(v=='back')tourGo(tI-1);else if(v=='end')tourEnd();else if(v=='a11y'){tourEnd();app.views.main.router.navigate('/a11y/')}return}
  const a=e.target.closest('[data-a11y]');if(!a)return;const v=a.dataset.a11y;
- if(v.startsWith('ts:'))A.ts=+v.slice(3);else if(v=='ts-')A.ts=Math.max(.85,Math.round((A.ts-.05)*100)/100);else if(v=='ts+')A.ts=Math.min(1.4,Math.round((A.ts+.05)*100)/100);else if(v=='reset')A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false};else if(v.startsWith('lang:'))A.lang=v.slice(5);else if(v=='say'){sayStore(S.find(s=>s.c)||S[0]);return}else A[v]=!A[v];applyA(true);if(v=='tts'&&A.tts)sayStore(S.find(s=>s.c)||S[0])});
+ if(v.startsWith('ts:'))A.ts=+v.slice(3);else if(v=='ts-')A.ts=Math.max(.85,Math.round((A.ts-.05)*100)/100);else if(v=='ts+')A.ts=Math.min(1.4,Math.round((A.ts+.05)*100)/100);else if(v=='reset')A={ts:1,hc:false,cvd:false,rm:false,lang:'en',tts:false,simple:false,theme:A.theme};else if(v.startsWith('lang:'))A.lang=v.slice(5);else if(v=='say'){sayStore(S.find(s=>s.c)||S[0]);return}else A[v]=!A[v];applyA(true);if(v=='tts'&&A.tts)sayStore(S.find(s=>s.c)||S[0])});
 document.addEventListener('click',e=>{if(!A.tts)return;const r=e.target.closest('.rw[data-tog]');if(r)sayStore(S.find(s=>s.id==r.dataset.tog))},true);
 document.addEventListener('input',e=>{if(e.target.id=='tsr'){A.ts=+e.target.value;const h=document.documentElement;h.style.setProperty('--ts',A.ts);const s=document.querySelector('.a11 .ah span');if(s)s.textContent=Math.round(A.ts*100)+'% · '+tsL(A.ts)}});
 document.addEventListener('change',e=>{if(e.target.id=='tsr')applyA(true)});
