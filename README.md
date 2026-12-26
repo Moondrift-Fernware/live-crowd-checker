@@ -1,4 +1,6 @@
-# Live Crowd Checker (prototype)
+# Hush Hour (prototype)
+
+Live checkout waits at neighbourhood supermarkets. First called Live Crowd Checker.
 
 A clickable phone mock-up for a school innovation project. It shows estimated checkout waits at Singapore neighbourhood supermarkets, laid out like a bus arrival app.
 

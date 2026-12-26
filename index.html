@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Crowd Checker">
+<meta name="apple-mobile-web-app-title" content="Hush Hour">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Live Crowd Checker</title>
+<title>Hush Hour</title>
 <meta name="claude:search" content="A phone app mock-up laid out like a bus arrival app: nearby Singapore supermarkets with live checkout wait times you can expand, search, save and set quiet alerts for. A pull-up map shows 558 real stores as brand pins coloured by wait, and a staff view shows the rush forecast. Demo wait data.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@8.3.4/framework7-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@5.0.5/css/framework7-icons.css">
@@ -397,7 +397,7 @@ html.simple .best .w{font-size:calc(42px*var(--ts,1))}
   <div class="tabs-animated-wrap"><div class="tabs">
    <div id="t1" class="page-content tab tab-active ptr-content" data-ptr-distance="55" style="padding-top:0">
     <div class="ptr-preloader"><div class="preloader"></div><div class="ptr-arrow"></div></div>
-    <div class="hdr"><div class="hi"><span class="hdot"></span><span data-i18n="Live checkout waits">Live checkout waits</span></div><div class="t"><h1>Crowd Checker</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:calc(11px*var(--ts,1));color:var(--mut)">chevron_down</i></button></div>
+    <div class="hdr"><div class="hi"><span class="hdot"></span><span data-i18n="Live checkout waits">Live checkout waits</span></div><div class="t"><h1>Hush Hour</h1><button class="locb" id="locb" aria-label="Change location"><i class="f7-icons" style="font-size:calc(14px*var(--ts,1));color:var(--ac)">location_fill</i><span id="loct">Bedok North</span><i class="f7-icons" style="font-size:calc(11px*var(--ts,1));color:var(--mut)">chevron_down</i></button></div>
      <button class="sbox" id="sbox"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">search</i><span data-i18n="Supermarket, chain or area">Supermarket, chain or area</span></button></div>
     <button class="best" id="best"></button>
     <div class="glance" id="glance"></div>
@@ -641,7 +641,7 @@ function card(id){const s=S.find(x=>x.id==id);if(!s){document.querySelector('.po
  document.querySelector('.popup-map').classList.add('has-card');if(map&&map.getSource('sel'))map.getSource('sel').setData({type:'Point',coordinates:[s.lng,s.lat]})}
 let mapP=null;
 const TOUR=[
- {t:'Know the queue before you go',b:'See the checkout wait at supermarkets near you, worked out from open counters and a door counter. No cameras.',hero:1},
+ {t:'Welcome to Hush Hour',b:'Know the queue before you go. See the checkout wait at supermarkets near you, worked out from open counters and a door counter. No cameras.',hero:1},
  {el:'#best',t:'The quickest store near you',b:'This card picks the shortest wait close by. Tap it to see how busy the store gets today.'},
  {el:'#near .it',t:'Wait time and how full it is',b:'Each store shows a wait range and a crowd %. Green is quick, amber is moderate, red is busy. Tap a row for more.'},
  {el:'.tab-link[href="#t2"]',t:'Save stores, get a quiet alert',b:'Star the stores you use. On a store page, tap the bell and you get a message when its queue is short.'}];
