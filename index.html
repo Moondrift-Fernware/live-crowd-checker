@@ -395,6 +395,14 @@ html.simple .best .w{font-size:calc(42px*var(--ts,1))}
 .sws button.on{color:var(--ink)}
 html.th-anim *{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
 .estn b{color:var(--ink);font-weight:600}.estn{margin:2px 16px 0;font-size:calc(12.5px*var(--ts,1));color:var(--mut);line-height:1.45}
+#lw{position:absolute;inset:0;z-index:14000;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(160deg,var(--p50),#fff 55%);opacity:0;transition:opacity .25s}
+#lw.on{opacity:1}.lwc{width:100%;max-width:440px;padding:28px 24px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.lwi{width:84px;height:84px;margin:0 auto 22px;border-radius:28px;display:grid;place-items:center;background:var(--p700);color:#fff;box-shadow:0 14px 34px rgba(var(--prgb),.35)}.lwi i{font-size:40px}
+#lw h2{margin:0 0 10px;font-size:calc(24px*var(--ts,1));line-height:1.2;color:var(--ink)}#lw p{margin:0 0 26px;font-size:calc(15px*var(--ts,1));line-height:1.55;color:var(--mut)}
+.lwb,.lwb2,.lwl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
+.lwb{height:54px;border-radius:16px;background:var(--p700);color:#fff;font-size:calc(16px*var(--ts,1))}.lwb i{font-size:18px}
+.lwb2{height:50px;margin-top:10px;border-radius:16px;background:var(--p50);color:var(--p800,var(--p700));border:1.5px solid var(--line);font-size:calc(15px*var(--ts,1))}
+.lwl{margin-top:12px;height:40px;background:none;color:var(--mut);font-weight:600;font-size:calc(14px*var(--ts,1))}
 </style>
 </head>
 <body>
@@ -572,6 +580,13 @@ function drawNear(){drawBest();if(typeof drawShopNotices=='function'&&$('updn'))
 function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:calc(40px*var(--ts,1));color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
 function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
 let GPS=false;
+const startTour=()=>{if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)};
+function locAsk(){const d=document.createElement('div');d.id='lw';d.setAttribute('role','dialog');d.setAttribute('aria-label','Your location');
+ d.innerHTML=`<div class="lwc"><div class="lwi"><i class="f7-icons">location_fill</i></div><h2>Find the shortest queue near you</h2><p>Hush Hour uses your location to show the supermarkets closest to you. It stays on your phone and is never sent anywhere.</p>
+ <button class="lwb" data-lw="gps"><i class="f7-icons">location_fill</i>Use my location</button><button class="lwb2" data-lw="area">Pick an area instead</button><button class="lwl" data-lw="skip">Not now, show the demo area</button></div>`;
+ document.querySelector('.screen').appendChild(d);try{trTree(d)}catch(e){}requestAnimationFrame(()=>d.classList.add('on'));
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-lw]');if(!b)return;const k=b.dataset.lw;d.classList.remove('on');setTimeout(()=>d.remove(),250);
+  if(k=='gps'){useGPS();startTour()}else{st.gps=0;save();if(k=='area'){localStorage.setItem('lcc3t','1');R().navigate('/search/')}else startTour()}})}
 function useGPS(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}
  if(!quiet)toast('Finding your location…');
  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
@@ -608,7 +623,12 @@ const DICT={
  ms:{'Nearby':'Berdekatan','Saved':'Disimpan','Updates':'Makluman','Me':'Saya','Live checkout waits':'Masa menunggu kaunter','Supermarket, chain or area':'Pasar raya, rangkaian atau kawasan','Nearby stores':'Berdekatan','Show more nearby':'Tunjuk lagi','Map near you':'Peta berdekatan','Best nearby right now':'Paling cepat berdekatan','stores under 5 min':'kedai bawah 5 min','quietest today':'paling lengang hari ini','stores within 1 km':'kedai dalam 1 km','min wait':'min menunggu','no live data':'tiada data','Quick':'Cepat','Moderate':'Sederhana','Busy':'Sibuk','Area crowd':'Kesesakan kawasan','Busier than usual':'Lebih sibuk daripada biasa','Quieter than usual':'Lebih lengang daripada biasa'},
  ta:{'Nearby':'அருகில்','Saved':'சேமித்தவை','Updates':'அறிவிப்புகள்','Me':'நான்','Live checkout waits':'நேரடி காத்திருப்பு நேரம்','Supermarket, chain or area':'பல்பொருள் அங்காடி அல்லது பகுதி','Nearby stores':'அருகிலுள்ளவை','Show more nearby':'மேலும் காட்டு','Map near you':'அருகிலுள்ள வரைபடம்','Best nearby right now':'இப்போது அருகில் சிறந்தது','stores under 5 min':'கடைகள் 5 நிமிடத்திற்குள்','quietest today':'இன்று அமைதியான நேரம்','stores within 1 km':'கடைகள் 1 கி.மீ.க்குள்','min wait':'நிமிட காத்திருப்பு','no live data':'தரவு இல்லை','Quick':'விரைவு','Moderate':'மிதமான','Busy':'நெரிசல்','min':'நிமி','Area crowd':'பகுதி கூட்டம்','Busier than usual':'வழக்கத்தை விட நெரிசல்','Quieter than usual':'வழக்கத்தை விட அமைதி'}};
 const L=k=>{if(A.lang=='en')return k;try{const v=TRD[A.lang][k];if(v)return v}catch(e){}return (DICT[A.lang]||{})[k]||k};
-const TRR=`Use my current location|使用我现在的位置|Guna lokasi semasa saya|என் தற்போதைய இருப்பிடம்
+const TRR=`Find the shortest queue near you|找附近排队最短的超市|Cari barisan paling pendek berdekatan anda|உங்களுக்கு அருகில் குறைந்த வரிசையைக் கண்டறியுங்கள்
+Hush Hour uses your location to show the supermarkets closest to you. It stays on your phone and is never sent anywhere.|Hush Hour 用你的位置显示最近的超市。位置只留在你的手机里，不会发送出去。|Hush Hour guna lokasi anda untuk tunjuk pasar raya paling dekat. Ia kekal dalam telefon anda dan tidak dihantar ke mana-mana.|உங்களுக்கு அருகிலுள்ள சூப்பர்மார்க்கெட்டுகளைக் காட்ட Hush Hour உங்கள் இருப்பிடத்தைப் பயன்படுத்துகிறது. அது உங்கள் போனிலேயே இருக்கும், எங்கும் அனுப்பப்படாது.
+Use my location|使用我的位置|Guna lokasi saya|என் இருப்பிடத்தைப் பயன்படுத்து
+Pick an area instead|改为选择地区|Pilih kawasan|பகுதியைத் தேர்ந்தெடு
+Not now, show the demo area|暂时不用，显示示范地区|Bukan sekarang, tunjuk kawasan demo|இப்போது வேண்டாம், மாதிரிப் பகுதியைக் காட்டு
+Use my current location|使用我现在的位置|Guna lokasi semasa saya|என் தற்போதைய இருப்பிடம்
 Stays on your phone. Never sent anywhere.|只留在你的手机里，不会发送出去。|Kekal dalam telefon anda. Tidak dihantar ke mana-mana.|உங்கள் போனிலேயே இருக்கும். எங்கும் அனுப்பப்படாது.
 Finding your location…|正在找你的位置…|Mencari lokasi anda…|உங்கள் இருப்பிடத்தைத் தேடுகிறது…
 Showing supermarkets near you|显示你附近的超市|Menunjukkan pasar raya berdekatan anda|உங்களுக்கு அருகிலுள்ள சூப்பர்மார்க்கெட்டுகள்
@@ -968,7 +988,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();if(st.gps!==0)useGPS(true);setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();setInterval(loadLive,5*60000);if(st.gps===undefined)locAsk();else{if(st.gps===1)useGPS(true);startTour()}}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
