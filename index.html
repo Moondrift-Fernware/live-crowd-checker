@@ -535,7 +535,7 @@ function liveList(){const L=[];if(st.busy)L.push({id:'busy',kind:'busy',title:'B
  return L.concat(NT.map(n=>({...n,kind:'staff',src:'From head office',ends:n.ends})))}
 let CT=[{s:'open',q:5},{s:'open',q:4},{s:'closed',q:0},{s:'open',q:5},{s:'open',q:3},{s:'closed',q:0}],handled=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('lcc3')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('lcc3',JSON.stringify({fav:st.fav,bell:st.bell,loc:st.loc,recent:st.recent,gps:st.gps}))}catch(e){}};
 const name=s=>esc(s.b+(s.br&&!s.br.toLowerCase().startsWith(s.b.toLowerCase())?' '+s.br:''));
 const logo=(b,sz)=>{const B=brand(b),z=sz||44;return `<div class="lg" style="background:${B[0]};${b=='Don Don Donki'?'color:#111;':''}${sz?`width:${sz}px;height:${sz}px;border-radius:${Math.round(sz/3.4)}px`:''}" aria-hidden="true"><i class="f7-icons" style="font-size:${Math.round(z*.5)}px">${B[2]}</i></div>`};
 const rng=c=>c?c[0]+'–'+c[1]:'—';
@@ -968,7 +968,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();if(st.gps&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state=='granted')useGPS(true)}).catch(()=>{});setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();if(st.gps!==0)useGPS(true);setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
