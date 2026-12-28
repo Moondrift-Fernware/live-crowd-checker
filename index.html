@@ -571,6 +571,14 @@ function drawBest(){drawGlance();const C=S.slice(0,12).filter(s=>s.c);if(!C.leng
 function drawNear(){drawBest();if(typeof drawShopNotices=='function'&&$('updn'))drawShopNotices();$('near').innerHTML=S.slice(0,shown).map(item).join('');$('more').style.display=shown>=S.length?'none':'block';$('loct').textContent=st.loc}
 function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.length?`<div class="lst">${F.map(item).join('')}</div>`:'<div class="emp"><i class="f7-icons" style="font-size:calc(40px*var(--ts,1));color:#cbd5e1">star</i><br>Tap <b>Save</b> on a store to keep it here,<br>like a favourite bus stop.</div>'}
 function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
+let GPS=false;
+function useGPS(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}
+ if(!quiet)toast('Finding your location…');
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
+  if(la<1.15||la>1.48||lo<103.6||lo>104.1){if(!quiet)toast('You seem to be outside Singapore, so the demo area stays');return}
+  GPS=true;st.gps=1;setLoc(town(la,lo),la,lo);if(map)map.flyTo({center:ME,zoom:15,duration:1000,essential:true});if(!quiet)toast('Showing supermarkets near you')},
+  e=>{if(!quiet)toast(e.code==1?'Location is blocked. Allow it in your browser, or pick an area.':'Could not get your location. Pick an area instead.')},
+  {enableHighAccuracy:true,timeout:12000,maximumAge:120000})}
 function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);shown=10;save();drawNear();drawSaved();
  if(map){map.getSource('me').setData({type:'Point',coordinates:ME});map.jumpTo({center:ME,zoom:14})}}
 /* ---------- pages ---------- */
@@ -600,7 +608,16 @@ const DICT={
  ms:{'Nearby':'Berdekatan','Saved':'Disimpan','Updates':'Makluman','Me':'Saya','Live checkout waits':'Masa menunggu kaunter','Supermarket, chain or area':'Pasar raya, rangkaian atau kawasan','Nearby stores':'Berdekatan','Show more nearby':'Tunjuk lagi','Map near you':'Peta berdekatan','Best nearby right now':'Paling cepat berdekatan','stores under 5 min':'kedai bawah 5 min','quietest today':'paling lengang hari ini','stores within 1 km':'kedai dalam 1 km','min wait':'min menunggu','no live data':'tiada data','Quick':'Cepat','Moderate':'Sederhana','Busy':'Sibuk','Area crowd':'Kesesakan kawasan','Busier than usual':'Lebih sibuk daripada biasa','Quieter than usual':'Lebih lengang daripada biasa'},
  ta:{'Nearby':'அருகில்','Saved':'சேமித்தவை','Updates':'அறிவிப்புகள்','Me':'நான்','Live checkout waits':'நேரடி காத்திருப்பு நேரம்','Supermarket, chain or area':'பல்பொருள் அங்காடி அல்லது பகுதி','Nearby stores':'அருகிலுள்ளவை','Show more nearby':'மேலும் காட்டு','Map near you':'அருகிலுள்ள வரைபடம்','Best nearby right now':'இப்போது அருகில் சிறந்தது','stores under 5 min':'கடைகள் 5 நிமிடத்திற்குள்','quietest today':'இன்று அமைதியான நேரம்','stores within 1 km':'கடைகள் 1 கி.மீ.க்குள்','min wait':'நிமிட காத்திருப்பு','no live data':'தரவு இல்லை','Quick':'விரைவு','Moderate':'மிதமான','Busy':'நெரிசல்','min':'நிமி','Area crowd':'பகுதி கூட்டம்','Busier than usual':'வழக்கத்தை விட நெரிசல்','Quieter than usual':'வழக்கத்தை விட அமைதி'}};
 const L=k=>{if(A.lang=='en')return k;try{const v=TRD[A.lang][k];if(v)return v}catch(e){}return (DICT[A.lang]||{})[k]||k};
-const TRR=`Location © OpenStreetMap contributors. Estimate built from LTA, HDB, NEA and MOM open data.|位置 © OpenStreetMap 贡献者。估计根据 LTA、HDB、NEA 和 MOM 的公开数据得出。|Lokasi © penyumbang OpenStreetMap. Anggaran dibina daripada data terbuka LTA, HDB, NEA dan MOM.|இருப்பிடம் © OpenStreetMap பங்களிப்பாளர்கள். LTA, HDB, NEA, MOM திறந்த தரவிலிருந்து மதிப்பீடு.
+const TRR=`Use my current location|使用我现在的位置|Guna lokasi semasa saya|என் தற்போதைய இருப்பிடம்
+Stays on your phone. Never sent anywhere.|只留在你的手机里，不会发送出去。|Kekal dalam telefon anda. Tidak dihantar ke mana-mana.|உங்கள் போனிலேயே இருக்கும். எங்கும் அனுப்பப்படாது.
+Finding your location…|正在找你的位置…|Mencari lokasi anda…|உங்கள் இருப்பிடத்தைத் தேடுகிறது…
+Showing supermarkets near you|显示你附近的超市|Menunjukkan pasar raya berdekatan anda|உங்களுக்கு அருகிலுள்ள சூப்பர்மார்க்கெட்டுகள்
+Showing your location|显示你的位置|Menunjukkan lokasi anda|உங்கள் இருப்பிடம்
+Location is not available on this device|这部设备无法使用定位|Lokasi tidak tersedia pada peranti ini|இந்தச் சாதனத்தில் இருப்பிடம் கிடைக்காது
+You seem to be outside Singapore, so the demo area stays|你好像不在新加坡，所以继续显示示范地区|Anda seperti berada di luar Singapura, jadi kawasan demo dikekalkan|நீங்கள் சிங்கப்பூருக்கு வெளியே இருப்பதால் மாதிரிப் பகுதியே காட்டப்படும்
+Location is blocked. Allow it in your browser, or pick an area.|定位被阻止了。请在浏览器里允许，或选一个地区。|Lokasi disekat. Benarkan dalam pelayar anda, atau pilih kawasan.|இருப்பிடம் தடுக்கப்பட்டுள்ளது. உலாவியில் அனுமதிக்கவும் அல்லது பகுதியைத் தேர்ந்தெடுக்கவும்.
+Could not get your location. Pick an area instead.|找不到你的位置，请选一个地区。|Tidak dapat mengesan lokasi anda. Pilih kawasan.|உங்கள் இருப்பிடம் கிடைக்கவில்லை. ஒரு பகுதியைத் தேர்ந்தெடுக்கவும்.
+Location © OpenStreetMap contributors. Estimate built from LTA, HDB, NEA and MOM open data.|位置 © OpenStreetMap 贡献者。估计根据 LTA、HDB、NEA 和 MOM 的公开数据得出。|Lokasi © penyumbang OpenStreetMap. Anggaran dibina daripada data terbuka LTA, HDB, NEA dan MOM.|இருப்பிடம் © OpenStreetMap பங்களிப்பாளர்கள். LTA, HDB, NEA, MOM திறந்த தரவிலிருந்து மதிப்பீடு.
 Likely wait now|现在可能要等|Anggaran masa menunggu sekarang|இப்போது காத்திருப்பு (மதிப்பீடு)
 Estimate|估计|Anggaran|மதிப்பீடு
 Estimate from public data|根据公开数据估计|Anggaran daripada data awam|பொதுத் தரவின் அடிப்படையில் மதிப்பீடு
@@ -798,6 +815,7 @@ const TRP=[
  [/^(\d+) stores? · we tell you when it is quiet$/,{zh:'$1家超市 · 空闲时通知你',ms:'$1 kedai · kami beritahu bila lengang',ta:'$1 கடைகள் · அமைதியானதும் சொல்வோம்'}],
  [/^You have (\d+) quiet alerts?\. Turn them off on each store\.$/,{zh:'你有$1个空闲提醒。可在每家超市页面关闭。',ms:'Anda ada $1 makluman lengang. Matikan di setiap kedai.',ta:'உங்களுக்கு $1 அமைதி எச்சரிக்கைகள் உள்ளன. ஒவ்வொரு கடையிலும் அணைக்கலாம்.'}],
  [/^(.+) \(demo\)$/,{zh:'$1（演示）',ms:'$1 (demo)',ta:'$1 (மாதிரி)'}],
+ [/^(.+) \(your location\)$/,{zh:'$1（你的位置）',ms:'$1 (lokasi anda)',ta:'$1 (உங்கள் இருப்பிடம்)'}],
  [/^posted (.+)$/,{zh:'发布于 $1',ms:'disiarkan $1',ta:'$1 அன்று வெளியிடப்பட்டது'}],
  [/^No supermarket or area matches “(.+)”\.$/,{zh:'没有符合“$1”的超市或地区。',ms:'Tiada pasar raya atau kawasan sepadan “$1”.',ta:'“$1” உடன் பொருந்தும் அங்காடி அல்லது பகுதி இல்லை.'}]];
 function trCore(s,l){const d=TRD[l];if(!d||!s)return s;if(d[s])return d[s];
@@ -873,7 +891,7 @@ const hl=(t,q)=>{const s=esc(t);if(!q)return s;const i=t.toLowerCase().indexOf(q
 function runSearch(){const q=$('sq').value.trim().toLowerCase();$('sx').style.display=q?'flex':'none';const out=$('sres');
  if(!q){out.innerHTML=(st.recent.length?`<div class="sec"><b>Recent</b><button class="ib" id="clr">Clear</button></div><div class="sg">${st.recent.map(r=>`<button data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:'')+
   `<div class="sec"><b>Chains</b></div><div class="sg">${['Sheng Siong','FairPrice','Prime','U Stars','Giant','Cold Storage','HAO Mart'].map(r=>`<button data-q="${r}">${r}</button>`).join('')}</div>`+
-  `<div class="sec"><b>Set your location</b></div><div class="lst">${TOWN.slice(0,8).map(t=>`<button class="arow" data-town="${esc(t[0])}"><div class="ai"><i class="f7-icons">location</i></div>${esc(t[0])}</button>`).join('')}</div><div class="demo" style="padding-bottom:24px">Type an area name to see more places.</div>`;return}
+  `<div class="sec"><b>Set your location</b></div><div class="lst"><button class="arow" data-gps="1"><div class="ai"><i class="f7-icons">location_fill</i></div><div class="nm"><b>Use my current location</b><span>Stays on your phone. Never sent anywhere.</span></div></button>${TOWN.slice(0,8).map(t=>`<button class="arow" data-town="${esc(t[0])}"><div class="ai"><i class="f7-icons">location</i></div>${esc(t[0])}</button>`).join('')}</div><div class="demo" style="padding-bottom:24px">Type an area name to see more places.</div>`;return}
  const T=TOWN.filter(t=>t[0].toLowerCase().includes(q)).slice(0,4);
  const M=S.filter(s=>(s.b+' '+s.br+' '+s.area+' '+s.addr).toLowerCase().includes(q)).slice(0,30);
  out.innerHTML=(T.length?`<div class="sec"><b>Areas</b></div><div class="lst">${T.map(t=>`<button class="arow" data-town="${esc(t[0])}"><div class="ai"><i class="f7-icons">location</i></div><div class="nm"><b>${hl(t[0],q)}</b><span>Show supermarkets near here</span></div></button>`).join('')}</div>`:'')+
@@ -950,7 +968,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();if(st.gps&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state=='granted')useGPS(true)}).catch(()=>{});setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
@@ -1026,28 +1044,29 @@ const loginPage=()=>`<div class="page" data-name="login"><div class="navbar"><di
  <div style="margin:18px 16px"><button class="button button-fill button-large" id="dologin" style="height:52px;border-radius:16px">Sign in</button></div>
  <div class="demo" style="padding-bottom:20px">Demo sign-in for the prototype. Details are filled in for you.</div></div></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('#dologin')){const b=e.target.closest('#dologin');b.innerHTML='<span class="preloader color-white" style="width:20px;height:20px"></span>';setTimeout(()=>{R().back({animate:false});app.tab.show('#t1');$('staff').classList.add('on');document.querySelector('#stn button').click();b.textContent='Sign in'},700)}});
-setInterval(()=>{const a=$('mebell');if(a){const n=Object.keys(st.bell).length;a.textContent=n?n+' store'+(n>1?'s':'')+' · we tell you when it is quiet':'None yet'};const m=$('meloc');if(m)m.textContent=st.loc+' (demo)'},1000);
+setInterval(()=>{const a=$('mebell');if(a){const n=Object.keys(st.bell).length;a.textContent=n?n+' store'+(n>1?'s':'')+' · we tell you when it is quiet':'None yet'};const m=$('meloc');if(m)m.textContent=st.loc+(GPS?' (your location)':' (demo)')},1000);
 /* ---------- events ---------- */
 $('sbox').onclick=()=>R().navigate('/search/');
 $('locb').onclick=()=>R().navigate('/search/');
 $('more').onclick=()=>{shown+=10;drawNear()};
 $('ny').onclick=()=>openMap();
 $('mclose').onclick=()=>mpop.close();
-$('loc').onclick=()=>{if(map)map.flyTo({center:ME,zoom:15,duration:1200,essential:true});toast('Showing '+st.loc+' (demo location)')};
+$('loc').onclick=()=>{if(GPS){if(map)map.flyTo({center:ME,zoom:15,duration:1200,essential:true});useGPS(true);toast('Showing your location')}else useGPS()};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;st.filter=c.dataset.f;document.querySelectorAll('.fc').forEach(x=>x.classList.toggle('on',x==c));mcount();if(map)map.getSource('st').setData(geo())});
 function refreshAll(done){document.querySelectorAll('#near,#saved').forEach(x=>x.classList.add('skel'));setTimeout(()=>{document.querySelectorAll('#near,#saved').forEach(x=>x.classList.remove('skel'));sec=0;$('agoall').textContent='Updated just now';done&&done()},900)}
 $('refall').onclick=()=>refreshAll(()=>toast('Waits updated'));
 app.on('ptrRefresh',(el,done)=>refreshAll(done));
 app.on('tabShow',t=>{$('ny').style.display=t.id=='t1'||t.id=='t2'?'flex':'none';if(t.id=='t3')$('nb').style.display='none'});
 const syncBtns=(attr,id,html,on)=>document.querySelectorAll(`[${attr}="${id}"]`).forEach(b=>{if(b.classList.contains('link')){b.innerHTML=`<i class="f7-icons" style="color:${on?'#f59e0b':''}">${on?'star_fill':'star'}</i>`;return}b.classList.toggle('on',on);b.innerHTML=html});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-fav],[data-bell],[data-go],[data-open],[data-town],[data-q],#clr,#rate,#ref,#mealerts');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-fav],[data-bell],[data-go],[data-open],[data-town],[data-gps],[data-q],#clr,#rate,#ref,#mealerts');if(!t)return;
  if(t.dataset.tog){const it=t.closest('.it');const was=it.classList.contains('open');it.parentNode.querySelectorAll('.it.open').forEach(x=>x.classList.remove('open'));if(!was)it.classList.add('open');return}
  if(t.dataset.fav){const id=t.dataset.fav;if(st.fav[id])delete st.fav[id];else st.fav[id]=1;save();syncBtns('data-fav',id,favI(id),!!st.fav[id]);toast(st.fav[id]?'Saved. Find it in the Saved tab.':'Removed from Saved');const op=document.querySelector('#saved .it.open');drawSaved();return}
  if(t.dataset.bell){const id=t.dataset.bell;if(st.bell[id])delete st.bell[id];else st.bell[id]=1;save();syncBtns('data-bell',id,t.classList.contains('act')?bellI(id):bellI(id),!!st.bell[id]);toast(st.bell[id]?'We will tell you when it gets quiet':'Alert off');
   if(st.bell[id]){const s=S.find(x=>x.id==id);setTimeout(()=>{if(!st.bell[id])return;$('advq').style.display='flex';$('advqt').textContent=s.b+' is quiet now, 1–3 min';$('nb').style.display='';notify(s.b+' '+s.area+' is quiet now','Counter wait 1–3 min. Good time to go.')},6000)}return}
  if(t.dataset.open){const id=t.dataset.open;if(t.closest('.popup-map')){mpop.close();setTimeout(()=>R().navigate('/store/'+id+'/'),250)}else{if(t.closest('[data-name="search"]'))remember($('sq').value);R().navigate('/store/'+id+'/')}return}
  if(t.dataset.go){openMap(t.dataset.go);return}
- if(t.dataset.town){const x=TOWN.find(y=>y[0]==t.dataset.town);setLoc(x[0],x[1],x[2]);R().back();app.tab.show('#t1');toast('Showing supermarkets near '+x[0]);return}
+ if(t.dataset.gps){R().back();app.tab.show('#t1');useGPS();return}
+ if(t.dataset.town){GPS=false;st.gps=0;const x=TOWN.find(y=>y[0]==t.dataset.town);setLoc(x[0],x[1],x[2]);R().back();app.tab.show('#t1');toast('Showing supermarkets near '+x[0]);return}
  if(t.dataset.q){$('sq').value=t.dataset.q;runSearch();return}
  if(t.id=='clr'){st.recent=[];save();runSearch();return}
  if(t.id=='ref'){const h=$('hero');h.classList.add('skel');setTimeout(()=>{h.classList.remove('skel');$('ago').textContent='Updated just now';toast('Wait updated')},800);return}
