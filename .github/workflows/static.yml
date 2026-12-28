@@ -1,0 +1,24 @@
+name: Rebuild store data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 5 * *'   # monthly, after LTA publishes the new bus month
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build data/static.json
+        env:
+          LTA_KEY: ${{ secrets.LTA_KEY }}
+          DATAGOV_KEY: ${{ secrets.DATAGOV_KEY }}
+        run: python3 pipeline/build_static.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/static.json
+          git diff --cached --quiet || (git commit -qm "Rebuild store data" && git push -q)
