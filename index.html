@@ -548,7 +548,9 @@ const whyT=s=>(s.why||[]).map(k=>WHY[k]).filter(Boolean).join(' · ');
 const agoT=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'Updated just now':'Updated '+m+' min ago'};
 const qaft=(s,ni)=>{if(!s.day)return '';for(let i=ni+1;i<15;i++)if(s.day[i]<72)return hh(8+i);return ''};
 const hh=x=>((x+11)%12+1)+(x<12||x==24?'am':'pm');
-function loadLive(){fetch(LIVE_SRC+(LIVE_SRC.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.st)||!d.t)return;const t=Date.parse(d.t);if(!(Date.now()-t<60*60000))return;LIVE_T=t;let n=0;
+const LIVE_API='https://api.github.com/repos/Moondrift-Fernware/live-crowd-checker/contents/live.json?ref=data';
+const liveGet=()=>LIVE_SRC.startsWith('http')?fetch(LIVE_API,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch(LIVE_SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)):fetch(LIVE_SRC,{cache:'no-store'}).then(r=>r.ok?r.json():null);
+function loadLive(){liveGet().then(d=>{if(!d||!Array.isArray(d.st)||!d.t)return;const t=Date.parse(d.t);if(!(Date.now()-t<60*60000))return;LIVE_T=t;let n=0;
  for(const s of S){if(s.id==BASE)continue;const x=d.st[+s.id.slice(1)];if(!x||x[0]==null)continue;const l=plv(x[0]);s.p=x[0];s.c=(d.wait&&d.wait[l])||s.c;s.op='';s.est=1;s.why=String(x[1]||'').split(' ').filter(Boolean);s.day=Array.isArray(x[2])?x[2]:null;n++}
  if(n){drawNear();drawSaved();try{pins();if(map&&map.getSource('st'))map.getSource('st').setData(geo())}catch(e){}}}).catch(()=>{})}
 const pctT=s=>A.lang=='zh'?(s.c?'人流 '+s.p+'%':'通常 '+s.p+'%'):A.lang=='ms'?(s.c?s.p+'% penuh':'Biasanya '+s.p+'%'):A.lang=='ta'?(s.c?s.p+'% நிரம்பியது':'வழக்கமாக '+s.p+'%'):(s.c?s.p+'% full':'Usually '+s.p+'%');

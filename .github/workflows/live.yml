@@ -19,8 +19,10 @@ jobs:
           LTA_KEY: ${{ secrets.LTA_KEY }}
           DATAGOV_KEY: ${{ secrets.DATAGOV_KEY }}
         run: |
-          RAW=https://raw.githubusercontent.com/${{ github.repository }}/data
-          python3 pipeline/build_live.py --out out/live.json --prev $RAW/live.json --history $RAW/history.csv
+          git fetch -q --depth 1 origin data:refs/remotes/origin/data || true
+          git show origin/data:live.json > prev_live.json 2>/dev/null || rm -f prev_live.json
+          git show origin/data:history.csv > prev_history.csv 2>/dev/null || rm -f prev_history.csv
+          python3 pipeline/build_live.py --out out/live.json --prev prev_live.json --history prev_history.csv
       - name: Publish to the data branch
         run: |
           cd out
