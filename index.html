@@ -394,6 +394,7 @@ html.simple .best .w{font-size:calc(42px*var(--ts,1))}
 .sws button.on i::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .sws button.on{color:var(--ink)}
 html.th-anim *{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
+.estn b{color:var(--ink);font-weight:600}.estn{margin:2px 16px 0;font-size:calc(12.5px*var(--ts,1));color:var(--mut);line-height:1.45}
 </style>
 </head>
 <body>
@@ -540,11 +541,21 @@ const logo=(b,sz)=>{const B=brand(b),z=sz||44;return `<div class="lg" style="bac
 const rng=c=>c?c[0]+'–'+c[1]:'—';
 const pill=s=>`<span class="pill p${lvl(s)}">${s.c?rng(s.c)+' min':'No estimate'}</span>`;
 const plv=p=>p<45?'q':p<72?'m':'b';
+const LIVE_SRC=(()=>{const q=new URLSearchParams(location.search).get('live');return q&&/^[\w\/.-]+\.json$/.test(q)?q:'https://raw.githubusercontent.com/Moondrift-Fernware/live-crowd-checker/data/live.json'})();
+let LIVE_T=null;
+const WHY={uq:'Usually quiet at this hour',um:'Usually fairly busy at this hour',ub:'Usually busy at this hour',eve:'Eve of a public holiday',ph:'Public holiday',rain1:'Light rain nearby',rain2:'Heavy rain nearby',storm:'Thundery showers forecast',cars:'Cars arriving at nearby carparks',bus:'Packed buses arriving nearby'};
+const whyT=s=>(s.why||[]).map(k=>WHY[k]).filter(Boolean).join(' · ');
+const agoT=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'Updated just now':'Updated '+m+' min ago'};
+const qaft=(s,ni)=>{if(!s.day)return '';for(let i=ni+1;i<15;i++)if(s.day[i]<72)return hh(8+i);return ''};
+const hh=x=>((x+11)%12+1)+(x<12||x==24?'am':'pm');
+function loadLive(){fetch(LIVE_SRC+(LIVE_SRC.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.st)||!d.t)return;const t=Date.parse(d.t);if(!(Date.now()-t<60*60000))return;LIVE_T=t;let n=0;
+ for(const s of S){if(s.id==BASE)continue;const x=d.st[+s.id.slice(1)];if(!x||x[0]==null)continue;const l=plv(x[0]);s.p=x[0];s.c=(d.wait&&d.wait[l])||s.c;s.op='';s.est=1;s.why=String(x[1]||'').split(' ').filter(Boolean);s.day=Array.isArray(x[2])?x[2]:null;n++}
+ if(n){drawNear();drawSaved();try{pins();if(map&&map.getSource('st'))map.getSource('st').setData(geo())}catch(e){}}}).catch(()=>{})}
 const pctT=s=>A.lang=='zh'?(s.c?'人流 '+s.p+'%':'通常 '+s.p+'%'):A.lang=='ms'?(s.c?s.p+'% penuh':'Biasanya '+s.p+'%'):A.lang=='ta'?(s.c?s.p+'% நிரம்பியது':'வழக்கமாக '+s.p+'%'):(s.c?s.p+'% full':'Usually '+s.p+'%');
 const cm=s=>`<span class="cm" style="--p:${s.p}%;--c:${COL[s.c?lvl(s):'n']}"><i></i>${pctT(s)}</span>`;
 const SHP={q:'●',m:'▲',b:'■'},LVW={q:'Quick',m:'Moderate',b:'Busy'};
 const wn=s=>{const l=lvl(s);return `<div class="wn ${l}"><b>${s.c?rng(s.c):'—'}</b><small>${s.c?L('min wait'):L('no live data')}</small>${A.cvd&&s.c?`<em class="lvw">${SHP[l]} ${L(LVW[l])}</em>`:''}</div>`};
-function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col"><small>Counters</small><div class="big">${s.c?rng(s.c)+'<u>min</u>':'<span style="font-size:calc(20px*var(--ts,1));color:var(--mut)">No estimate</span>'}</div><em>${s.c?s.op+' open':'Usual pattern: moderate now'}</em></div>
+function exp(s,go=true){const l=lvl(s);return `<div class="cols"><div class="col"><small>Counters</small><div class="big">${s.c?rng(s.c)+'<u>min</u>':'<span style="font-size:calc(20px*var(--ts,1));color:var(--mut)">No estimate</span>'}</div><em>${s.c?(s.op?s.op+' open':'Estimate'):'Usual pattern: moderate now'}</em></div>
  <div class="col"><small>Self-checkout</small><div class="big">${s.sc?rng(s.sc)+'<u>min</u>':'<span style="font-size:calc(20px*var(--ts,1));color:var(--mut)">None</span>'}</div><em>${s.sc?'4 kiosks':'Not at this store'}</em></div></div>
  <div class="load"><i style="width:${s.p}%;background:${COL[l]}"></i></div><div class="lrow"><span>Crowd: <b style="color:${COL[l]}">${LBL[l]}</b></span><span><b style="color:var(--ink)">${s.p}%</b> full</span></div>
  <div class="exa"><button data-fav="${s.id}" class="${st.fav[s.id]?'on':''}">${favI(s.id)}</button><button data-bell="${s.id}" class="${st.bell[s.id]?'on':''}">${bellI(s.id)}</button>${go?`<button class="go" data-open="${s.id}">Details<i class="f7-icons" style="font-size:calc(13px*var(--ts,1))">chevron_right</i></button>`:''}</div>`}
@@ -562,23 +573,23 @@ function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s
  if(map){map.getSource('me').setData({type:'Point',coordinates:ME});map.jumpTo({center:ME,zoom:14})}}
 /* ---------- pages ---------- */
 function storePage(id){const s=S.find(x=>x.id==id),l=lvl(s),near=s.id==BASE;
- const base=[22,30,38,46,52,40,32,30,44,62,78,84,70,50,30];const w=base.map((v,i)=>i==10?s.p:Math.max(8,Math.min(96,Math.round(v*(s.p/78)+(rnd(s.id+i)%9)-4))));const usual=Math.round(base[10]*(s.p/78));
+ const base=[22,30,38,46,52,40,32,30,44,62,78,84,70,50,30];const ni=s.day?new Date().getHours()-8:10;let qa=6;if(s.day){let m=1e9;for(let i=0;i<14;i++)if(s.day[i]+s.day[i+1]<m){m=s.day[i]+s.day[i+1];qa=i}}const w=s.day?s.day.slice():base.map((v,i)=>i==10?s.p:Math.max(8,Math.min(96,Math.round(v*(s.p/78)+(rnd(s.id+i)%9)-4))));const usual=Math.round(base[10]*(s.p/78));
  return `<div class="page" data-name="store"><div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner sliding"><div class="left"><a class="link back"><i class="icon icon-back"></i><span class="if-not-md">Back</span></a></div><div class="title">${esc(s.b)}</div><div class="right"><a class="link" data-fav="${id}" aria-label="Save"><i class="f7-icons" style="color:${st.fav[id]?'#f59e0b':''}">${st.fav[id]?'star_fill':'star'}</i></a></div></div></div>
  <div class="page-content">
  <div class="sh">${logo(s.b,52)}<div style="min-width:0"><h2>${name(s)}</h2><span>${esc(s.addr||s.area)} · ${dist(s.d)}</span></div></div>
  ${near?liveList().filter(n=>n.app).map(n=>`<div class="snote"><b>${esc(n.title)}</b><br>${esc(n.text)}${n.kind=='busy'?' Forecast wait then: about 2 to 4 min.':''}</div>`).join(''):''}
- <div class="hero ${l}" id="hero"><div class="t"><span>Counter wait now</span><span>${s.op?s.op+' counters open':''}</span></div>
-  <div class="hr2"><div><div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?' · quieter after '+(s.id==BASE?qtime():'7:30pm'):l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
+ <div class="hero ${l}" id="hero"><div class="t"><span>${s.est?'Likely wait now':'Counter wait now'}</span><span>${s.op?s.op+' counters open':''}</span></div>
+  <div class="hr2"><div><div class="n1">${s.c?rng(s.c):'—'}<small>${s.c?'min':''}</small></div><div class="s">${s.c?LBL[l]+(l=='b'?(s.est?(qaft(s,ni)?' · quieter after '+qaft(s,ni):''):' · quieter after '+(s.id==BASE?qtime():'7:30pm')):l=='q'?' · good time to go':''):'No live estimate. Usually moderate now.'}</div></div>
   <div class="gauge"><svg width="86" height="86"><circle class="bg" cx="43" cy="43" r="37"/><circle class="fg" cx="43" cy="43" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" data-off="${232.5*(1-s.p/100)}"/></svg><div><b>${s.p}%</b><small>${s.c?'full':'usual'}</small></div></div></div></div>
- <div class="upd"><span id="ago">Updated just now</span><button class="ib" id="ref" aria-label="Refresh"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">arrow_clockwise</i></button></div>
+ ${s.est&&whyT(s)?`<div class="estn"><b>Estimate from public data</b><br><span>${esc(whyT(s))}</span></div>`:''}<div class="upd"><span id="ago">${s.est&&LIVE_T?agoT(LIVE_T):'Updated just now'}</span><button class="ib" id="ref" aria-label="Refresh"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">arrow_clockwise</i></button></div>
  <div class="acts"><button class="act${st.bell[id]?' on':''}" data-bell="${id}">${bellI(id)}</button><button class="act" data-go="${id}"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">map_fill</i>On map</button></div>
  <div class="card"><div class="kv"><span>Self-checkout</span><b>${s.sc?rng(s.sc)+' min':'<span style="color:var(--mut);font-weight:500">Not available</span>'}</b></div><div class="kv"><span>Crowd level</span><b>${pctT(s)}</b></div><div class="kv"><span>Distance</span><b>${dist(s.d)}</b></div></div>
- <div class="card"><div class="ct"><b style="color:var(--ink);font-size:calc(15px*var(--ts,1))">How full it gets today</b><span>Quietest 2pm–4pm</span></div>
+ <div class="card"><div class="ct"><b style="color:var(--ink);font-size:calc(15px*var(--ts,1))">How full it gets today</b><span>Quietest ${hh(8+qa)}–${hh(10+qa)}</span></div>
   <div class="chart" style="padding-top:26px">
-  <div class="bars" style="position:relative;height:120px"><div class="gl" style="top:0"><span>100%</span></div><div class="gl" style="top:50%"><span>50%</span></div>${w.map((v,i)=>`<div class="bar${i==10?' now':''}" style="height:${v}%;animation-delay:${i*25}ms;${i==10?'background:'+COL[plv(v)]:'background:'+({q:'#bbf7d0',m:'#fde68a',b:'#fecaca'})[plv(v)]}">${i==10?`<span class="tip">Now ${v}%</span>`:''}</div>`).join('')}</div></div>
+  <div class="bars" style="position:relative;height:120px"><div class="gl" style="top:0"><span>100%</span></div><div class="gl" style="top:50%"><span>50%</span></div>${w.map((v,i)=>`<div class="bar${i==ni?' now':''}" style="height:${v}%;animation-delay:${i*25}ms;${i==ni?'background:'+COL[plv(v)]:'background:'+({q:'#bbf7d0',m:'#fde68a',b:'#fecaca'})[plv(v)]}">${i==ni?`<span class="tip">Now ${v}%</span>`:''}</div>`).join('')}</div></div>
   <div class="hrs" style="margin-top:6px">${['8a','','10a','','12p','','2p','','4p','','6p','','8p','','10p'].map(h=>`<span>${h}</span>`).join('')}</div></div>
  <div style="margin:12px"><button class="button button-large button-tonal" id="rate" style="height:52px;border-radius:16px">Just paid? Was this estimate right?</button></div>
- <div class="demo" style="padding-bottom:30px">Location © OpenStreetMap contributors. Wait times are demo data.</div></div></div>`}
+ <div class="demo" style="padding-bottom:30px">${s.est?'Location © OpenStreetMap contributors. Estimate built from LTA, HDB, NEA and MOM open data.':'Location © OpenStreetMap contributors. Wait times are demo data.'}</div></div></div>`}
 const searchPage=()=>`<div class="page" data-name="search"><div class="page-content" style="padding-top:0">
  <div class="sp-bar"><label class="sp-in"><i class="f7-icons" style="font-size:calc(18px*var(--ts,1))">search</i><input id="sq" placeholder="Supermarket, chain or area" autocomplete="off" enterkeyhint="search" aria-label="Search"><button class="sp-x" id="sx" aria-label="Clear">✕</button></label><a class="sp-c back" href="#">Cancel</a></div>
  <div id="sres"></div></div></div>`;
@@ -587,7 +598,21 @@ const DICT={
  ms:{'Nearby':'Berdekatan','Saved':'Disimpan','Updates':'Makluman','Me':'Saya','Live checkout waits':'Masa menunggu kaunter','Supermarket, chain or area':'Pasar raya, rangkaian atau kawasan','Nearby stores':'Berdekatan','Show more nearby':'Tunjuk lagi','Map near you':'Peta berdekatan','Best nearby right now':'Paling cepat berdekatan','stores under 5 min':'kedai bawah 5 min','quietest today':'paling lengang hari ini','stores within 1 km':'kedai dalam 1 km','min wait':'min menunggu','no live data':'tiada data','Quick':'Cepat','Moderate':'Sederhana','Busy':'Sibuk','Area crowd':'Kesesakan kawasan','Busier than usual':'Lebih sibuk daripada biasa','Quieter than usual':'Lebih lengang daripada biasa'},
  ta:{'Nearby':'அருகில்','Saved':'சேமித்தவை','Updates':'அறிவிப்புகள்','Me':'நான்','Live checkout waits':'நேரடி காத்திருப்பு நேரம்','Supermarket, chain or area':'பல்பொருள் அங்காடி அல்லது பகுதி','Nearby stores':'அருகிலுள்ளவை','Show more nearby':'மேலும் காட்டு','Map near you':'அருகிலுள்ள வரைபடம்','Best nearby right now':'இப்போது அருகில் சிறந்தது','stores under 5 min':'கடைகள் 5 நிமிடத்திற்குள்','quietest today':'இன்று அமைதியான நேரம்','stores within 1 km':'கடைகள் 1 கி.மீ.க்குள்','min wait':'நிமிட காத்திருப்பு','no live data':'தரவு இல்லை','Quick':'விரைவு','Moderate':'மிதமான','Busy':'நெரிசல்','min':'நிமி','Area crowd':'பகுதி கூட்டம்','Busier than usual':'வழக்கத்தை விட நெரிசல்','Quieter than usual':'வழக்கத்தை விட அமைதி'}};
 const L=k=>{if(A.lang=='en')return k;try{const v=TRD[A.lang][k];if(v)return v}catch(e){}return (DICT[A.lang]||{})[k]||k};
-const TRR=`Nearby|附近|Berdekatan|அருகில்
+const TRR=`Location © OpenStreetMap contributors. Estimate built from LTA, HDB, NEA and MOM open data.|位置 © OpenStreetMap 贡献者。估计根据 LTA、HDB、NEA 和 MOM 的公开数据得出。|Lokasi © penyumbang OpenStreetMap. Anggaran dibina daripada data terbuka LTA, HDB, NEA dan MOM.|இருப்பிடம் © OpenStreetMap பங்களிப்பாளர்கள். LTA, HDB, NEA, MOM திறந்த தரவிலிருந்து மதிப்பீடு.
+Likely wait now|现在可能要等|Anggaran masa menunggu sekarang|இப்போது காத்திருப்பு (மதிப்பீடு)
+Estimate|估计|Anggaran|மதிப்பீடு
+Estimate from public data|根据公开数据估计|Anggaran daripada data awam|பொதுத் தரவின் அடிப்படையில் மதிப்பீடு
+Usually quiet at this hour|这个时段通常人少|Biasanya lengang pada waktu ini|இந்த நேரத்தில் பொதுவாக கூட்டம் குறைவு
+Usually fairly busy at this hour|这个时段通常有点忙|Biasanya agak sibuk pada waktu ini|இந்த நேரத்தில் பொதுவாக ஓரளவு கூட்டம்
+Usually busy at this hour|这个时段通常很忙|Biasanya sibuk pada waktu ini|இந்த நேரத்தில் பொதுவாக அதிக கூட்டம்
+Eve of a public holiday|公共假期前一天|Sehari sebelum cuti umum|பொது விடுமுறைக்கு முந்தைய நாள்
+Public holiday|公共假期|Cuti umum|பொது விடுமுறை
+Light rain nearby|附近有小雨|Hujan renyai berdekatan|அருகில் லேசான மழை
+Heavy rain nearby|附近有大雨|Hujan lebat berdekatan|அருகில் கனமழை
+Thundery showers forecast|预报有雷阵雨|Ramalan hujan ribut petir|இடியுடன் மழை முன்னறிவிப்பு
+Cars arriving at nearby carparks|附近停车场车辆增多|Kereta tiba di tempat letak kereta berdekatan|அருகிலுள்ள கார் நிறுத்துமிடங்களுக்கு கார்கள் வருகின்றன
+Packed buses arriving nearby|附近有满载巴士到站|Bas penuh tiba berdekatan|அருகில் நெரிசலான பேருந்துகள் வருகின்றன
+Nearby|附近|Berdekatan|அருகில்
 Saved|收藏|Disimpan|சேமித்தவை
 Updates|通知|Makluman|அறிவிப்புகள்
 Me|我的|Saya|நான்
@@ -923,7 +948,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();applyStore();drawNear();drawSaved();drawStaff();if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();setInterval(loadLive,5*60000);if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};

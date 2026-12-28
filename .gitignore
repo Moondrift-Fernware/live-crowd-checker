@@ -1,2 +1,6 @@
 osm.json
 tool/
+pipeline/cache/
+out/
+__pycache__/
+pipeline/timings.csv
