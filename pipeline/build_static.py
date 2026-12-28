@@ -138,9 +138,11 @@ def bus_data():
         for name in z.namelist():
             if name.lower().endswith('.csv'):
                 for r in csv.DictReader(io.TextIOWrapper(z.open(name), encoding='utf8')):
+                    if not (r.get('TIME_PER_HOUR') or '').strip().isdigit() or not r.get('PT_CODE'):
+                        continue  # a few rows come without an hour
                     dt = 'we' if 'WEEKEND' in r['DAY_TYPE'].upper() else 'wd'
                     a = vol.setdefault(r['PT_CODE'], {'wd': [0] * 24, 'we': [0] * 24})
-                    a[dt][int(r['TIME_PER_HOUR']) % 24] += int(r['TOTAL_TAP_OUT_VOLUME'] or 0)
+                    a[dt][int(r['TIME_PER_HOUR']) % 24] += int((r['TOTAL_TAP_OUT_VOLUME'] or '0').strip() or 0)
         break
     print(f'  bus stops: {len(stops)}, volume month: {month}, stops with volume: {len(vol)}')
     return stops, vol, month
