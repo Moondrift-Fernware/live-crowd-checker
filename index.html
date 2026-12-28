@@ -581,18 +581,18 @@ function drawSaved(){const F=S.filter(s=>st.fav[s.id]);$('saved').innerHTML=F.le
 function drawCtrsOld(){$('ctrs').innerHTML=[['Counter 1','Open','5 in queue'],['Counter 2','Open','4 in queue'],['Counter 3',st.c3,st.c3=='Opening'?'Staff on the way':'—'],['Counter 4','Open','5 in queue'],['Counter 5','Open','3 in queue'],['Counter 6','Closed','—']].map(r=>`<div class="kv" style="padding:14px 16px"><span>${r[0]}<br><small style="color:var(--mut)">${r[2]}</small></span><b style="color:${r[1]=='Open'?'var(--q)':r[1]=='Opening'?'var(--m)':'var(--mut)'}">${r[1]}</b></div>`).join('')}
 let GPS=false;
 const startTour=()=>{if(!localStorage.getItem('lcc3t'))setTimeout(()=>tourGo(0),700)};
-function locAsk(){const d=document.createElement('div');d.id='lw';d.setAttribute('role','dialog');d.setAttribute('aria-label','Your location');
+function locAsk(then){const d=document.createElement('div');d.id='lw';d.setAttribute('role','dialog');d.setAttribute('aria-label','Your location');
  d.innerHTML=`<div class="lwc"><div class="lwi"><i class="f7-icons">location_fill</i></div><h2>Find the shortest queue near you</h2><p>Hush Hour uses your location to show the supermarkets closest to you. It stays on your phone and is never sent anywhere.</p>
- <button class="lwb" data-lw="gps"><i class="f7-icons">location_fill</i>Use my location</button><button class="lwb2" data-lw="area">Pick an area instead</button><button class="lwl" data-lw="skip">Not now, show the demo area</button></div>`;
+ <button class="lwb" data-lw="gps"><i class="f7-icons">location_fill</i>Use my location</button><button class="lwb2" data-lw="area">Pick an area instead</button><button class="lwl" data-lw="skip">Not now, show the demo area</button><button class="lwl" data-lw="close" style="margin-top:0">Back</button></div>`;
  document.querySelector('.screen').appendChild(d);try{trTree(d)}catch(e){}requestAnimationFrame(()=>d.classList.add('on'));
- d.addEventListener('click',e=>{const b=e.target.closest('[data-lw]');if(!b)return;const k=b.dataset.lw;d.classList.remove('on');setTimeout(()=>d.remove(),250);
-  if(k=='gps'){useGPS();startTour()}else{st.gps=0;save();if(k=='area'){localStorage.setItem('lcc3t','1');R().navigate('/search/')}else startTour()}})}
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-lw]');if(!b)return;const k=b.dataset.lw;d.classList.remove('on');setTimeout(()=>d.remove(),250);if(k=='close')return;
+  if(k=='gps'){st.gps=1;save();useGPS();then&&then()}else{st.gps=0;save();if(k=='area')R().navigate('/search/');else then&&then()}})}
 function useGPS(quiet){if(!navigator.geolocation){if(!quiet)toast('Location is not available on this device');return}
  if(!quiet)toast('Finding your location…');
  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
   if(la<1.15||la>1.48||lo<103.6||lo>104.1){if(!quiet)toast('You seem to be outside Singapore, so the demo area stays');return}
   GPS=true;st.gps=1;setLoc(town(la,lo),la,lo);if(map)map.flyTo({center:ME,zoom:15,duration:1000,essential:true});if(!quiet)toast('Showing supermarkets near you')},
-  e=>{if(!quiet)toast(e.code==1?'Location is blocked. Allow it in your browser, or pick an area.':'Could not get your location. Pick an area instead.')},
+  e=>{if(e.code==1&&!GPS){st.gps=0;save()}if(!quiet)toast(e.code==1?'Location is blocked. Allow it in your browser, or pick an area.':'Could not get your location. Pick an area instead.')},
   {enableHighAccuracy:true,timeout:12000,maximumAge:120000})}
 function setLoc(nm,lat,lng){st.loc=nm;ME=[lng,lat];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);shown=10;save();drawNear();drawSaved();
  if(map){map.getSource('me').setData({type:'Point',coordinates:ME});map.jumpTo({center:ME,zoom:14})}}
@@ -952,7 +952,7 @@ function pins(){if(!map)return;for(const b of new Set(S.map(s=>s.b)))for(const l
   x.beginPath();x.arc(Rr,Rr,Rr-1,0,7);x.fillStyle=COL[l];x.fill();x.beginPath();x.arc(Rr,Rr,Rr-6*z,0,7);x.fillStyle='#fff';x.fill();x.beginPath();x.arc(Rr,Rr,Rr-8*z,0,7);x.fillStyle=B[0];x.fill();
   x.fillStyle=b=='Don Don Donki'?'#111':'#fff';x.font=`${17*z}px "Framework7 Icons"`;x.textAlign='center';x.textBaseline='middle';x.fillText(B[2],Rr,Rr+z);
   const d=x.getImageData(0,0,Rr*2,Rr*2);map.hasImage(nm)?map.updateImage(nm,d):map.addImage(nm,d,{pixelRatio:z})}}
-function openMap(focus){mpop.open();mcount();if(!mapP)mapP=loadMap().catch(e=>{$('pgt').textContent='Map could not load. Check your connection.';mapP=null;console.error(e)});
+function openMap(focus){if(st.gps===undefined){locAsk(()=>openMap(focus));return}mpop.open();mcount();if(!mapP)mapP=loadMap().catch(e=>{$('pgt').textContent='Map could not load. Check your connection.';mapP=null;console.error(e)});
  mapP&&mapP.then(()=>{map.resize();if(focus){const s=S.find(x=>x.id==focus);map.flyTo({center:[s.lng,s.lat],zoom:16,duration:1200});card(focus)}})}
 async function pmSource(){
  try{const t=await fetch('sg.pmtiles',{headers:{Range:'bytes=0-15'}});if(t.status==206&&/^bytes 0-15\//.test(t.headers.get('Content-Range')||'')&&t.headers.get('Content-Length')=='16'&&!location.hostname.match(/^(localhost|127\.)/)){$('pg').style.width='100%';return new pmtiles.PMTiles(new URL('sg.pmtiles',location.href).href)}}catch(e){}
@@ -988,7 +988,7 @@ fetch('stores.json').then(r=>r.json()).then(a=>{S=a.map((r,i)=>{const id='s'+i,h
   return {id,b:r[0],br:r[1],lat:r[2],lng:r[3],addr:r[4],area:town(r[2],r[3]),d:0,c,op:c?Math.min(tot,2+h%tot)+' of '+tot:'',sc:['FairPrice','Sheng Siong','Giant','Cold Storage'].includes(r[0])&&h%3?[1,1+h%3]:null,p:c?Math.min(97,Math.round(8+c[1]*9+h%6)):35+h%25}});
  const t=TOWN.find(x=>x[0]==st.loc)||TOWN[0];ME=[t[2],t[1]];for(const s of S)s.d=km(ME,[s.lng,s.lat]);S.sort((a,b)=>a.d-b.d);
  const base=a.length&&S.find(s=>s.b=='Sheng Siong'&&km([103.9275,1.3335],[s.lng,s.lat])<.5);if(base){BASE=base.id;base.c=[6,9];base.p=86;base.op='4 of 6';base.sc=[2,4];$('sname').textContent=base.b+' Bedok North'}
- applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();setInterval(loadLive,5*60000);if(st.gps===undefined)locAsk();else{if(st.gps===1)useGPS(true);startTour()}}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
+ applyLang();applyStore();drawNear();drawSaved();drawStaff();loadLive();setInterval(loadLive,5*60000);if(st.gps===1)useGPS(true);startTour()}).catch(e=>{console.error(e);$('near').innerHTML='<div class="emp">Could not load stores. Pull down to try again.</div>'});
 
 /* ---------- staff dashboard ---------- */
 const sName=()=>{const s=S.find(x=>x.id==BASE);return s?s.b+' Bedok North':'Your store'};
